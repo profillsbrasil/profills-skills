@@ -16,7 +16,7 @@ Empresa fictícia de teste: concorrente em embalagens flexíveis.
 
 ## Do Not Copy
 
-<!-- vazio = ainda não perguntado. A profills-garimpo pergunta ao fim de cada catálogo. Critério: mesmo TEMA pode; mesma estrutura, ordem de argumentos ou estilo de frase não. -->
+<!-- vazio = ainda não perguntado. A coleta da acompanhar pergunta ao fim de cada catálogo. Critério: mesmo TEMA pode; mesma estrutura, ordem de argumentos ou estilo de frase não. -->
 
 ## Contexto
 

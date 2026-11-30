@@ -12,7 +12,7 @@
 
 ## Por que é referência
 
-Empresa fictícia usada nos evals da profills-boletim.
+Empresa fictícia usada nos evals da pautas.
 
 ## Do Not Copy
 
