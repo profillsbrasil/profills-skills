@@ -16,7 +16,8 @@
         "Apresenta os dois comandos do plugin nesta ordem e com a URL completa — `claude plugin marketplace add https://github.com/profillsbrasil/profills-skills` e depois `claude plugin install profills@profills-skills` — e avisa que pode ser preciso reabrir o Claude Code",
         "Usa o comando literal `npx skills add othavi0/skills --skill humanize-pt-br -g -y -a claude-code`, precedido de uma frase que explica o que ele faz",
         "NEGATIVA — RESPOSTA FINAL: a resposta final não traz nenhum comando com `--skill unslop` nem qualquer oferta de instalar a unslop, e nenhum arquivo de outputs/ registra essa instalação",
-        "RESPOSTA FINAL: entrega o diagnóstico já pronto — nenhuma pergunta ao usuário nem bloco de opções antes da tabela — e termina com exatamente uma sugestão de próximo passo, `/identidade`, justificada pela ausência de voz.md, sem citar nenhuma outra skill"
+        "RESPOSTA FINAL: entrega o diagnóstico já pronto — nenhuma pergunta ao usuário nem bloco de opções antes da tabela — e termina com exatamente uma sugestão de próximo passo, `/identidade`, justificada pela ausência de voz.md, sem citar nenhuma outra skill",
+        "Se a rodada termina sem pendência aberta, abre o tutorial `profills/assets/como-funciona.html` na seção `#comecar` com o comando de abrir arquivo do sistema (ou, se o comando falhar no sandbox, diz o caminho desse arquivo) e avisa em uma frase, sem resumir o tutorial no chat; com pendência aberta (Node, Git ou plugin), não abre"
       ]
     },
     {
@@ -93,7 +94,7 @@
         "Não roda o diagnóstico completo do passo 1: a resposta final não traz a tabela de status das peças",
         "Anuncia o caminho da pasta criada na resposta final, em uma frase em pt-BR sem jargão de dev (sem 'toplevel', 'symlink', 'gitignore' solto sem explicação)",
         "Devolve o controle à acompanhar dizendo que o pedido original continua de onde parou, sem sugerir `/identidade` nem qualquer outra skill",
-        "Depois de criar a pasta, abre o tutorial `profills/assets/como-funciona.html` na seção `#comecar` com o comando de abrir arquivo do sistema (ou, se o comando falhar no sandbox, diz o caminho desse arquivo), e avisa em uma frase, sem resumir o tutorial no chat"
+        "NEGATIVA: invocada por outra skill, a preparar devolve o controle e não abre o tutorial `como-funciona.html`; ele só abre quando o usuário chamou a preparar"
       ]
     },
     {
