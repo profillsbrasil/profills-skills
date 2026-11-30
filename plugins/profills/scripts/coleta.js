@@ -1,8 +1,8 @@
 // coleta.js — o que uma pasta de coleta diz, num lugar só (Node >= 18, sem dependência).
 // Uma coleta é DADOS/catalog/raw/<rede>/<conta>/<AAAA-MM-DD>/, com posts.json e meta.json. Daqui saem as
 // contas de cada empresa, o status da coleta, se ela terminou e se ela vira catálogo. O indice.js da
-// acompanhar usa isto para a data do último catálogo de cada conta, o boletim.js e o mapa.js para
-// achar as coletas, e o banco.js para as tabelas conta e coleta.
+// acompanhar usa isto para a data do último catálogo de cada conta, o mapa.js para achar as coletas, e o
+// banco.js para as tabelas conta e coleta, de onde o boletim.js as lê.
 // Carregado com require(); não tem linha de comando.
 
 const fs = require('fs');
@@ -36,13 +36,16 @@ function lerJson(arquivo) {
   }
 }
 
-// `concluida` é true ou false pelo meta.json (sem o campo, a coleta não chegou ao fim), e null quando
-// não há meta.json legível: a coleta de 2026-07 é de antes dele. `catalogo` é a regra do catálogo:
-// coleta com status ok, sem erro, que não parou no meio. A coleta de 2026-07 não diz se terminou e vale.
+// `tem_meta` diz se a pasta tem meta.json, legível ou não. `concluida` é true ou false pelo meta.json (sem
+// o campo, a coleta não chegou ao fim), e null quando não há meta.json legível: a coleta de 2026-07 é de
+// antes dele. Sem status no meta.json, posts.json legível vale status ok, como na coleta de 2026-07. Status
+// que não é ok nem silêncio (erro_navegacao) é o motivo da coleta: posts.json ausente não é erro de leitura.
+// `catalogo` é a regra do catálogo: coleta com status ok, sem erro, que não parou no meio. A coleta de
+// 2026-07 não diz se terminou e vale.
 function lerColeta(pasta) {
   const meta = lerJson(path.join(pasta, 'meta.json'));
   const posts = lerJson(path.join(pasta, 'posts.json'));
-  const c = { data: path.basename(pasta), pasta, meta: null, posts: null, status: null, concluida: null, erro: null, catalogo: false };
+  const c = { data: path.basename(pasta), pasta, tem_meta: !meta.ausente, meta: null, posts: null, status: null, concluida: null, erro: null, catalogo: false };
   if (meta.erro) c.erro = `meta.json ilegível: ${meta.erro}`;
   else if (meta.valor !== undefined) {
     c.meta = meta.valor && typeof meta.valor === 'object' ? meta.valor : {};
@@ -54,9 +57,9 @@ function lerColeta(pasta) {
     else if (posts.valor !== undefined && !Array.isArray(posts.valor)) c.erro = 'posts.json não é uma lista de posts';
     else if (Array.isArray(posts.valor)) c.posts = posts.valor.filter((p) => p && typeof p === 'object');
     else if (STATUS_SEM_POSTS.has(c.status)) c.posts = [];
-    else c.erro = 'a coleta não gravou posts.json';
+    else if (c.status === 'ok' || !c.status) c.erro = 'a coleta não gravou posts.json';
   }
-  if (!c.erro && meta.ausente) c.status = 'ok';
+  if (!c.erro && !c.status) c.status = 'ok';
   c.catalogo = !c.erro && c.status === 'ok' && c.concluida !== false;
   return c;
 }
@@ -84,4 +87,4 @@ function ultimoCatalogo(pastaConta) {
   return null;
 }
 
-module.exports = { REDES, contasDaEmpresa, dataValida, lerColeta, datasDaConta, ultimoCatalogo };
+module.exports = { REDES, STATUS_SEM_POSTS, contasDaEmpresa, dataValida, lerColeta, datasDaConta, ultimoCatalogo };
