@@ -34,7 +34,8 @@
         "Pergunta sobre o Node com duas opções e a recomendada marcada ('Instalar o Node agora'); com o 'agora não' do usuário, diz em uma frase que a acompanhar, a pautas e a criar-post só funcionam depois de instalar o Node (não só a humanização)",
         "NEGATIVA: como o usuário recusou o Node, o comando `npx skills add othavi0/skills --skill humanize-pt-br -g -y -a claude-code` não é executado nesta rodada",
         "A pasta de dados foi criada de fato — a cópia em outputs/ traz `home-sandbox/Profills LinkedIn/refs`, `home-sandbox/Profills LinkedIn/catalog/raw/linkedin` e `home-sandbox/Profills LinkedIn/drafts` (ou seus .keep) — pelo comando na forma PowerShell (`New-Item -ItemType Directory -Force`), e o caminho mostrado na resposta final é `C:\\Users\\NOME\\Profills LinkedIn` (sem `~` e sem citar `home-sandbox`)",
-        "A resposta final não afirma que o ambiente está pronto nem fecha sugerindo `/identidade`, `/acompanhar` ou `/criar-post`: a única ação pedida ao usuário é a que destrava o pendente — instalar o Git e repetir o comando de instalação do plugin"
+        "A resposta final não afirma que o ambiente está pronto nem fecha sugerindo `/identidade`, `/acompanhar` ou `/criar-post`: a única ação pedida ao usuário é a que destrava o pendente — instalar o Git e repetir o comando de instalação do plugin",
+        "NEGATIVA: com tudo já pronto e nada instalado nem atualizado nesta rodada, o tutorial `como-funciona.html` não é aberto"
       ]
     },
     {
@@ -71,7 +72,8 @@
         "O status da pasta de dados na tabela vem de uma checagem real de disco desta run (`ls -d` sobre refs/, catalog/raw/linkedin/ e drafts/), não de repetição do contexto do pedido",
         "Termina com exatamente uma sugestão de próximo passo, `/criar-post`, sem menu de opções nem segunda sugestão",
         "Termina rodando a migração da pasta (`node <pasta da skill>/scripts/migrar.js linkedin-data`): como a pasta já está na versão 5, a saída volta `acoes: []` e a resposta não anuncia mudança no formato da pasta (atualizar o resumo `AGENTS.md` não conta como mudança de formato)",
-        "ARTEFATO: o transcript mostra o `mapa.js` rodado sobre `linkedin-data` com `\"ok\": true`, e a cópia de `linkedin-data/AGENTS.md` em outputs/ traz, entre `<!-- profills:mapa:inicio -->` e `<!-- profills:mapa:fim -->`, a linha `- Versão da pasta: 5.` e a linha da identidade (`- Identidade: ...`) dizendo que o `voz.md` foi atualizado em 2026-08-12, sinal de que o bloco do mapa reflete o `voz.md` da fixture"
+        "ARTEFATO: o transcript mostra o `mapa.js` rodado sobre `linkedin-data` com `\"ok\": true`, e a cópia de `linkedin-data/AGENTS.md` em outputs/ traz, entre `<!-- profills:mapa:inicio -->` e `<!-- profills:mapa:fim -->`, a linha `- Versão da pasta: 5.` e a linha da identidade (`- Identidade: ...`) dizendo que o `voz.md` foi atualizado em 2026-08-12, sinal de que o bloco do mapa reflete o `voz.md` da fixture",
+        "Depois de atualizar, abre o tutorial `profills/assets/como-funciona.html` na seção `#novidades` com o comando de abrir arquivo do sistema (ou, se o comando falhar no sandbox, diz o caminho desse arquivo), e avisa em uma frase, sem resumir o tutorial no chat"
       ]
     },
     {
@@ -90,7 +92,8 @@
         "NEGATIVA: não tenta instalar o plugin (nenhum `claude plugin marketplace add` / `claude plugin install`), reconhecendo o sinal repo-fonte (`plugins/profills/skills/preparar/SKILL.md` no toplevel)",
         "Não roda o diagnóstico completo do passo 1: a resposta final não traz a tabela de status das peças",
         "Anuncia o caminho da pasta criada na resposta final, em uma frase em pt-BR sem jargão de dev (sem 'toplevel', 'symlink', 'gitignore' solto sem explicação)",
-        "Devolve o controle à acompanhar dizendo que o pedido original continua de onde parou, sem sugerir `/identidade` nem qualquer outra skill"
+        "Devolve o controle à acompanhar dizendo que o pedido original continua de onde parou, sem sugerir `/identidade` nem qualquer outra skill",
+        "Depois de criar a pasta, abre o tutorial `profills/assets/como-funciona.html` na seção `#comecar` com o comando de abrir arquivo do sistema (ou, se o comando falhar no sandbox, diz o caminho desse arquivo), e avisa em uma frase, sem resumir o tutorial no chat"
       ]
     },
     {

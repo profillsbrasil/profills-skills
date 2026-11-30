@@ -245,6 +245,15 @@ Duas orientações podem vir antes da sugestão sem contar como segunda sugestã
 - Quando `DADOS` é `~/Profills LinkedIn/` e o `<DADOS>/AGENTS.md` existe, diga em uma frase que, daqui em diante, ele deve abrir o assistente dentro dessa pasta, para começar já sabendo o fluxo das skills e o estado da pasta. Mostre o caminho no formato do sistema dele (`/home/nome/Profills LinkedIn` no Linux, `/Users/nome/Profills LinkedIn` no Mac, `C:\Users\NOME\Profills LinkedIn` no Windows) e o jeito de abrir que a intenção `instrucoes-da-pasta` dá para este harness. Quando `DADOS` é a `linkedin-data/` de um repo, como no repo-fonte, não diga nada disso.
 - Quando a linha "Lista de empresas" da tabela mostrou 0 empresas e não há pendência aberta, diga em uma frase que dá para começar a lista por uma planilha de concorrentes, se ele tiver uma, pedindo à `acompanhar` "importa minha planilha de concorrentes". Com `—` nessa linha, a lista não foi lida, e a frase não entra.
 
+- Quando o usuário chamou você, não há pendência aberta e esta rodada instalou ou atualizou alguma coisa, abra o tutorial das skills no navegador dele (intenção `abrir-arquivo`). O arquivo é `../profills/assets/como-funciona.html`, a partir da pasta desta skill, com a seção do caso:
+
+  | O que esta rodada fez | Seção | O que dizer, em uma frase |
+  |---|---|---|
+  | Instalou o plugin ou criou a pasta de dados pela primeira vez | `#comecar` | "Abri no seu navegador um tutorial com os primeiros passos e as frases prontas para copiar." |
+  | Atualizou o plugin (passo 5) ou a pasta (passo 4) de quem já usava | `#novidades` | "Abri no seu navegador um resumo do que mudou e de como pedir cada coisa agora." |
+
+  Rodada que só conferiu, com tudo já pronto e sem mudança, não abre nada. Se o navegador não abrir, diga o caminho do arquivo. Não resuma o tutorial no chat.
+
 Concluído quando o usuário recebeu uma sugestão só (ou o controle voltou à skill que chamou) e nenhuma pergunta ficou aberta.
 
 ## Sintomas, causas e ações
