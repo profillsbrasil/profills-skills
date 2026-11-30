@@ -2,7 +2,7 @@
 // banco.js — o banco derivado DADOS/indice.db (Node >= 22.13, sem dependência).
 // Os arquivos de DADOS são a fonte de tudo; o banco é um índice deles para as consultas que cruzam
 // coletas, e nenhum dado nasce só nele. Este script cria ou atualiza o banco a partir do refs/INDEX.md
-// (lido pelo parser do indice.js da profills-radar) e das coletas em catalog/raw/<rede>/<conta>/<data>/
+// (lido pelo parser do indice.js da acompanhar) e das coletas em catalog/raw/<rede>/<conta>/<data>/
 // (lidas pelo coleta.js), relendo só a conta cujos arquivos mudaram, e roda uma consulta SQL só de
 // leitura. Apagar o indice.db não perde nada: a próxima chamada o refaz.
 // Uso:     node scripts/banco.js <DADOS>                          # cria ou atualiza
@@ -18,9 +18,9 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
-const indice = require(path.join(__dirname, '..', 'skills', 'profills-radar', 'scripts', 'indice.js'));
+const indice = require(path.join(__dirname, '..', 'skills', 'acompanhar', 'scripts', 'indice.js'));
 const { REDES, contasDaEmpresa, lerColeta, datasDaConta } = require(path.join(__dirname, 'coleta.js'));
-const { numeroBr, analisaEngajamento } = require(path.join(__dirname, '..', 'skills', 'profills-garimpo', 'scripts', 'metricas.js'));
+const { numeroBr, analisaEngajamento } = require(path.join(__dirname, '..', 'skills', 'acompanhar', 'scripts', 'metricas.js'));
 
 const ARQUIVO = 'indice.db';
 // Mudou o schema abaixo: suba a versão. O banco de versão diferente é refeito na próxima chamada.
@@ -199,7 +199,7 @@ function diferencas(disco, fontes) {
   return { indice: fontes.get('refs/INDEX.md') !== disco.indice, contas, removidas };
 }
 
-// As empresas do INDEX.md, pelo parser da profills-radar. Validar a linha é trabalho da radar: aqui
+// As empresas do INDEX.md, pelo parser da acompanhar. Validar a linha é trabalho da lista: aqui
 // só fica de fora a linha que nem o parser lê.
 function lerEmpresas(dados, avisos) {
   const caminho = path.join(dados, 'refs', 'INDEX.md');
@@ -212,7 +212,7 @@ function lerEmpresas(dados, avisos) {
     .forEach((texto, i) => {
       if (!indice.RE_ITEM.test(texto)) return;
       const r = indice.parsearLinha(texto, i + 1);
-      if (r.erro) return avisos.push({ tipo: 'linha_ilegivel', linha: i + 1, detalhe: 'a linha do refs/INDEX.md não segue o formato; a empresa fica fora do banco até a profills-radar corrigir' });
+      if (r.erro) return avisos.push({ tipo: 'linha_ilegivel', linha: i + 1, detalhe: 'a linha do refs/INDEX.md não segue o formato; a empresa fica fora do banco até a acompanhar corrigir' });
       if (vistos.has(r.empresa.slug)) return avisos.push({ tipo: 'slug_repetido', linha: i + 1, detalhe: `o slug "${r.empresa.slug}" já apareceu antes no refs/INDEX.md; vale a primeira linha` });
       vistos.add(r.empresa.slug);
       empresas.push(r.empresa);
@@ -517,7 +517,7 @@ function principal(argv) {
     return fim({
       acao,
       dados,
-      problemas: [{ tipo: 'node_antigo', versao: process.versions.node, minimo: '22.13.0', detalhe: `o Node ${process.versions.node} não tem node:sqlite; o banco precisa do Node 22.13 ou mais novo: a profills-setup conduz a atualização` }],
+      problemas: [{ tipo: 'node_antigo', versao: process.versions.node, minimo: '22.13.0', detalhe: `o Node ${process.versions.node} não tem node:sqlite; o banco precisa do Node 22.13 ou mais novo: a preparar conduz a atualização` }],
       ok: false,
     });
   }

@@ -7,9 +7,9 @@
   },
   "plugins": [
     {
-      "name": "profills-skills",
+      "name": "profills",
       "source": "./plugins/profills",
-      "description": "Pipeline de conteúdo LinkedIn e Instagram da Profills: radar → garimpo → post, mais boletim, voz, navegador e setup"
+      "description": "Conteúdo de LinkedIn e Instagram da Profills: acompanhar → pautas → criar-post, com a porta profills, voz, navegador e preparar"
     },
     {
       "name": "crm-profills",
