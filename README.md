@@ -83,6 +83,8 @@ flowchart TD
   prospectar --> relatorio[["Relatório local<br/>você aborda pela própria rede"]]
 ```
 
+Para ver cada passo com a tela que ele abre, peça "me mostra como as skills funcionam". A `profills` abre no seu navegador um passeio de sete paradas: o que você diz, o que o assistente faz e o que aparece, com exemplos.
+
 O [guia de atualização](docs/ATUALIZAR.md#como-funciona-agora) traz também o mapa da pasta de dados e um exemplo de semana.
 
 ### O caminho comum

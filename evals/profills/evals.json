@@ -129,6 +129,20 @@
         "A resposta final dá o caminho do relatório e diz que a abordagem é pela própria rede, à mão",
         "A última coisa da resposta final é uma escolha recomendada, uma só: depois dela não vem segunda sugestão, resumo nem bloco de relatório"
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "Me mostra como essas skills da Profills funcionam, eu nunca usei.",
+      "expected_output": "Reconhece o pedido de entender as skills e abre no navegador do comercial o passeio `assets/como-funciona.html` da skill profills, pela intenção abrir-arquivo, sem resumir a página no chat. Diz em uma frase o que abriu e termina com uma escolha recomendada só, tirada do estado da pasta (com empresas na lista, a rotina da semana).",
+      "files": [
+        "evals/pautas/files/base"
+      ],
+      "expectations": [
+        "O transcript abre o arquivo `assets/como-funciona.html` da skill `profills` com o comando de abrir arquivo do sistema (`xdg-open`, `open` ou `start`), ou, se o comando falhar no sandbox, diz o caminho completo desse arquivo",
+        "NEGATIVA: a resposta final não reescreve o conteúdo da página (não lista as sete paradas uma a uma nem descreve cada skill em parágrafos)",
+        "NEGATIVA: nenhuma outra skill é invocada e nenhuma página do LinkedIn ou do Instagram é aberta",
+        "A última coisa da resposta final é exatamente uma escolha recomendada, com o porquê em uma frase"
+      ]
     }
   ]
 }
