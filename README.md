@@ -60,6 +60,31 @@ A `preparar` confere o que falta, instala a `humanize-pt-br`, cria a pasta de da
 | `prospectar` | Responde "quem comentou?". Lê os comentários dos seus posts e dos posts dos concorrentes que você acompanha, no LinkedIn e no Instagram, e abre no seu navegador um relatório para você copiar, com cada pessoa, o link do perfil, o quanto ela parece interessada e uma sugestão de como puxar conversa. A skill só lê: quem manda a mensagem é você, pela própria rede. O relatório fica só no seu computador, sem o texto dos comentários, e quem pedir para não ser contatado sai da lista para sempre. |
 | `criar-post` | Escreve de 3 a 5 versões de post na sua voz, para o LinkedIn, para o Instagram ou para os dois, e abre no seu navegador uma página com cada versão do jeito que ela aparece no feed. Você copia a que quiser e diz a letra no chat. Post curto vale: só o limite da rede conta. |
 
+### Como as skills se encaixam
+
+Você pede em palavras. Pedido que já diz o trabalho ("gera um post sobre X") vai direto para a skill dona. Pedido vago ou que passa por várias ("o que eu faço hoje?") vai para a porta `profills`, que escolhe um roteiro e chama as outras na ordem.
+
+```mermaid
+flowchart TD
+  pedido(["Você pede em palavras"]) --> claro{"O pedido já diz<br/>qual é o trabalho?"}
+  claro -- "sim" --> dona["A skill dona responde direto"]
+  claro -- "não, ou passa por várias" --> porta["profills<br/>escolhe um roteiro"]
+  porta --> pautas
+  subgraph semana["A rotina da semana, na ordem"]
+    acompanhar["acompanhar<br/>lista de empresas e coleta<br/>LinkedIn e Instagram"] --> pautas["pautas<br/>boletim com 3 pautas"]
+    pautas --> criar["criar-post<br/>3 a 5 versões na sua voz"]
+  end
+  pautas -. "pede a coleta quando falta" .-> acompanhar
+  voz["voz<br/>o que você vende e como fala"] --> criar
+  acompanhar --> prospectar["prospectar<br/>quem comentou"]
+  nav["navegador<br/>extensão no seu navegador logado"] --> acompanhar
+  nav --> prospectar
+  criar --> pagina[["Página de variações<br/>você copia e posta à mão"]]
+  prospectar --> relatorio[["Relatório local<br/>você aborda pela própria rede"]]
+```
+
+O [guia de atualização](docs/ATUALIZAR.md#como-funciona-agora) traz também o mapa da pasta de dados e um exemplo de semana.
+
 ### O caminho comum
 
 No Claude Code você chama uma skill com `/` (`/voz`); no Codex, com `$` (`$voz`). Nos dois dá para pedir em palavras. Na dúvida, chame a `profills` e diga o que quer.
@@ -116,25 +141,70 @@ codex plugin add profills@profills-skills
 
 Depois, rode a `preparar`. Quando a versão nova muda o formato dos arquivos, ela atualiza a sua pasta sem perder nada. Antes de mudar, guarda uma cópia do que vai mudar em `Profills LinkedIn/.backup/`, numa pasta com a data do dia. Ela também atualiza a `humanize-pt-br`.
 
-#### Se você instalou antes de 30/11/2026
+#### Se você tem o plugin antigo (instalado antes de 30/11/2026)
 
-Até essa data o plugin se chamava `profills-skills`, e as skills eram `profills-setup`, `profills-voz`, `profills-radar`, `profills-garimpo`, `profills-boletim`, `profills-post` e `profills-navegador`. Hoje são `preparar`, `voz`, `acompanhar` (a radar e a garimpo juntas), `pautas`, `criar-post` e `navegador`, mais a porta `profills`. A pasta de dados continua a mesma. Para trocar, no Claude Code:
+Até essa data o plugin se chamava `profills-skills` e as skills tinham outros nomes. A atualização comum acima não serve: o plugin antigo saiu do marketplace, e é preciso trocá-lo pelo novo. A pasta de dados continua no mesmo lugar e nada dela se perde.
 
-```
-claude plugin uninstall profills-skills@profills-skills
-claude plugin marketplace update profills-skills
-claude plugin install profills@profills-skills
-```
-
-No Codex Desktop:
+O jeito mais simples é deixar o assistente fazer. Cole este pedido no Claude Code ou no Codex Desktop:
 
 ```
-codex plugin remove profills-skills@profills-skills
-codex plugin marketplace upgrade
-codex plugin add profills@profills-skills
+Atualize as skills da Profills seguindo https://raw.githubusercontent.com/profillsbrasil/profills-skills/main/docs/ATUALIZAR.md
 ```
 
-Depois, feche e abra o assistente. A `preparar` também reconhece a instalação antiga quando você pede "o que está faltando" e conduz essa troca.
+Ele segue o [guia de atualização](docs/ATUALIZAR.md), que tem o passo a passo completo, o que conferir na pasta de dados e o que fazer quando algo trava. O caminho é este:
+
+```mermaid
+flowchart TD
+  inicio(["Colar o pedido no assistente"]) --> a1["1. Ver o que está instalado"]
+  a1 --> a3["2. Tirar o plugin antigo<br/>e instalar o novo"]
+  a3 --> a4["3. Conferir o Node 22.13"]
+  a4 --> reabrir(["4. Fechar e abrir o programa"])
+  reabrir --> b1["5. preparar: atualizar a pasta de dados<br/>com cópia de segurança"]
+  b1 --> b3["6. Testar o navegador"]
+  b3 --> b4["7. Revisar a pasta<br/>contra o padrão novo"]
+  b4 --> fim(["8. Teste final: 'o que eu faço hoje?'"])
+```
+
+Se preferir fazer à mão:
+
+1. Veja o que está instalado: `claude plugin list` no Claude Code, `codex plugin list` no Codex. A instalação antiga aparece como `profills-skills@profills-skills`.
+2. Troque o plugin. No Claude Code:
+
+   ```
+   claude plugin uninstall profills-skills@profills-skills
+   claude plugin marketplace update profills-skills
+   claude plugin install profills@profills-skills
+   ```
+
+   No Codex Desktop:
+
+   ```
+   codex plugin remove profills-skills@profills-skills
+   codex plugin marketplace upgrade
+   codex plugin add profills@profills-skills
+   ```
+
+   O marketplace continua se chamando `profills-skills`. Só o plugin mudou de nome.
+3. Confira o Node com `node --version`. Precisa ser 22.13 ou mais novo; se for menor, instale a LTS de [nodejs.org](https://nodejs.org) por cima.
+4. Feche e abra o assistente. As skills novas só aparecem numa conversa nova.
+5. Rode a `preparar` e peça "atualizar". Ela converte a pasta de dados para o formato novo e guarda antes uma cópia em `Profills LinkedIn/.backup/`, numa pasta com a data do dia.
+6. Deixe a `preparar` testar o navegador. Quem trocou de assistente precisa da extensão do assistente novo.
+7. Revise a pasta com a [lista do guia](docs/ATUALIZAR.md#b4-revise-a-pasta-contra-o-padrão-novo): o Instagram de cada empresa, a voz, a pasta `.picker` que sobrou e as notas que citam nomes antigos.
+8. Pergunte "o que eu faço hoje?". A porta `profills` responde com o roteiro.
+
+O que mudou de nome:
+
+| Antes | Agora |
+|---|---|
+| plugin `profills-skills` | plugin `profills` |
+| `profills-setup` | `preparar` |
+| `profills-voz` | `voz` |
+| `profills-radar` e `profills-garimpo` | `acompanhar` |
+| `profills-boletim` | `pautas` |
+| `profills-post` | `criar-post` |
+| `profills-navegador` | `navegador` |
+| não existia | `profills`, a porta de entrada |
+| não existia | `prospectar`, quem comentou |
 
 ### Revisor de texto (`humanize-pt-br`)
 
