@@ -34,7 +34,7 @@ O caminho comum é voz, radar, garimpo e post. O boletim chama a radar e a garim
 | `refs/<empresa>.md` | A ficha de cada empresa, com o que não copiar dela | `profills-radar`, `profills-garimpo` |
 | `catalog/raw/<rede>/<conta>/<data>/` | Os posts coletados num dia (`posts.json`) e o contexto da página (`meta.json`), numa pasta por rede social (`linkedin`, `instagram`); a conta é o endereço da empresa na rede | `profills-garimpo` |
 | `catalog/<empresa>.md` e `catalog/_summary.md` | O perfil de cada empresa e o comparativo entre elas | `profills-garimpo` |
-| `drafts/` | Os posts escritos, um arquivo por post, e as variações de cada um | `profills-post` |
+| `drafts/` | Os posts escritos, um arquivo por post e por rede, e a pasta de cada tema com as variações e a página que as mostra (`variacoes.html`) | `profills-post` |
 | `boletins/` | Um boletim por dia: novidades dos concorrentes, cobertura e 3 pautas | `profills-boletim` |
 | `voz.md` | O que o comercial vende, para quem e como ele fala | `profills-voz` |
 | `AGENTS.md` e `CLAUDE.md` | Estas instruções, que o Claude Code e o Codex leem ao abrir a pasta; o `CLAUDE.md` só importa o `AGENTS.md` | o `mapa.js` da `profills-setup` |

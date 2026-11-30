@@ -43,9 +43,9 @@ Concluído quando você tem o caminho absoluto de `DADOS` e ele existe no disco.
 
 ### 1. Fixe o tema, a rede e a referência
 
-O usuário escolhe o tema e, opcionalmente, a empresa que inspira.
+O usuário escolhe o tema e, opcionalmente, a empresa que inspira. Quando ele pedir posts a partir do catálogo sem nomear tema ("transforma isso em posts"), leia `DADOS/catalog/<slug>.md`, tire de lá 3-4 temas que engajaram na empresa e ofereça-os numa pergunta com opções (`perguntar`), com a sua recomendação e o porquê.
 
-**A rede.** O post vai para o LinkedIn, para o Instagram ou para as duas. Deduza quando o pedido diz ("post pro Instagram", "nas duas redes"), quando a pauta do boletim nomeia a rede ou quando o post-referência é de uma rede só e ele pediu "inspirado nesse"; senão, pergunte com opções (`perguntar`): LinkedIn, Instagram e as duas, com a recomendada primeiro (a rede do post-referência; sem referência, o LinkedIn) e o porquê. Diga em uma frase qual rede você deduziu. Quando ele pedir posts a partir do catálogo sem nomear tema ("transforma isso em posts"), leia `DADOS/catalog/<slug>.md`, tire de lá 3-4 temas que engajaram na empresa e ofereça-os numa pergunta com opções (`perguntar`), com a sua recomendação e o porquê.
+**A rede.** O post vai para o LinkedIn, para o Instagram ou para as duas. Deduza quando o pedido diz ("post pro Instagram", "nas duas redes"), quando a pauta do boletim nomeia a rede ou quando o post-referência é de uma rede só e ele pediu "inspirado nesse"; senão, pergunte com opções (`perguntar`): LinkedIn, Instagram e as duas, com a recomendada primeiro (a rede do post-referência; sem referência, o LinkedIn) e o porquê. Diga em uma frase qual rede você deduziu.
 
 **Pauta do boletim.** Quando ele pede "a pauta N do boletim", abra o boletim mais novo de `DADOS/boletins/` (o `AAAA-MM-DD.md` de data maior) e leia a pauta N da seção `## Pautas para você`: o título dela é o tema, o ângulo dela é o ângulo da primeira variação, e o post que ela cita é o post-referência. Ache esse post pelo link no `posts.json` da conta citada, na rede que a pauta diz (a pasta de data mais recente em `DADOS/catalog/raw/<rede>/<conta>/`; no LinkedIn a conta é o slug, no Instagram é o handle da linha da empresa no `refs/INDEX.md`) e siga daqui como "inspirado no que a <empresa> postou"; nesse caso o `posts.json` basta como catálogo, e o perfil `catalog/<slug>.md` entra no passo 2 só se existir. Diga em uma frase qual pauta e qual post você pegou. Sem boletim na pasta, ou sem a pauta N nele, diga isso em uma frase, liste as pautas que existem (se houver) e pergunte o tema.
 
@@ -70,7 +70,7 @@ Escrita habilidosa sobre matéria-prima rasa produz post genérico. Antes de ger
 3. **Um mecanismo** — o "como" em 2-3 passos concretos.
 4. **A dor do ICP** que o post toca — qual ansiedade do comprador esse tema resolve.
 
-Elemento que o usuário não tem na hora: puxe de **Provas** do `voz.md` ou de um número medido do catálogo. Se nem lá existir, escreva `[número a confirmar]` no rascunho (o preview realça o campo e vocês o preenchem no passo 8) e deixe o ângulo `dado` de fora das variações. Opinião e mecanismo vêm sempre dele — esses você pergunta até ter.
+Elemento que o usuário não tem na hora: puxe de **Provas** do `voz.md` ou de um número medido do catálogo. Se nem lá existir, escreva `[número a confirmar]` no rascunho (a página realça o campo e vocês o preenchem no passo 8) e deixe o ângulo `dado` de fora das variações. Opinião e mecanismo vêm sempre dele — esses você pergunta até ter.
 
 Concluído quando os quatro estão escritos, cada um com a origem anotada (usuário, `voz.md`, catálogo) ou marcado como `[a confirmar]`. (Nem todo elemento entra em toda variação — são a despensa, não a receita.)
 
