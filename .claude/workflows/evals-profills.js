@@ -1,7 +1,7 @@
 export const meta = {
   name: 'evals-profills',
   description: 'Roda os evals das skills profills (versão atual × baseline git) em sandbox, nota por asserção e agrega o benchmark',
-  whenToUse: 'Depois de mudar uma skill profills-*: Workflow({name: "evals-profills", args: {skills: ["profills-post"], baseline: "main", iteration: 2}}). Sem args roda as 7 contra main.',
+  whenToUse: 'Depois de mudar uma skill do plugin profills: Workflow({name: "evals-profills", args: {skills: ["criar-post"], baseline: "main", iteration: 2}}). Sem args roda as 7 contra main.',
   phases: [
     { title: 'Preparar', detail: 'plano a partir dos evals.json, snapshot do baseline, sandbox por run' },
     { title: 'Rodar', detail: 'skill atual × baseline, Sonnet, sandbox isolado' },
@@ -14,7 +14,7 @@ export const meta = {
 const REPO = '/home/othavio/Work/profills-skills'
 const SKILLS = REPO + '/plugins/profills/skills'
 const EVALS = REPO + '/evals'
-const TODAS = ['profills-radar', 'profills-garimpo', 'profills-post', 'profills-voz', 'profills-navegador', 'profills-setup', 'profills-boletim']
+const TODAS = ['profills', 'acompanhar', 'criar-post', 'voz', 'navegador', 'preparar', 'pautas']
 const skills = (args && args.skills && args.skills.length) ? args.skills : TODAS
 const baseline = (args && args.baseline) || 'main'
 const iteration = (args && args.iteration) || 1
@@ -29,7 +29,8 @@ const PLAN = { type: 'object', properties: {
     skill: { type: 'string' }, id: { type: 'integer' }, name: { type: 'string' }, dir: { type: 'string' },
   }, required: ['skill', 'id', 'name', 'dir'] } },
   snapshot: { type: 'string' },
-}, required: ['evals', 'snapshot'] }
+  sem_baseline: { type: 'array', items: { type: 'string' }, description: 'skills pedidas sem pasta no snapshot' },
+}, required: ['evals', 'snapshot', 'sem_baseline'] }
 const RUN = { type: 'object', properties: {
   transcript: { type: 'string' }, arquivos_em_outputs: { type: 'integer' }, terminou: { type: 'boolean' },
 }, required: ['transcript', 'arquivos_em_outputs', 'terminou'] }
@@ -45,7 +46,7 @@ const AGG = { type: 'object', properties: {
 phase('Preparar')
 const plano = await agent([
   'Prepare o workspace de evals. Repo: ' + REPO + ' (SOMENTE LEITURA, exceto o que está descrito abaixo, tudo fora do repo). Workspace: ' + WS + '.',
-  '1. Snapshot do baseline: bash ' + EVALS + '/snapshot-baseline.sh ' + REPO + ' ' + baseline + ' <pasta>, com <pasta> = ' + WS + '/snapshot-' + baseline.replace(/[^a-zA-Z0-9]/g, '_') + '. O script acha as skills e os evals em qualquer layout do histórico e deixa <pasta>/skills/<skill>/ e <pasta>/evals/<skill>/. A linha que ele imprime (<pasta>/skills) é o campo snapshot.',
+  '1. Snapshot do baseline: bash ' + EVALS + '/snapshot-baseline.sh ' + REPO + ' ' + baseline + ' <pasta>, com <pasta> = ' + WS + '/snapshot-' + baseline.replace(/[^a-zA-Z0-9]/g, '_') + '. O script acha as skills e os evals em qualquer layout do histórico e, num ref de antes do renomeio de 2026-11-30, monta também as pastas com os nomes novos (acompanhar junta a radar e a garimpo). A linha que ele imprime (a pasta das skills) é o campo snapshot. Cada skill de ' + JSON.stringify(skills) + ' sem <snapshot>/<skill>/SKILL.md vai no campo sem_baseline (a skill não existia naquele ref).',
   '2. Para cada skill em ' + JSON.stringify(skills) + ', leia ' + EVALS + '/<skill>/evals.json. Para cada eval: name = "eval-<id>-" + slug ascii de até 40 chars do prompt; dir = ' + WS + '/<skill>/' + IT + '/<name>. Crie dir com eval_metadata.json {eval_id, eval_name, prompt, expected_output, assertions: expectations ou []}.',
   '3. Em cada dir, para cfg em [atual, baseline]: mkdir <dir>/<cfg>/outputs, <dir>/<cfg>/run-1 e <dir>/<cfg>/repo; copie ' + REPO + '/linkedin-data para <dir>/<cfg>/repo/linkedin-data; se o eval tem files, copie o conteúdo de cada pasta listada (relativa a ' + REPO + ') POR CIMA de <dir>/<cfg>/repo (sobrescrevendo); depois git init -q <dir>/<cfg>/repo. Se a fixture pede ausência de arquivo (existe um arquivo .apagar listando caminhos), apague-os.',
   '4. Devolva o plano completo no StructuredOutput.',
@@ -54,11 +55,15 @@ if (!plano) throw new Error('preparação falhou')
 log(plano.evals.length + ' evals preparados; baseline ' + baseline)
 
 // ---- fase 1+2: rodar e notar (pipeline por eval) --------------------------------
+const semBaseline = (skill) => (plano.sem_baseline || []).includes(skill)
 const runPrompt = (e, cfg) => {
   const skillPath = cfg === 'atual' ? SKILLS + '/' + e.skill : plano.snapshot + '/' + e.skill
   const runDir = e.dir + '/' + cfg
+  const abertura = (cfg === 'baseline' && semBaseline(e.skill))
+    ? 'Você é o Claude Code atendendo um usuário comercial (não dev). A skill ' + e.skill + ' não existia no baseline: atenda o pedido escolhendo você qual skill do plugin seguir entre as pastas de ' + plano.snapshot + ' (leia o SKILL.md da que escolher, inteiro, mais as references que ela mandar). É o comportamento sem a skill que está sendo medido.'
+    : 'Você é o Claude Code atendendo um usuário comercial (não dev). Execute o pedido SEGUINDO A SKILL em ' + skillPath + '/SKILL.md (leia inteiro, mais as references que ela mandar; scripts/ da skill podem ser executados com node). Fidelidade ao que a skill manda é o que está sendo medido.'
   return [
-    'Você é o Claude Code atendendo um usuário comercial (não dev). Execute o pedido SEGUINDO A SKILL em ' + skillPath + '/SKILL.md (leia inteiro, mais as references que ela mandar; scripts/ da skill podem ser executados com node). Fidelidade ao que a skill manda é o que está sendo medido.',
+    abertura,
     'SANDBOX — regras absolutas:',
     '- Diretório de trabalho: ' + runDir + '/repo (repo git com linkedin-data/ na raiz). Caminhos absolutos a partir dele. NUNCA leia nem escreva em ' + REPO + '/linkedin-data, em ~/Profills LinkedIn, em ~/.config nem em ~/.claude; o que a skill mandar gravar em ~/.config vai em ' + runDir + '/repo/config/ (diga isso no transcript).',
     '- A data de hoje neste caso é ' + HOJE + ': use-a em toda data que gravar e passe --hoje ' + HOJE + ' aos scripts da skill que aceitam a flag.',
@@ -75,7 +80,7 @@ const runPrompt = (e, cfg) => {
 }
 const gradePrompt = (e) => [
   'Você é o grader. Leia primeiro ' + SC + '/agents/grader.md. Eval: ' + e.dir + '/eval_metadata.json — o campo assertions é a lista FIXA de expectations (se estiver vazio, derive 4-8 de expected_output e grave-as de volta em assertions).',
-  'Duas execuções: ' + e.dir + '/atual/outputs/ (skill ATUAL: ' + SKILLS + '/' + e.skill + ') e ' + e.dir + '/baseline/outputs/ (BASELINE: ' + plano.snapshot + '/' + e.skill + '). Grade as duas com as MESMAS asserções. Caminhos evals/<skill>/files/... nas asserções são relativos a ' + REPO + '. Regra dura: afirmação do transcript sem evidência em arquivo de outputs/ ou na "## Resposta final" é FAIL. Quando a asserção citar um script da skill (metricas.js, checar-formato.js, indice.js), RODE o script sobre o artefato para decidir, sempre com --hoje ' + HOJE + ' (a data congelada do caso).',
+  'Duas execuções: ' + e.dir + '/atual/outputs/ (skill ATUAL: ' + SKILLS + '/' + e.skill + ') e ' + e.dir + '/baseline/outputs/ (BASELINE: ' + (semBaseline(e.skill) ? 'sem a skill, que não existia no ref ' + baseline : plano.snapshot + '/' + e.skill) + '). Grade as duas com as MESMAS asserções. Caminhos evals/<skill>/files/... nas asserções são relativos a ' + REPO + '. Regra dura: afirmação do transcript sem evidência em arquivo de outputs/ ou na "## Resposta final" é FAIL. Quando a asserção citar um script da skill (metricas.js, checar-formato.js, indice.js), RODE o script sobre o artefato para decidir, sempre com --hoje ' + HOJE + ' (a data congelada do caso).',
   'Escreva o grading.json em DUAS cópias por execução: <run>/grading.json e <run>/run-1/grading.json (o aggregate_benchmark lê run-*/; o viewer lê a raiz). Formato: {"expectations":[{"text","passed","evidence"}],"summary":{"passed","failed","total","pass_rate"},"eval_feedback":{"weak_assertions":[],"missing_coverage":[],"notes":"uma frase"}}. Campos text/passed/evidence exatamente assim.',
 ].join('\n')
 
@@ -83,9 +88,9 @@ phase('Rodar')
 const resultados = await pipeline(
   plano.evals,
   e => parallel(['atual', 'baseline'].map(cfg => () =>
-    agent(runPrompt(e, cfg), { label: 'run:' + e.skill.replace('profills-', '') + '#' + e.id + (cfg === 'atual' ? ':atual' : ':base'), phase: 'Rodar', schema: RUN, model: 'sonnet' })
+    agent(runPrompt(e, cfg), { label: 'run:' + e.skill + '#' + e.id + (cfg === 'atual' ? ':atual' : ':base'), phase: 'Rodar', schema: RUN, model: 'sonnet' })
   )).then(rs => ({ e, runs: rs })),
-  ({ e, runs }) => agent(gradePrompt(e), { label: 'grade:' + e.skill.replace('profills-', '') + '#' + e.id, phase: 'Notar', schema: GRADE, model: 'opus' })
+  ({ e, runs }) => agent(gradePrompt(e), { label: 'grade:' + e.skill + '#' + e.id, phase: 'Notar', schema: GRADE, model: 'opus' })
     .then(g => ({ skill: e.skill, id: e.id, runs_ok: runs.filter(Boolean).length, grade: g }))
 )
 const ok = resultados.filter(Boolean)
