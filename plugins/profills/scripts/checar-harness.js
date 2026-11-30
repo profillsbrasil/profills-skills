@@ -4,8 +4,9 @@
 // As skills não citam ferramenta de um harness: escrevem "pergunte com opções (intenção `perguntar`)", e
 // docs/harness/claude-code.md e docs/harness/codex.md dizem o que a intenção é em cada um. Este script
 // falha quando:
-//   - um SKILL.md, uma reference ou um asset em .md cita uma ferramenta, comando ou skill própria de um
-//     harness (tabela FERRAMENTAS), fora das EXCECOES;
+//   - um .md de skill (o SKILL.md, outro .md na raiz da pasta, como os passos da acompanhar, ou um .md de
+//     references/, assets/ ou playbooks/) cita uma ferramenta ou um comando de um harness (tabela
+//     FERRAMENTAS) ou chama uma skill pelo nome do jeito de um harness (chamadasPeloNome), fora das EXCECOES;
 //   - uma intenção citada nas skills não tem linha na tabela "## Intenções" dos dois adaptadores;
 //   - um SKILL.md não manda ler os dois adaptadores.
 // Uso:     node scripts/checar-harness.js [<pasta do plugin>]
@@ -39,14 +40,23 @@ const FERRAMENTAS = [
   { nome: '/chrome ou claude --chrome', harness: 'claude-code', padrao: /(^|[\s`(])\/chrome\b|claude --chrome/ },
   { nome: 'claude plugin', harness: 'claude-code', padrao: /\bclaude plugin\b/ },
   { nome: '-a claude-code', harness: 'claude-code', padrao: /-a claude-code\b/ },
-  { nome: '/<skill> (chamada pelo nome)', harness: 'claude-code', padrao: /(^|[\s`("'])\/profills-[a-z]+/ },
   { nome: 'request_user_input', harness: 'codex', padrao: /\brequest_user_input\w*/ },
   { nome: 'cua (navegação do Codex)', harness: 'codex', padrao: /\bcua_repl\b|\bcua\.\w+/ },
   { nome: 'node_repl', harness: 'codex', padrao: /\bnode_repl\b/ },
   { nome: 'exec_command / spawn_agent', harness: 'codex', padrao: /\b(exec_command|spawn_agent|wait_agent)\b/ },
   { nome: 'codex plugin', harness: 'codex', padrao: /\bcodex plugin\b/ },
-  { nome: '$<skill> (chamada pelo nome)', harness: 'codex', padrao: /\$profills-[a-z]+/ },
 ];
+
+// A chamada de uma skill pelo nome muda entre os harnesses (`/criar-post` no Claude Code, `$criar-post` no
+// Codex), por isso só o adaptador a escreve. Os nomes saem das pastas de skills/; o prefixo do plugin
+// (`/profills:criar-post`) também conta.
+function chamadasPeloNome(nomes) {
+  const nome = `(?:profills:)?(?:${nomes.join('|')})(?![\\w-])`;
+  return [
+    { nome: '/<skill> (chamada pelo nome)', harness: 'claude-code', padrao: new RegExp(`(^|[\\s\`("'])/${nome}`) },
+    { nome: '$<skill> (chamada pelo nome)', harness: 'codex', padrao: new RegExp(`\\$${nome}`) },
+  ];
+}
 
 // Citação permitida fora dos adaptadores: arquivo relativo à pasta do plugin, a ferramenta e o motivo.
 // Cada exceção precisa ter uso; a que sobrar sem uso vira problema, para a lista não crescer à toa.
@@ -58,14 +68,18 @@ const RE_LINHA_ADAPTADOR = /^\|\s*`([a-z][a-z-]*)`\s*\|/;
 
 const lerTexto = (caminho) => fs.readFileSync(caminho, 'utf8').replace(/^﻿/, '').replace(/\r\n/g, '\n');
 
+const nomesDasSkills = (raiz) => fs.readdirSync(path.join(raiz, 'skills'))
+  .filter((n) => /^[a-z][a-z-]*$/.test(n) && fs.statSync(path.join(raiz, 'skills', n)).isDirectory())
+  .sort();
+
 function arquivosDasSkills(raiz) {
   const skills = path.join(raiz, 'skills');
   const lista = [];
-  for (const nome of fs.readdirSync(skills).sort()) {
+  for (const nome of nomesDasSkills(raiz)) {
     const pasta = path.join(skills, nome);
-    if (!fs.statSync(pasta).isDirectory()) continue;
     if (fs.existsSync(path.join(pasta, 'SKILL.md'))) lista.push(path.join(pasta, 'SKILL.md'));
-    for (const sub of ['references', 'assets']) {
+    for (const f of fs.readdirSync(pasta).sort()) if (f.endsWith('.md') && f !== 'SKILL.md') lista.push(path.join(pasta, f));
+    for (const sub of ['references', 'assets', 'playbooks']) {
       const p = path.join(pasta, sub);
       if (!fs.existsSync(p)) continue;
       for (const f of fs.readdirSync(p).sort()) if (f.endsWith('.md')) lista.push(path.join(p, f));
@@ -105,6 +119,7 @@ function checar(raiz) {
     if (cobertas[harness] === null) saida.adaptador_ausente.push(rel);
   }
 
+  const ferramentas = [...FERRAMENTAS, ...chamadasPeloNome(nomesDasSkills(raiz))];
   const usadas = new Map();
   const excecoesUsadas = new Set();
   const arquivos = arquivosDasSkills(raiz);
@@ -116,7 +131,7 @@ function checar(raiz) {
     const linhas = texto.split('\n');
 
     linhas.forEach((linha, i) => {
-      for (const f of FERRAMENTAS) {
+      for (const f of ferramentas) {
         if (!f.padrao.test(linha)) continue;
         const excecao = EXCECOES.find((e) => e.arquivo === rel && e.ferramenta === f.nome);
         if (excecao) {

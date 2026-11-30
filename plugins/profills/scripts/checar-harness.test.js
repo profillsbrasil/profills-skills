@@ -19,7 +19,7 @@ function rodar(raiz) {
 const LEITURA = 'Leia `../../docs/harness/claude-code.md` no Claude Code e `../../docs/harness/codex.md` no Codex.';
 const adaptador = (ids) => `# Adaptador\n\n## Intenções\n\n| Intenção | Como |\n|---|---|\n${ids.map((id) => `| \`${id}\` | algo |`).join('\n')}\n\n## Outra seção\n\n| \`fora-da-tabela\` | não conta |\n`;
 
-function montar({ skill, claude = ['perguntar', 'abrir-pagina'], codex = ['perguntar', 'abrir-pagina'], reference = null }) {
+function montar({ skill, claude = ['perguntar', 'abrir-pagina'], codex = ['perguntar', 'abrir-pagina'], reference = null, extras = {}, outras = [] }) {
   const raiz = fs.mkdtempSync(path.join(os.tmpdir(), 'checar-harness-'));
   fs.mkdirSync(path.join(raiz, 'docs', 'harness'), { recursive: true });
   fs.writeFileSync(path.join(raiz, 'docs', 'harness', 'claude-code.md'), adaptador(claude));
@@ -28,6 +28,11 @@ function montar({ skill, claude = ['perguntar', 'abrir-pagina'], codex = ['pergu
   fs.mkdirSync(path.join(pasta, 'references'), { recursive: true });
   fs.writeFileSync(path.join(pasta, 'SKILL.md'), skill);
   if (reference) fs.writeFileSync(path.join(pasta, 'references', 'ref.md'), reference);
+  for (const [rel, texto] of Object.entries(extras)) {
+    fs.mkdirSync(path.dirname(path.join(pasta, rel)), { recursive: true });
+    fs.writeFileSync(path.join(pasta, rel), texto);
+  }
+  for (const nome of outras) fs.mkdirSync(path.join(raiz, 'skills', nome), { recursive: true });
   return raiz;
 }
 
@@ -85,9 +90,23 @@ caso('SKILL.md que não manda ler os adaptadores: falha', () => {
   assert.strictEqual(saida.sem_leitura_do_adaptador.length, 1);
 });
 
-caso('caminho com /profills- dentro de outro caminho não conta como chamada pelo nome', () => {
-  const raiz = montar({ skill: `# Teste\n\n${LEITURA}\n\nRode \`node "<pasta>/../profills-setup/scripts/mapa.js"\` e leia skills/profills-voz/SKILL.md.\n` });
-  assert.strictEqual(rodar(raiz).codigo, 0);
+caso('caminho com o nome de uma skill dentro de outro caminho não conta como chamada pelo nome', () => {
+  const raiz = montar({ skill: `# Teste\n\n${LEITURA}\n\nRode \`node "<pasta>/../preparar/scripts/mapa.js"\` e leia skills/voz/SKILL.md e DADOS/voz.md.\n`, outras: ['preparar', 'voz'] });
+  assert.strictEqual(rodar(raiz).codigo, 0, JSON.stringify(rodar(raiz).saida));
+});
+
+caso('chamada de skill pelo nome, com ou sem o prefixo do plugin: falha nos dois harnesses', () => {
+  const raiz = montar({ skill: `# Teste\n\n${LEITURA}\n\nDigite \`/voz\`.\nOu \`$criar-post\`.\nOu /profills:voz.\n`, outras: ['voz', 'criar-post'] });
+  const { codigo, saida } = rodar(raiz);
+  assert.strictEqual(codigo, 1);
+  assert.deepStrictEqual(saida.ferramentas_cruas.map((f) => [f.linha, f.harness]), [[5, 'claude-code'], [6, 'codex'], [7, 'claude-code']]);
+});
+
+caso('passo na raiz da skill e playbook também são lidos', () => {
+  const raiz = montar({ skill: `# Teste\n\n${LEITURA}\n`, extras: { 'lista.md': 'Pergunte com `AskUserQuestion`.\n', 'playbooks/rotina.md': 'Rode `cua.getState()`.\n' } });
+  const { codigo, saida } = rodar(raiz);
+  assert.strictEqual(codigo, 1);
+  assert.deepStrictEqual(saida.ferramentas_cruas.map((f) => f.arquivo), ['skills/profills-teste/lista.md', 'skills/profills-teste/playbooks/rotina.md']);
 });
 
 caso('o plugin do repo passa', () => {
