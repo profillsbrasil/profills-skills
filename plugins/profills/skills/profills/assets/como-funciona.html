@@ -46,7 +46,6 @@ code{font-family:var(--mono);font-size:.92em;background:var(--surface-2);border:
 .caminho li{display:flex;align-items:center;gap:8px}
 .caminho a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:999px;padding:6px 14px 6px 6px;font-weight:600;font-size:14px}
 .caminho a:hover{border-color:var(--accent)}
-.caminho .seta{color:var(--muted);font-size:14px}
 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--mono);font-size:12px;font-weight:700;flex:none}
 .caminho .lado a{border-style:dashed}
 .nota{color:var(--muted);font-size:13px;max-width:70ch}
@@ -126,21 +125,21 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:4px;padding:0
 
 <header class="topo">
   <span class="k">Skills da Profills · como funciona</span>
-  <h1>Você pede em português. O assistente faz, e você decide.</h1>
-  <p class="lead">São sete paradas. Em cada uma: o que você diz, o que o assistente faz e o que aparece na sua tela. As empresas e os números das telas são exemplos inventados.</p>
+  <h1>Você pede em português e o assistente faz o trabalho</h1>
+  <p class="lead">Uma skill é um comando do assistente para um tipo de trabalho. São oito, mostradas aqui em sete paradas. Cada parada mostra o que você diz, o que o assistente faz e o que aparece na sua tela. As empresas, as pessoas e os números das telas são inventados.</p>
 </header>
 
 <nav aria-label="As paradas">
   <ol class="caminho">
-    <li><a href="#porta"><span class="n">0</span>profills</a><span class="seta">→</span></li>
-    <li><a href="#preparar"><span class="n">1</span>preparar</a><span class="seta">→</span></li>
-    <li><a href="#identidade"><span class="n">2</span>identidade</a><span class="seta">→</span></li>
-    <li><a href="#acompanhar"><span class="n">3</span>acompanhar</a><span class="seta">→</span></li>
-    <li><a href="#pautas"><span class="n">4</span>pautas</a><span class="seta">→</span></li>
+    <li><a href="#porta"><span class="n">0</span>profills</a></li>
+    <li><a href="#preparar"><span class="n">1</span>preparar</a></li>
+    <li><a href="#identidade"><span class="n">2</span>identidade</a></li>
+    <li><a href="#acompanhar"><span class="n">3</span>acompanhar</a></li>
+    <li><a href="#pautas"><span class="n">4</span>pautas</a></li>
     <li><a href="#criar-post"><span class="n">5</span>criar-post</a></li>
     <li class="lado"><a href="#prospectar"><span class="n">6</span>prospectar</a></li>
   </ol>
-  <p class="nota" style="margin-top:10px">A 1 e a 2 você faz uma vez. A 3, a 4 e a 5 são a rotina da semana. A 6 é à parte, para achar com quem conversar. No Claude Code você também chama uma skill com <code>/</code> (<code>/pautas</code>); no Codex, com <code>$</code> (<code>$pautas</code>).</p>
+  <p class="nota" style="margin-top:10px">A 1 e a 2 você faz uma vez só. A 3, a 4 e a 5 se repetem toda semana. A 6 você usa quando quer achar com quem conversar. A oitava skill, a <code>navegador</code>, não tem parada: as outras a chamam sozinhas antes de abrir uma página. Você pode pedir em palavras ou chamar a skill pelo nome: no Claude Code é <code>/pautas</code>, e no Codex é <code>$pautas</code>.</p>
 </nav>
 
 <!-- 0 -->
@@ -148,7 +147,7 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:4px;padding:0
   <div class="txt">
     <div class="cab">
       <div class="linha"><span class="n">0</span><h2>Não sabe por onde começar</h2><span class="skill">profills</span></div>
-      <p>É a porta de entrada. Quando o pedido é vago ou passa por mais de uma skill, ela escolhe o roteiro e chama as outras na ordem certa. Pedido que já diz o que você quer vai direto para a skill dona.</p>
+      <p>É a porta de entrada. Use quando você não sabe qual skill pedir. Ela escolhe um roteiro e chama as outras na ordem certa. Se o seu pedido já diz o trabalho, como "gera um post sobre troca de formato", ele vai direto para a skill que faz esse trabalho.</p>
     </div>
     <div class="bloco"><h3>Você diz</h3>
       <div class="falas">
@@ -159,9 +158,9 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:4px;padding:0
     </div>
     <div class="bloco"><h3>O assistente faz</h3>
       <ol class="faz">
-        <li>Olha a sua pasta de dados em silêncio: tem lista de empresas? tem a sua identidade?</li>
-        <li>Escolhe um roteiro só e diz em uma frase o que vem pela frente.</li>
-        <li>Chama as skills na ordem e termina com uma recomendação, uma só.</li>
+        <li>Confere, sem perguntar nada, se a sua pasta já tem a lista de empresas e a sua identidade.</li>
+        <li>Escolhe um roteiro e avisa em uma frase o que vai fazer.</li>
+        <li>Chama as skills na ordem e termina com uma única recomendação.</li>
       </ol>
     </div>
   </div>
@@ -180,7 +179,7 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:4px;padding:0
   <div class="txt">
     <div class="cab">
       <div class="linha"><span class="n">1</span><h2>Deixar a máquina pronta</h2><span class="skill">preparar</span></div>
-      <p>Confere o que a máquina tem, instala o que falta e cria a pasta <code>Profills LinkedIn</code>, onde fica todo o seu trabalho. Quando as skills mudam, é ela que atualiza a pasta, guardando uma cópia antes.</p>
+      <p>Confere o que o seu computador tem, instala o que falta e cria a pasta <code>Profills LinkedIn</code>, onde fica todo o seu trabalho. Quando sai uma versão nova das skills, ela atualiza essa pasta e guarda antes uma cópia do que vai mudar.</p>
     </div>
     <div class="bloco"><h3>Você diz</h3>
       <div class="falas">
@@ -193,10 +192,10 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:4px;padding:0
       <ol class="faz">
         <li>Mostra uma tabela com cada peça e se ela está presente.</li>
         <li>Instala o que falta, um item por vez, explicando antes.</li>
-        <li>Abre o LinkedIn numa aba do seu navegador, lê só o título e fecha. A extensão só fica ✅ quando esse teste passa.</li>
+        <li>Abre o LinkedIn numa aba do seu navegador, lê só o título e fecha a aba. A extensão do navegador só conta como pronta quando esse teste passa.</li>
       </ol>
     </div>
-    <p class="guarda"><b>Fica guardado:</b> a pasta <code>Profills LinkedIn</code>, na sua pasta pessoal.</p>
+    <p class="guarda">A pasta <code>Profills LinkedIn</code> fica na sua pasta pessoal.</p>
   </div>
   <div class="tela" aria-label="Exemplo da tabela da preparar">
     <div class="barra"><i></i><i></i><i></i><span>conversa com o assistente</span></div>
@@ -204,10 +203,10 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:4px;padding:0
       <div class="rol"><table>
         <thead><tr><th>Peça</th><th>O que faz</th><th>Status</th></tr></thead>
         <tbody>
-          <tr><td>Plugin profills</td><td>Traz as 8 skills</td><td><span class="pill ok">✓ presente</span></td></tr>
-          <tr><td>humanize-pt-br</td><td>Tira as marcas de IA do texto</td><td><span class="pill ok">✓ presente</span></td></tr>
+          <tr><td>Plugin profills</td><td>Traz as 8 skills</td><td><span class="pill ok">presente</span></td></tr>
+          <tr><td>humanize-pt-br</td><td>Tira as marcas de IA do texto</td><td><span class="pill ok">presente</span></td></tr>
           <tr><td>Node</td><td>Roda as contas das skills</td><td><span class="pill bad">falta</span></td></tr>
-          <tr><td>Pasta de dados</td><td>Guarda empresas, coletas e rascunhos</td><td><span class="pill ok">✓ presente</span></td></tr>
+          <tr><td>Pasta de dados</td><td>Guarda empresas, coletas e rascunhos</td><td><span class="pill ok">presente</span></td></tr>
           <tr><td>Versão da pasta</td><td>Deixa a pasta no formato novo</td><td><span class="pill bad">antiga</span></td></tr>
           <tr><td>Identidade</td><td>Quem você é, o que vende e como fala</td><td><span class="pill bad">falta</span></td></tr>
           <tr><td>Extensão do navegador</td><td>Deixa ler o LinkedIn e o Instagram</td><td><span class="pill warn">a testar</span></td></tr>
@@ -238,7 +237,7 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:4px;padding:0
         <li>Grava as palavras que você nunca usa e os números que pode citar.</li>
       </ol>
     </div>
-    <p class="guarda"><b>Fica guardado:</b> o arquivo da sua identidade, <code>voz.md</code>.</p>
+    <p class="guarda">A sua identidade fica guardada no arquivo <code>voz.md</code>.</p>
   </div>
   <div class="tela" aria-label="Exemplo do arquivo da sua identidade">
     <div class="barra"><i></i><i></i><i></i><span>Profills LinkedIn / voz.md</span></div>
@@ -257,7 +256,7 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:4px;padding:0
   <div class="txt">
     <div class="cab">
       <div class="linha"><span class="n">3</span><h2>Acompanhar as empresas</h2><span class="skill">acompanhar</span></div>
-      <p>Guarda a lista de empresas que você acompanha e lê os posts recentes delas no LinkedIn e no Instagram, no seu navegador, com o seu login. Só lê: não curte, não segue, não comenta.</p>
+      <p>Guarda a lista de empresas que você acompanha e lê os posts recentes delas no LinkedIn e no Instagram. A leitura acontece no seu navegador, com o seu login, e a skill só lê as páginas.</p>
     </div>
     <div class="bloco"><h3>Você diz</h3>
       <div class="falas">
@@ -268,15 +267,15 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:4px;padding:0
     </div>
     <div class="bloco"><h3>O assistente faz</h3>
       <ol class="faz">
-        <li>Escolhe as empresas da rodada pela prioridade, dentro de um limite de páginas que protege a sua conta.</li>
-        <li>Abre a página de cada empresa, uma por vez, com pausas, e lê os posts.</li>
+        <li>Escolhe as empresas desta vez pela prioridade. Há um limite de páginas por vez, para proteger a sua conta.</li>
+        <li>Abre a página de uma empresa por vez, com pausas entre elas, e lê os posts.</li>
         <li>Monta o perfil de cada empresa, com os números de cada rede separados.</li>
         <li>Pergunta o que você não quer imitar de cada uma.</li>
       </ol>
     </div>
-    <p class="guarda"><b>Fica guardado:</b> a lista em <code>refs/</code> e as leituras em <code>catalog/</code>, uma pasta por rede e por dia.</p>
+    <p class="guarda">A lista fica guardada em <code>refs/</code> e as leituras em <code>catalog/</code>, com uma pasta para cada rede e cada dia.</p>
   </div>
-  <div class="tela" aria-label="Exemplo de coleta">
+  <div class="tela" aria-label="Exemplo de leitura das empresas">
     <div class="barra"><i></i><i></i><i></i><span>linkedin.com/company/alfa-envase/posts · só leitura</span></div>
     <div class="corpo">
       <div class="rol"><table>
@@ -286,10 +285,10 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:4px;padding:0
           <tr><td>Alfa Envase</td><td>Instagram</td><td class="num">9</td><td><span class="pill ok">lida</span></td></tr>
           <tr><td>Beta Rótulos</td><td>Instagram</td><td class="num">15</td><td><span class="pill ok">lida</span></td></tr>
           <tr><td>Gama Tampas</td><td>LinkedIn</td><td class="num">0</td><td><span class="pill neu">sem posts na semana</span></td></tr>
-          <tr><td>Delta Filmes</td><td>LinkedIn</td><td class="num">—</td><td><span class="pill warn">fica para a próxima rodada</span></td></tr>
+          <tr><td>Delta Filmes</td><td>LinkedIn</td><td class="num">0</td><td><span class="pill warn">fica para a próxima vez</span></td></tr>
         </tbody>
       </table></div>
-      <span class="ex">Exemplo. Se a rede pedir login ou mostrar aviso de atividade incomum, a leitura para na hora e o assistente avisa.</span>
+      <span class="ex">Exemplo. Se a rede pedir login ou mostrar aviso de atividade incomum, a leitura para na hora e o assistente avisa você.</span>
     </div>
   </div>
 </section>
@@ -299,7 +298,7 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:4px;padding:0
   <div class="txt">
     <div class="cab">
       <div class="linha"><span class="n">4</span><h2>Ver o que mudou e tirar pautas</h2><span class="skill">pautas</span></div>
-      <p>Responde "o que os concorrentes fizeram?". Compara a leitura nova com a anterior e entrega um boletim: o que cada empresa postou de novo, quem ficou sem leitura e por quê, e 3 pautas de post.</p>
+      <p>Responde à pergunta "o que os concorrentes fizeram?". Compara a leitura nova com a anterior e entrega um boletim. O boletim traz o que cada empresa postou de novo, quais empresas ficaram sem leitura e 3 pautas de post para você.</p>
     </div>
     <div class="bloco"><h3>Você diz</h3>
       <div class="falas">
@@ -309,25 +308,25 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:4px;padding:0
     </div>
     <div class="bloco"><h3>O assistente faz</h3>
       <ol class="faz">
-        <li>Se falta leitura, pede a coleta à <code>acompanhar</code>. Se a rodada anterior parou no meio, oferece ler só o que faltou.</li>
+        <li>Se falta leitura, pede à <code>acompanhar</code> que leia. Se a leitura anterior parou no meio, oferece ler só as empresas que faltaram.</li>
         <li>Separa o que é post novo do que já estava lá.</li>
         <li>Escreve 3 pautas, cada uma com o link do post que a sustenta.</li>
       </ol>
     </div>
-    <p class="guarda"><b>Fica guardado:</b> um boletim por dia em <code>boletins/</code>.</p>
+    <p class="guarda">Cada dia tem um boletim, guardado em <code>boletins/</code>.</p>
   </div>
   <div class="tela" aria-label="Exemplo de boletim">
     <div class="barra"><i></i><i></i><i></i><span>Profills LinkedIn / boletins / 2026-08-24.md</span></div>
     <div class="corpo doc">
       <div><h4>Boletim dos concorrentes, 24/08/2026</h4><p>4 empresas em 6 contas, 5 contas lidas, 11 posts novos.</p></div>
       <div><h4>Novidades</h4><ul>
-        <li><b>Alfa Envase, no LinkedIn:</b> 20/08, carrossel sobre troca de formato em 40 minutos. 84 curtidas, 14 comentários.</li>
-        <li><b>Beta Rótulos, no Instagram:</b> 21/08, vídeo da rotuladora em garrafa de 2 litros. 15 comentários.</li>
+        <li>Alfa Envase, no LinkedIn, em 20/08: carrossel sobre troca de formato em 40 minutos. 84 curtidas, 14 comentários.</li>
+        <li>Beta Rótulos, no Instagram, em 21/08: vídeo da rotuladora em garrafa de 2 litros. 15 comentários.</li>
       </ul></div>
       <div><h4>Pautas para você</h4><ul>
         <li><b>1.</b> Quanto custa uma troca de formato parada. Sustenta: post da Alfa de 20/08.</li>
         <li><b>2.</b> O que perguntar antes de comprar uma rotuladora. Sustenta: post da Beta de 21/08.</li>
-        <li><b>3.</b> O caso de Diadema contado pela perda, não pela máquina.</li>
+        <li><b>3.</b> O caso de Diadema contado pela perda que caiu.</li>
       </ul></div>
       <span class="ex">Exemplo resumido.</span>
     </div>
@@ -339,7 +338,7 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:4px;padding:0
   <div class="txt">
     <div class="cab">
       <div class="linha"><span class="n">5</span><h2>Escrever o post</h2><span class="skill">criar-post</span></div>
-      <p>Escreve de 3 a 5 versões na sua voz, para o LinkedIn, para o Instagram ou para os dois, e abre uma página com cada versão do jeito que ela aparece no feed. Post curto vale: só o limite da rede conta.</p>
+      <p>Escreve de 3 a 5 versões na sua voz, para o LinkedIn, para o Instagram ou para os dois, e abre uma página com cada versão do jeito que ela aparece no feed. Post curto vale. O único limite de tamanho é o da rede.</p>
     </div>
     <div class="bloco"><h3>Você diz</h3>
       <div class="falas">
@@ -350,13 +349,13 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:4px;padding:0
     </div>
     <div class="bloco"><h3>O assistente faz</h3>
       <ol class="faz">
-        <li>Lê a pauta, a sua identidade e o que a empresa de referência postou. Inspira, não copia.</li>
-        <li>Escreve as versões e confere cada uma: palavras banidas, limite da rede, o trecho antes do "ver mais".</li>
+        <li>Lê a pauta, a sua identidade e o post da empresa que serviu de referência. O texto da empresa serve de inspiração e o seu post sai escrito do zero.</li>
+        <li>Escreve as versões e confere em cada uma as palavras que você baniu, o limite da rede e o trecho que aparece antes do "ver mais".</li>
         <li>Abre a página de variações. Você clica em Copiar e diz a letra no chat.</li>
-        <li>Trecho <mark>[assim]</mark> é um dado seu que falta: ele pergunta, não inventa número.</li>
+        <li>Um trecho <mark>[assim]</mark> marca um dado seu que falta. O assistente pergunta esse dado a você antes de fechar o post.</li>
       </ol>
     </div>
-    <p class="guarda"><b>Fica guardado:</b> o rascunho final e as outras versões em <code>drafts/</code>. Quem publica é você, à mão.</p>
+    <p class="guarda">O rascunho final e as outras versões ficam guardados em <code>drafts/</code>. Quem publica é você.</p>
   </div>
   <div class="tela" aria-label="Exemplo da página de variações">
     <div class="barra"><i></i><i></i><i></i><span>drafts / 2026-08-24-troca-de-formato / variacoes.html</span></div>
@@ -390,7 +389,7 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:4px;padding:0
   <div class="txt">
     <div class="cab">
       <div class="linha"><span class="n">6</span><h2>Achar com quem conversar</h2><span class="skill">prospectar</span></div>
-      <p>Responde "quem comentou?". Lê os comentários dos seus posts e dos posts dos concorrentes que você acompanha e abre um relatório com cada pessoa, o quanto ela parece interessada e uma sugestão de como puxar conversa.</p>
+      <p>Responde à pergunta "quem comentou?". Lê os comentários dos seus posts e dos posts dos concorrentes que você acompanha e abre um relatório com cada pessoa, o quanto ela parece interessada e uma sugestão de como puxar conversa.</p>
     </div>
     <div class="bloco"><h3>Você diz</h3>
       <div class="falas">
@@ -400,13 +399,13 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:4px;padding:0
     </div>
     <div class="bloco"><h3>O assistente faz</h3>
       <ol class="faz">
-        <li>Confirma com você quais posts entram na rodada.</li>
+        <li>Confirma com você quais posts vai ler.</li>
         <li>Lê os comentários no seu navegador. Deixa de fora o autor do post, quem trabalha na empresa do post e quem só deu parabéns.</li>
-        <li>Lê cada comentário e diz: quente, morno ou frio, e por quê.</li>
-        <li>Abre o relatório. Quem pedir para não ser contatado sai da lista para sempre.</li>
+        <li>Classifica o interesse de cada pessoa como quente, morno ou frio e diz o motivo.</li>
+        <li>Abre o relatório. Quem pedir para não ser contatado deixa de aparecer nos relatórios seguintes.</li>
       </ol>
     </div>
-    <p class="guarda"><b>Fica guardado:</b> o relatório em <code>prospeccao/</code>, só no seu computador, sem o texto dos comentários. A mensagem quem manda é você, pela própria rede. Telefone de perfil não é para WhatsApp frio.</p>
+    <p class="guarda">O relatório fica guardado em <code>prospeccao/</code>, só no seu computador e sem o texto dos comentários. Quem manda a mensagem é você, pela própria rede. Não use telefone visto num perfil para mandar WhatsApp a quem não pediu contato.</p>
   </div>
   <div class="tela" aria-label="Exemplo do relatório de prospecção">
     <div class="barra"><i></i><i></i><i></i><span>prospeccao / 2026-08-24 / relatorio.html</span></div>
@@ -425,9 +424,9 @@ mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:4px;padding:0
 </section>
 
 <section class="regras" aria-label="O que vale em todas as skills">
-  <div><b>Nada sai em seu nome</b><p>As skills não publicam, não curtem, não seguem, não comentam e não mandam mensagem. O post sai como rascunho e a abordagem é sua.</p></div>
-  <div><b>É o seu navegador</b><p>A leitura acontece no navegador em que você já está logado, pela extensão do assistente, em ritmo de pessoa. Se a rede pedir login ou captcha, a leitura para.</p></div>
-  <div><b>Fica na sua máquina</b><p>Tudo vai para a pasta <code>Profills LinkedIn</code>. Abra o assistente dentro dela e ele começa a conversa já sabendo onde você parou.</p></div>
+  <div><b>Nada sai em seu nome</b><p>As skills não publicam, não curtem, não seguem, não comentam e não mandam mensagem. O post sai como rascunho, e é você quem publica e quem aborda cada pessoa.</p></div>
+  <div><b>É o seu navegador</b><p>A leitura acontece no navegador em que você já está logado, pela extensão do assistente, com pausas entre uma página e outra. Se a rede pedir login ou captcha, a leitura para e o assistente avisa você.</p></div>
+  <div><b>Fica na sua máquina</b><p>Tudo vai para a pasta <code>Profills LinkedIn</code>. Se você abrir o assistente dentro dessa pasta, ele começa a conversa sabendo onde você parou.</p></div>
 </section>
 
 <section class="nomes">
