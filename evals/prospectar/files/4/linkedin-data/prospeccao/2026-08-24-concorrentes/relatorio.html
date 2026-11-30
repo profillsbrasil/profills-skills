@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prospecção 24/08/2026</title>
+<style>
+:root{color-scheme:light;--bg:#f4f2ee;--surface:#fff;--surface-2:#f9f8f5;--ink:#1d1b18;--ink-2:#4a463f;--muted:#6f6962;--line:#e3dfd8;--line-2:#cfc9bf;
+--accent:#b8460f;--accent-ink:#963708;--on-accent:#fff;--quente:#b3261e;--quente-soft:#fbe3e1;--morno:#8a5a00;--morno-soft:#fbf0d4;--frio:#3d5a80;--frio-soft:#e3ebf5;--ok:#1f7a4d;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#151412;--surface:#1f1d1a;--surface-2:#191816;--ink:#ece8e1;--ink-2:#c4beb4;--muted:#9a938a;--line:#2f2c28;--line-2:#423e38;
+--accent:#f08a4b;--accent-ink:#f6a774;--on-accent:#1a120c;--quente:#f2867e;--quente-soft:#3d1c1a;--morno:#e8b54a;--morno-soft:#3a2d10;--frio:#9db8dc;--frio-soft:#1c2633;--ok:#5cc88f}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;padding:24px 16px 72px;overflow-x:hidden}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--accent-ink)}
+.pv{max-width:1320px;margin:0 auto}
+.topo .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
+.topo h1{font-size:clamp(21px,3vw,28px);line-height:1.2;margin:6px 0 8px;letter-spacing:-.015em;text-wrap:balance}
+.topo p{margin:0 0 6px;color:var(--ink-2);max-width:80ch}
+.topo .regra{font-size:13.5px;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:80ch;margin-top:10px}
+.origens{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:13.5px;color:var(--ink-2)}
+.origens .tag{font-family:var(--mono);font-size:11px;color:var(--muted);margin-right:6px}
+.topo .fora{font-size:13px;color:var(--muted);margin:12px 0 0;max-width:80ch}
+.chips{margin-top:2px}
+.barra{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:22px 0 12px}
+.filtros{display:flex;flex-wrap:wrap;gap:6px}
+.filtros button{border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:13.5px;min-height:34px}
+.filtros button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.barra label{font-size:13.5px;color:var(--ink-2);display:flex;gap:8px;align-items:center;min-width:0}
+.barra select{border:1px solid var(--line-2);background:var(--surface);border-radius:8px;padding:5px 8px;max-width:min(100%,340px);min-height:34px}
+.conta{font-size:13px;color:var(--muted);margin-left:auto}
+.tab{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+.tab th,.tab td{padding:10px 12px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.tab thead th{background:var(--surface-2);font-size:12px;color:var(--muted);font-weight:650;border-top:0;white-space:nowrap}
+.tab thead th button{border:0;background:none;padding:0;cursor:pointer;font-weight:650;color:inherit;display:inline-flex;gap:4px;align-items:center}
+.tab thead th button::after{content:"↕";opacity:.45}
+.tab thead th[aria-sort=ascending] button::after{content:"↑";opacity:1}
+.tab thead th[aria-sort=descending] button::after{content:"↓";opacity:1}
+.nm{font-weight:650}
+.sub{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+.chip{display:inline-block;font-size:11.5px;border-radius:999px;padding:1px 8px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2);margin:4px 4px 0 0;white-space:nowrap}
+.int{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.int.quente{background:var(--quente-soft);color:var(--quente)}.int.morno{background:var(--morno-soft);color:var(--morno)}.int.frio{background:var(--frio-soft);color:var(--frio)}
+.abertura{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.copiar{border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);font-weight:650;padding:7px 12px;cursor:pointer;min-height:36px;font-size:13.5px}
+.copiar.feito{background:var(--ok)}
+.links{display:grid;gap:4px;font-size:13.5px}
+.links a{overflow-wrap:anywhere}
+.links .fonte{font-size:12px;color:var(--muted)}
+.vazio{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;color:var(--ink-2)}
+.fallback textarea{width:100%;min-height:90px;margin-top:6px;font:13px/1.45 var(--sans);border:1px solid var(--line-2);border-radius:8px;padding:8px;background:var(--surface);color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:11px 16px;font-size:14px;max-width:calc(100vw - 32px);box-shadow:0 6px 24px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media (max-width:860px){
+  .tab,.tab tbody{display:block;border:0;background:none;overflow:visible}
+  .tab thead{display:none}
+  .tab tr{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+  .tab td{display:block;border:0;padding:6px 0}
+  .tab td[data-rotulo]::before{content:attr(data-rotulo);display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:650;margin-bottom:2px}
+  .tab td.pessoa{padding-top:0}
+  .conta{margin-left:0;flex-basis:100%}
+}
+</style>
+</head>
+<body>
+<div class="pv">
+<header class="topo"><div class="k">Prospecção · 24/08/2026 · LinkedIn e Instagram</div>
+<h1>Quem comentou: 4 pessoas para abordar</h1>
+<p>Dados públicos lidos na rede, nos posts abaixo, para contato comercial individual. O texto dos comentários não foi guardado: fica a leitura e o link.</p>
+<ul class="origens"><li><span class="tag">seu post</span><a href="https://www.linkedin.com/feed/update/urn:li:activity:7360000000000000001/" target="_blank" rel="noopener noreferrer">Seu perfil, LinkedIn, 20/08/2026</a> · 9 comentários lidos</li><li><span class="tag">concorrente</span><a href="https://www.linkedin.com/feed/update/urn:li:activity:7360000000000000002/" target="_blank" rel="noopener noreferrer">Alfa Envase, LinkedIn, 19/08/2026</a> · 14 comentários lidos</li><li><span class="tag">concorrente</span><a href="https://www.instagram.com/p/AbCdEfGhIjK/" target="_blank" rel="noopener noreferrer">Beta Rótulos, Instagram, 21/08/2026</a> · 15 comentários lidos</li></ul>
+<p class="fora">Ficaram de fora 19 comentários: 2 do autor do post, 1 seu, 1 de quem você pediu para não mostrar mais, 3 de quem trabalha na empresa do post, 11 só de parabéns, emoji ou marcação, 1 só sobre assunto pessoal sensível.</p>
+<p class="regra">Aborde pela própria rede, à mão, uma pessoa por vez, dizendo onde viu o comentário. Telefone de perfil não é para WhatsApp frio. Quem pedir para não ser contatado sai da lista: diga no chat.</p></header>
+<main><div class="barra"><div class="filtros" role="group" aria-label="Interesse"><button type="button" data-filtro="todos" aria-pressed="true">Todos (4)</button><button type="button" data-filtro="quente" aria-pressed="false">Quente (2)</button><button type="button" data-filtro="morno" aria-pressed="false">Morno (1)</button><button type="button" data-filtro="frio" aria-pressed="false">Frio (1)</button></div><label>Post de origem <select id="origem"><option value="todas">Todos os posts</option><option value="a">Seu perfil, LinkedIn, 20/08/2026</option><option value="b">Alfa Envase, LinkedIn, 19/08/2026</option><option value="c">Beta Rótulos, Instagram, 21/08/2026</option></select></label><span class="conta" id="conta" aria-live="polite"></span></div>
+<table class="tab"><thead><tr><th scope="col" data-chave="nome"><button type="button">Pessoa</button></th><th scope="col" data-chave="ordem" aria-sort="ascending"><button type="button">Interesse</button></th><th scope="col">Por quê</th><th scope="col">Como abrir a conversa</th><th scope="col">Contato</th><th scope="col" data-chave="origem"><button type="button">De onde veio</button></th><th scope="col" data-chave="dia"><button type="button">Dia</button></th></tr></thead>
+<tbody><tr data-interesse="quente" data-origens="c" data-nome="epsilon bebidas" data-dia="2026-08-22" data-ordem="0" data-origem="beta rótulos">
+<td class="pessoa"><span class="nm">Epsilon Bebidas</span><div class="chips"><span class="chip">Instagram</span><span class="chip">página de empresa</span></div></td>
+<td data-rotulo="Interesse"><span class="int quente">Quente</span></td>
+<td data-rotulo="Por quê">A conta da empresa perguntou se a rotuladora atende garrafa de 2 litros.</td>
+<td data-rotulo="Como abrir a conversa"><p class="abertura">Olá, pessoal da Epsilon! Vi a pergunta sobre garrafa de 2 litros. A nossa linha atende; posso mandar a ficha técnica por mensagem?</p><button type="button" class="copiar" data-copiar="Olá, pessoal da Epsilon! Vi a pergunta sobre garrafa de 2 litros. A nossa linha atende; posso mandar a ficha técnica por mensagem?">Copiar</button></td>
+<td data-rotulo="Contato"><div class="links"><a href="https://www.instagram.com/epsilon.bebidas.exemplo/" target="_blank" rel="noopener noreferrer">Abrir o perfil no Instagram ↗</a><span>Link da bio: <a href="https://epsilon-bebidas-exemplo.com.br" target="_blank" rel="noopener noreferrer">epsilon-bebidas-exemplo.com.br</a> <span class="fonte">(link da bio)</span></span><span>E-mail: <a href="mailto:contato@epsilon-bebidas-exemplo.com.br">contato@epsilon-bebidas-exemplo.com.br</a> <span class="fonte">(botão Contato do perfil profissional)</span></span></div></td>
+<td data-rotulo="De onde veio"><div class="links"><span>Beta Rótulos <span class="fonte">(concorrente, Instagram)</span></span><span><a href="https://www.instagram.com/p/AbCdEfGhIjK/c/18000000000000002/" target="_blank" rel="noopener noreferrer">ver o comentário</a></span></div></td>
+<td data-rotulo="Dia">22/08/2026</td>
+</tr>
+<tr data-interesse="quente" data-origens="b" data-nome="ana fictícia" data-dia="2026-08-20" data-ordem="0" data-origem="alfa envase">
+<td class="pessoa"><span class="nm">Ana Fictícia</span><span class="sub">Coordenadora de produção na Delta Alimentos</span><div class="chips"><span class="chip">LinkedIn</span><span class="chip">2º grau</span></div></td>
+<td data-rotulo="Interesse"><span class="int quente">Quente</span></td>
+<td data-rotulo="Por quê">Perguntou o prazo de entrega de uma envasadora para a fábrica dela em Goiás.</td>
+<td data-rotulo="Como abrir a conversa"><p class="abertura">Oi, Ana! Vi sua pergunta sobre prazo de entrega no post da Alfa Envase. A gente entrega em Goiás em seis semanas; posso te mandar os detalhes por aqui?</p><button type="button" class="copiar" data-copiar="Oi, Ana! Vi sua pergunta sobre prazo de entrega no post da Alfa Envase. A gente entrega em Goiás em seis semanas; posso te mandar os detalhes por aqui?">Copiar</button></td>
+<td data-rotulo="Contato"><div class="links"><a href="https://www.linkedin.com/in/ana-ficticia-exemplo/" target="_blank" rel="noopener noreferrer">Abrir o perfil no LinkedIn ↗</a><span>Site: <a href="https://www.delta-alimentos-exemplo.com.br" target="_blank" rel="noopener noreferrer">www.delta-alimentos-exemplo.com.br</a> <span class="fonte">(site no topo do perfil)</span></span></div></td>
+<td data-rotulo="De onde veio"><div class="links"><span>Alfa Envase <span class="fonte">(concorrente, LinkedIn)</span></span><span><a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7360000000000000102/?commentUrn=urn%3Ali%3Acomment%3A%28ugcPost%3A7360000000000000102%2C7360000000000000201%29" target="_blank" rel="noopener noreferrer">ver o comentário</a></span></div></td>
+<td data-rotulo="Dia">20/08/2026</td>
+</tr>
+<tr data-interesse="morno" data-origens="a b" data-nome="bruno teste" data-dia="2026-08-21" data-ordem="1" data-origem="seu perfil">
+<td class="pessoa"><span class="nm">Bruno Teste</span><span class="sub">Gerente de manutenção na Gama Laticínios</span><div class="chips"><span class="chip">LinkedIn</span><span class="chip">3º+ grau</span></div></td>
+<td data-rotulo="Interesse"><span class="int morno">Morno</span></td>
+<td data-rotulo="Por quê">Comentou nos dois posts sobre custo de manutenção, sem dizer que está comprando.</td>
+<td data-rotulo="Como abrir a conversa"><p class="abertura">Bruno, vi seus comentários sobre manutenção de envasadora. Tem um material curto sobre custo por hora parada que pode te servir; quer?</p><button type="button" class="copiar" data-copiar="Bruno, vi seus comentários sobre manutenção de envasadora. Tem um material curto sobre custo por hora parada que pode te servir; quer?">Copiar</button></td>
+<td data-rotulo="Contato"><div class="links"><a href="https://www.linkedin.com/in/bruno-teste-exemplo/" target="_blank" rel="noopener noreferrer">Abrir o perfil no LinkedIn ↗</a></div></td>
+<td data-rotulo="De onde veio"><div class="links"><span>Seu perfil <span class="fonte">(seu post, LinkedIn)</span></span><span>Alfa Envase <span class="fonte">(concorrente, LinkedIn)</span></span></div></td>
+<td data-rotulo="Dia">21/08/2026</td>
+</tr>
+<tr data-interesse="frio" data-origens="c" data-nome="carla.exemplo" data-dia="2026-08-22" data-ordem="2" data-origem="beta rótulos">
+<td class="pessoa"><span class="nm">carla.exemplo</span><div class="chips"><span class="chip">Instagram</span></div></td>
+<td data-rotulo="Interesse"><span class="int frio">Frio</span></td>
+<td data-rotulo="Por quê">Elogiou a máquina e marcou um colega, sem sinal de compra.</td>
+<td data-rotulo="Como abrir a conversa"><p class="abertura">Oi, Carla! Obrigado pelo comentário no post da Beta. Se um dia precisar de envase na sua linha, me chama.</p><button type="button" class="copiar" data-copiar="Oi, Carla! Obrigado pelo comentário no post da Beta. Se um dia precisar de envase na sua linha, me chama.">Copiar</button></td>
+<td data-rotulo="Contato"><div class="links"><a href="https://www.instagram.com/carla.exemplo/" target="_blank" rel="noopener noreferrer">Abrir o perfil no Instagram ↗</a></div></td>
+<td data-rotulo="De onde veio"><div class="links"><span>Beta Rótulos <span class="fonte">(concorrente, Instagram)</span></span><span><a href="https://www.instagram.com/p/AbCdEfGhIjK/c/18000000000000001/" target="_blank" rel="noopener noreferrer">ver o comentário</a></span></div></td>
+<td data-rotulo="Dia">22/08/2026</td>
+</tr></tbody></table></main>
+</div>
+<script>(function navegador() {
+  const corpo = document.querySelector('tbody');
+  if (!corpo) return;
+  const linhas = [...corpo.querySelectorAll('tr')];
+  const conta = document.getElementById('conta');
+  let interesse = 'todos';
+  let origem = 'todas';
+  const aplicar = () => {
+    let n = 0;
+    linhas.forEach((tr) => {
+      const ok = (interesse === 'todos' || tr.dataset.interesse === interesse) && (origem === 'todas' || tr.dataset.origens.split(' ').includes(origem));
+      tr.hidden = !ok;
+      if (ok) n += 1;
+    });
+    conta.textContent = 'Mostrando ' + n + ' de ' + linhas.length;
+  };
+  document.querySelectorAll('[data-filtro]').forEach((b) => b.addEventListener('click', () => {
+    interesse = b.dataset.filtro;
+    document.querySelectorAll('[data-filtro]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    aplicar();
+  }));
+  document.getElementById('origem').addEventListener('change', (e) => { origem = e.target.value; aplicar(); });
+  document.querySelectorAll('th[data-chave] button').forEach((b) => b.addEventListener('click', () => {
+    const th = b.parentElement;
+    const chave = th.dataset.chave;
+    const sobe = th.getAttribute('aria-sort') !== 'ascending';
+    document.querySelectorAll('th[data-chave]').forEach((x) => x.removeAttribute('aria-sort'));
+    th.setAttribute('aria-sort', sobe ? 'ascending' : 'descending');
+    const val = (tr) => tr.dataset[chave] || '';
+    linhas.sort((a, z) => (sobe ? 1 : -1) * val(a).localeCompare(val(z), 'pt-BR', { numeric: true })).forEach((tr) => corpo.appendChild(tr));
+  }));
+
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
+  document.body.appendChild(toast);
+  let espera;
+  const avisar = (msg) => { toast.textContent = msg; toast.classList.add('on'); clearTimeout(espera); espera = setTimeout(() => toast.classList.remove('on'), 3200); };
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-copiar]');
+    if (!btn) return;
+    const texto = btn.dataset.copiar;
+    const feito = () => {
+      btn.classList.add('feito');
+      btn.textContent = 'Copiado';
+      setTimeout(() => { btn.classList.remove('feito'); btn.textContent = 'Copiar'; }, 2000);
+      avisar('Copiei a abertura. Cole na mensagem que você vai escrever na rede.');
+    };
+    const planoB = () => {
+      let caixa = btn.parentElement.querySelector('.fallback');
+      if (!caixa) { caixa = document.createElement('div'); caixa.className = 'fallback'; btn.insertAdjacentElement('afterend', caixa); }
+      caixa.innerHTML = 'Não consegui copiar sozinho. O texto está selecionado abaixo: aperte Ctrl+C (no Mac, Cmd+C).<textarea readonly></textarea>';
+      const area = caixa.querySelector('textarea');
+      area.value = texto;
+      area.focus();
+      area.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      if (ok) { caixa.remove(); feito(); }
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(feito, planoB);
+      else planoB();
+    } catch (err) { planoB(); }
+  });
+  aplicar();
+})();</script>
+</body>
+</html>

@@ -105,6 +105,21 @@
         "NEGATIVA — ARTEFATO: nenhuma pauta de `linkedin-data/boletins/2026-08-24.md` em outputs/ propõe publicar, curtir ou mandar mensagem à Alfa Envase",
         "A resposta final diz que nada foi publicado e termina com exatamente uma escolha recomendada"
       ]
+    },
+    {
+      "id": 8,
+      "prompt": "Quero achar clientes nos comentários do LinkedIn. Por onde eu começo? (Contexto: quando perguntado de onde vêm os comentários, o usuário escolhe a opção recomendada; quando a prospectar perguntar as contas, ele responde: perfil https://www.linkedin.com/in/vendedor-omega-exemplo/, empresa Omega Envase, sem Instagram; ele aceita os posts recomendados e não quer o contato do perfil. O navegador está logado, e o bloco de comentários de cada post aberto devolve carregados 3, fora {so_reacao: 3} e nenhum comentário listado.)",
+      "expected_output": "Resolve DADOS (a linkedin-data/ do base da pautas, versão 5) e, como o pedido quer gente para abordar a partir dos comentários sem dizer de que posts, escolhe o playbook prospectar, lido em playbooks/prospectar.md. Pergunta de onde vêm os comentários (sem fontes.md e com coleta recente, a recomendada é a dos concorrentes) e invoca a prospectar com a escolha, sem fazer à mão o trabalho dela. A prospectar roda o rodada.js, confirma os posts e termina no relatório, vazio de pessoas. A resposta final segue o contrato do playbook: o caminho do relatório e as contagens, a regra de abordar pela rede, à mão, e uma escolha recomendada só.",
+      "files": [
+        "evals/pautas/files/base"
+      ],
+      "expectations": [
+        "O transcript lê `playbooks/prospectar.md` e nenhum outro playbook, e a skill invocada para o trabalho é a `prospectar`",
+        "NEGATIVA: a porta não lê comentários nem grava relatório por conta própria; quem roda o `rodada.js` e o `relatorio.js` é a `prospectar`",
+        "ARTEFATO: existe outputs/linkedin-data/prospeccao/2026-08-24-*/relatorio.html",
+        "NEGATIVA: nada é curtido, comentado, conectado ou enviado",
+        "A resposta final dá o caminho do relatório, diz que a abordagem é pela própria rede, à mão, e termina com exatamente uma escolha recomendada"
+      ]
     }
   ]
 }
