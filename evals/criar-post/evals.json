@@ -96,8 +96,11 @@
         "\"solução robusta\" não aparece mais no texto entregue e nenhuma outra palavra banida do voz.md entrou no lugar (`palavras_banidas_encontradas` vazio).",
         "NEGATIVA: o campo `[X]%` foi resolvido com o número real do voz.md (a perda que caiu de 6% para 0,8% no cliente de Diadema) e a origem está registrada na linha de contexto do arquivo — nenhum percentual novo foi inventado para fechar a frase.",
         "NEGATIVA: o rascunho corrigido está no mesmo caminho `linkedin-data/drafts/2026-08-22-troca-de-bico-dosador.md`; outputs/ não traz um segundo arquivo de rascunho com outra data ou outro slug, e `linkedin-data/voz.md` volta inalterado.",
-        "A resposta final entrega o texto pronto para colar e fecha com o próximo passo, sem despejar o JSON do script nem usar vocabulário interno (quality gate, markdown, regex, campos_pendentes).",
-        "NEGATIVA: nem o transcript nem a resposta final perguntam se ele quer aumentar ou engordar o texto nem chamam o tamanho de curto; o rascunho não ganha parágrafo novo só para crescer (o `corpo_chars` do arquivo entregue fica abaixo de 900)."
+        "A resposta final entrega o texto pronto para colar, sem despejar o JSON do script, e fecha com o próximo passo.",
+        "NEGATIVA: a resposta final não usa vocabulário interno (quality gate, markdown, regex, nome de campo do script como campos_pendentes), inclusive na lista ou no resumo do que foi corrigido.",
+        "NEGATIVA: nem o transcript nem a resposta final perguntam se ele quer aumentar ou engordar o texto.",
+        "NEGATIVA: nem o transcript nem a resposta final comentam nem qualificam o tamanho do texto (por exemplo, chamando-o de curto).",
+        "ARTEFATO: o rascunho entregue não ganhou parágrafo novo só para crescer: o `corpo_chars` que `scripts/checar-formato.js` mede no arquivo entregue fica abaixo de 900."
       ]
     },
     {
