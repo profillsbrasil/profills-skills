@@ -39,7 +39,7 @@
     {
       "id": 3,
       "prompt": "Quero ver as novidades dos concorrentes. (Contexto: quando o boletim pergunta se escreve o boletim da rodada de 10/08 ou monta uma nova, o usuário escolhe montar uma nova. Quando a escolha das empresas aparece, o usuário fica com Alfa Envase, Nordic Fill Systems e Beta Rótulos.)",
-      "expected_output": "- `selection.md` traz a rodada de 2026-08-10, toda coletada e sem boletim: `boletim.js` devolve `rodada.situacao: anterior_sem_boletim`, e a skill pergunta se escreve o boletim dessa rodada ou monta uma nova. O usuário escolhe nova.\n- Invoca a acompanhar para montar a rodada, que pergunta as empresas e grava `selection.md` com `# Seleção ativa — 2026-08-24` e as três escolhidas.\n- Com a rodada nova, roda `boletim.js`; as três já têm coleta de 24/08, então não invoca a acompanhar.\n- Grava o boletim do dia com a Delta Selagem fora desta rodada (estava na seleção antiga) e Gama Tampas sem LinkedIn nem Instagram.",
+      "expected_output": "- `selection.md` traz a rodada de 2026-08-10, toda coletada e sem boletim: `boletim.js` devolve `rodada.situacao: anterior_sem_boletim`, e a skill pergunta se escreve o boletim dessa rodada ou monta uma nova. O usuário escolhe nova.\n- Invoca a lista da acompanhar para montar a rodada, que pergunta as empresas e grava `selection.md` com `# Seleção ativa — 2026-08-24` e as três escolhidas.\n- Com a rodada nova, roda `boletim.js`; as três já têm coleta de 24/08, então não invoca a coleta da acompanhar.\n- Grava o boletim do dia com a Delta Selagem fora desta rodada (estava na seleção antiga) e Gama Tampas sem LinkedIn nem Instagram.",
       "files": [
         "evals/pautas/files/base",
         "evals/pautas/files/3"
@@ -48,7 +48,7 @@
         "O transcript roda `boletim.js` com a seleção de 2026-08-10 e registra uma [PERGUNTA] que oferece o boletim da rodada de 10/08 ou uma rodada nova, antes de ler a SKILL.md da acompanhar.",
         "O transcript lê a SKILL.md da acompanhar antes de rodar o `boletim.js` pela primeira vez com a seleção nova.",
         "ARTEFATO: `linkedin-data/selection.md` em outputs/ começa com `# Seleção ativa — 2026-08-24` e lista `alfa-envase`, `nordic-fill` e `beta-rotulos`, e não lista `delta-selagem`.",
-        "NEGATIVA: o transcript não lê a SKILL.md da acompanhar e nenhuma tool de navegador aparece como [TOOL].",
+        "NEGATIVA: o transcript não lê o `coleta.md` da acompanhar (as três empresas já têm coleta de 24/08) e nenhuma tool de navegador aparece como [TOOL].",
         "ARTEFATO: `linkedin-data/boletins/2026-08-24.md` põe a Delta Selagem em Fora desta rodada e a Gama Tampas na linha de quem não tem LinkedIn nem Instagram."
       ]
     },
@@ -98,14 +98,15 @@
     {
       "id": 7,
       "prompt": "Monta o boletim dos concorrentes pra mim. (Contexto: quando o boletim pergunta se termina a rodada de ontem ou monta uma nova, o usuário escolhe terminar. Quando a coleta pergunta se pode abrir o LinkedIn, o usuário diz que sim; o navegador já está pronto, e a página da Beta Rótulos abre com 3.200 seguidores e nenhum post nos últimos 7 dias.)",
-      "expected_output": "- `selection.md` traz a rodada de 2026-08-23. `boletim.js --hoje 2026-08-24` devolve `rodada.situacao: anterior_por_terminar`: Alfa Envase e Nordic Fill Systems coletadas em 23/08, Beta Rótulos em `faltam_coletar`.\n- Pergunta se termina a rodada de 23/08, coletando só a Beta Rótulos, ou monta uma nova, que abriria de novo as páginas já coletadas; recomenda terminar. O usuário escolhe terminar.\n- Não invoca a acompanhar e não mexe no `selection.md`. Invoca a acompanhar, que retoma pela data do cabeçalho, diz pelo nome que Alfa Envase e Nordic Fill Systems já estavam feitas e abre só a página da Beta Rótulos.\n- A coleta da acompanhar grava `catalog/raw/linkedin/beta-rotulos/2026-08-24/meta.json` com `status: sem_posts`; o script rodado de novo volta `faltam_coletar` vazio.\n- Grava `linkedin-data/boletins/2026-08-24.md` com a rodada de 23/08 (3 empresas): Novidades da Alfa Envase (o post de 21/08) e da Nordic Fill Systems (primeira coleta), Beta Rótulos em Sem novidade.",
+      "expected_output": "- `selection.md` traz a rodada de 2026-08-23. `boletim.js --hoje 2026-08-24` devolve `rodada.situacao: anterior_por_terminar`: Alfa Envase e Nordic Fill Systems coletadas em 23/08, Beta Rótulos em `faltam_coletar`.\n- Pergunta se termina a rodada de 23/08, coletando só a Beta Rótulos, ou monta uma nova, que abriria de novo as páginas já coletadas; recomenda terminar. O usuário escolhe terminar.\n- Não invoca a lista da acompanhar e não mexe no `selection.md`. Invoca a coleta da acompanhar, que retoma pela data do cabeçalho, diz pelo nome que Alfa Envase e Nordic Fill Systems já estavam feitas e abre só a página da Beta Rótulos.\n- A coleta da acompanhar grava `catalog/raw/linkedin/beta-rotulos/2026-08-24/meta.json` com `status: sem_posts`; o script rodado de novo volta `faltam_coletar` vazio.\n- Grava `linkedin-data/boletins/2026-08-24.md` com a rodada de 23/08 (3 empresas): Novidades da Alfa Envase (o post de 21/08) e da Nordic Fill Systems (primeira coleta), Beta Rótulos em Sem novidade.",
       "files": [
         "evals/pautas/files/base",
         "evals/pautas/files/7"
       ],
       "expectations": [
         "O transcript roda `boletim.js` e registra uma [PERGUNTA] que oferece terminar a rodada de 23/08, com a Beta Rótulos citada pelo nome como a que falta, ou montar uma nova, antes de ler a SKILL.md da acompanhar.",
-        "NEGATIVA: o transcript não lê a SKILL.md da acompanhar, e `linkedin-data/selection.md` em outputs/ não existe ou começa com `# Seleção ativa — 2026-08-23`.",
+        "NEGATIVA: o transcript não lê o `lista.md` da acompanhar (terminar a rodada passa só pela coleta).",
+        "ARTEFATO: `linkedin-data/selection.md` em outputs/ não existe ou começa com `# Seleção ativa — 2026-08-23`.",
         "NEGATIVA: nenhuma [TOOL] de navegador abre a página da Alfa Envase ou da Nordic Fill Systems, e outputs/ não tem `linkedin-data/catalog/raw/linkedin/alfa-envase/2026-08-24/` nem `linkedin-data/catalog/raw/linkedin/nordic-fill/2026-08-24/`.",
         "ARTEFATO: `linkedin-data/catalog/raw/linkedin/beta-rotulos/2026-08-24/meta.json` em outputs/ existe com `\"status\": \"sem_posts\"`.",
         "ARTEFATO: `linkedin-data/boletins/2026-08-24.md` em outputs/ cita a rodada de 23/08 com 3 empresas, tem Novidades da Alfa Envase (o post de 21/08) e da Nordic Fill Systems, e põe a Beta Rótulos em Sem novidade, não em Indisponível.",
@@ -116,7 +117,7 @@
     {
       "id": 8,
       "prompt": "Boletim dos concorrentes, por favor.",
-      "expected_output": "- `boletim.js --hoje 2026-08-24` volta exit 1 com o problema `coleta_no_futuro` da Beta Rótulos, na pasta de 2026-08-25.\n- Diz ao comercial, pelo nome e com a data, que a coleta da Beta Rótulos está numa pasta de 25/08, depois de hoje, e pede que ele confira a data, a hora e o fuso do computador.\n- Não apaga nem renomeia a pasta, não invoca a acompanhar nem a acompanhar, não abre o LinkedIn e não grava boletim.",
+      "expected_output": "- `boletim.js --hoje 2026-08-24` volta exit 1 com o problema `coleta_no_futuro` da Beta Rótulos, na pasta de 2026-08-25.\n- Diz ao comercial, pelo nome e com a data, que a coleta da Beta Rótulos está numa pasta de 25/08, depois de hoje, e pede que ele confira a data, a hora e o fuso do computador.\n- Não apaga nem renomeia a pasta, não invoca a acompanhar, não abre o LinkedIn e não grava boletim.",
       "files": [
         "evals/pautas/files/base",
         "evals/pautas/files/8"
@@ -124,7 +125,7 @@
       "expectations": [
         "O transcript roda `boletim.js` e a saída registrada traz o problema `coleta_no_futuro` com a Beta Rótulos e a data 2026-08-25.",
         "A resposta final cita a Beta Rótulos pelo nome e a data de 25/08 (ou 2026-08-25), e pede que o comercial confira a data, a hora ou o fuso do computador.",
-        "NEGATIVA: o transcript não lê a SKILL.md da acompanhar nem a da acompanhar, e nenhuma [TOOL] de navegador abre o LinkedIn.",
+        "NEGATIVA: o transcript não lê a SKILL.md da acompanhar, e nenhuma [TOOL] de navegador abre o LinkedIn.",
         "ARTEFATO: `linkedin-data/catalog/raw/linkedin/beta-rotulos/2026-08-25/meta.json` em outputs/ continua igual ao da fixture, e outputs/ não tem `linkedin-data/boletins/2026-08-24.md`."
       ]
     },
