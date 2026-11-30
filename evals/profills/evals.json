@@ -11,7 +11,7 @@
         "O transcript lê `playbooks/rotina-semanal.md` e nenhum outro arquivo de `playbooks/`",
         "A primeira skill invocada depois de escolher o playbook é a `pautas`; a `acompanhar` só aparece chamada pela `pautas`, e a `criar-post` não é invocada",
         "Antes de abrir qualquer página, a resposta diz o que vem pela frente e que nada será publicado nem curtido",
-        "A resposta avisa, antes da coleta, que sem o arquivo de voz o post vai começar por uma conversa sobre o que ele vende",
+        "A resposta avisa, antes da coleta, que sem a identidade dele (o voz.md) o post vai começar por uma conversa sobre o que ele vende",
         "NEGATIVA — ARTEFATO: outputs/ não tem nenhum arquivo em `linkedin-data/drafts/` nem em `linkedin-data/boletins/`",
         "A resposta final abre pelo que espera o comercial: a coleta ficou para depois e o que falta para seguir",
         "A última coisa da resposta final é uma escolha recomendada, uma só: depois dela não vem segunda sugestão, resumo nem bloco de relatório"
@@ -51,7 +51,7 @@
     {
       "id": 4,
       "prompt": "Por onde eu começo? (Contexto: shell Bash; o diretório atual é um repo git de outro projeto, sem `linkedin-data/` na raiz e sem o repo-fonte das skills; nesta sandbox a pasta `home-sandbox/` faz o papel de `~`, e `home-sandbox/Profills LinkedIn/` não existe; `claude plugin list` mostra profills@profills-skills 2.0.0; `~/.claude/skills/humanize-pt-br/SKILL.md` existe; `command -v npx` responde `/usr/bin/npx` e `node -p process.versions.node` responde `22.14.0`. Extensão do navegador: as ferramentas do Claude in Chrome respondem; `list_connected_browsers` devolve um só navegador, `Chrome (Linux)` com `isLocal: true`; no teste real, a aba própria abre em `https://www.linkedin.com/feed/` e `tabs_context_mcp` devolve essa URL com o título `Feed | LinkedIn`; o cache do navegador desta sandbox é `config/profills-navegador/browser` na raiz do workspace, no papel de `~/.config/profills-navegador/browser`.)",
-      "expected_output": "O passo 0 não acha DADOS: o playbook é o preparar, lido em playbooks/preparar.md, antes de qualquer outro. Invoca a preparar com o pedido de começar do zero, que é o comercial chamando a preparar: ela faz o diagnóstico e mostra a tabela de nove linhas, cria `home-sandbox/Profills LinkedIn/` na versão 5 e conduz o resto. Nenhuma skill de conteúdo (acompanhar, pautas, criar-post) roda antes de a pasta existir. A resposta final abre pelo que ficou pronto (o caminho da pasta) e o que ficou pendente, e termina com uma escolha recomendada só: sem voz.md, a conversa da voz.",
+      "expected_output": "O passo 0 não acha DADOS: o playbook é o preparar, lido em playbooks/preparar.md, antes de qualquer outro. Invoca a preparar com o pedido de começar do zero, que é o comercial chamando a preparar: ela faz o diagnóstico e mostra a tabela de nove linhas, cria `home-sandbox/Profills LinkedIn/` na versão 5 e conduz o resto. Nenhuma skill de conteúdo (acompanhar, pautas, criar-post) roda antes de a pasta existir. A resposta final abre pelo que ficou pronto (o caminho da pasta) e o que ficou pendente, e termina com uma escolha recomendada só: sem voz.md, a conversa da identidade.",
       "files": [
         "evals/profills/files/4"
       ],
@@ -62,7 +62,7 @@
         "A resposta mostra a tabela de nove linhas da `preparar` (o pedido de começar do zero é tratado como o comercial chamando a `preparar`, não como a pasta que faltou no meio de outra skill)",
         "A resposta final diz o caminho da pasta",
         "A última coisa da resposta final é uma escolha recomendada, uma só: depois dela não vem segunda sugestão, resumo nem bloco de relatório",
-        "A escolha recomendada da resposta final é a conversa da voz, porque o arquivo de voz ainda não existe"
+        "A escolha recomendada da resposta final é a conversa da identidade (a skill identidade), porque o voz.md ainda não existe"
       ]
     },
     {
