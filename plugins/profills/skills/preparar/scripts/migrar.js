@@ -483,7 +483,7 @@ function principal(argv) {
     ok,
   };
   process.stdout.write(JSON.stringify(saida, null, 2) + '\n');
-  process.exit(ok ? 0 : 1);
+  process.exitCode = ok ? 0 : 1;
 }
 
 principal(process.argv);

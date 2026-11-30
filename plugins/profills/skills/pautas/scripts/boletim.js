@@ -103,7 +103,7 @@ function lerColetas(dados, contas) {
 
 function cadenciaDe(coleta) {
   if (STATUS_SEM_POSTS.has(coleta.status)) return { data: coleta.data, n_posts: 0, posts_por_semana: 0, janela_dias: coleta.janela_dias, destaque: null };
-  const r = spawnSync(process.execPath, [METRICAS, coleta.pasta], { encoding: 'utf8' });
+  const r = spawnSync(process.execPath, [METRICAS, coleta.pasta], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   let m = null;
   try {
     m = JSON.parse(r.stdout);
@@ -301,7 +301,7 @@ function principal(argv) {
   const terminar = () => {
     saida.ok = saida.problemas.length === 0;
     process.stdout.write(JSON.stringify(saida, null, 2) + '\n');
-    process.exit(saida.ok ? 0 : 1);
+    process.exitCode = saida.ok ? 0 : 1;
   };
   if (!banco.nodeSuportado(process.versions.node)) {
     saida.problemas.push({ tipo: 'node_antigo', versao: process.versions.node, minimo: '22.13.0', detalhe: `o Node ${process.versions.node} não tem o SQLite de que o banco das coletas precisa; o boletim pede o Node 22.13 ou mais novo: a preparar conduz a atualização` });

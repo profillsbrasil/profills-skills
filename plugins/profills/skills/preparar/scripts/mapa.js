@@ -70,7 +70,7 @@ function lerVersao(dados) {
 }
 
 function lerIndice(dados, hoje) {
-  const r = spawnSync(process.execPath, [INDICE, path.join(dados, 'refs'), '--hoje', hoje], { encoding: 'utf8' });
+  const r = spawnSync(process.execPath, [INDICE, path.join(dados, 'refs'), '--hoje', hoje], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   let v;
   try {
     v = JSON.parse(r.stdout);
@@ -345,7 +345,7 @@ function principal(argv) {
   const saida = { arquivo, criado: false, fixo_atualizado: false, mapa_atualizado: false, import_claude: null, mapa, ok: false };
   const terminar = () => {
     process.stdout.write(JSON.stringify(saida, null, 2) + '\n');
-    process.exit(saida.ok ? 0 : 1);
+    process.exitCode = saida.ok ? 0 : 1;
   };
   const ler = (caminho) => {
     try {

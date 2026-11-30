@@ -288,7 +288,8 @@ if (n === 0) {
   resultado.ok = false;
   process.stdout.write(JSON.stringify(resultado, null, 2) + '\n');
   // exit 1 só quando a coleta não serve para perfil (status ≠ ok); aviso informativo não derruba o exit
-  process.exit(status === 'ok' ? 0 : 1);
+  process.exitCode = status === 'ok' ? 0 : 1;
+  return;
 }
 
 // ------------------------------------------------------------------- período
@@ -496,4 +497,4 @@ if (naoTextuais.length > 0) avisos.push(`${naoTextuais.length} campo(s) screensh
 
 resultado.ok = avisos.length === 0;
 process.stdout.write(JSON.stringify(resultado, null, 2) + '\n');
-process.exit(status === 'ok' ? 0 : 1);
+process.exitCode = status === 'ok' ? 0 : 1;

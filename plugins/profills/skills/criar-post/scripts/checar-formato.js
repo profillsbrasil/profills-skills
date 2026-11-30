@@ -351,7 +351,7 @@ function main() {
   resultado.ok = falhas.length === 0;
 
   process.stdout.write(JSON.stringify(resultado, null, 2) + '\n');
-  process.exit(resultado.ok ? 0 : 1);
+  process.exitCode = resultado.ok ? 0 : 1;
 }
 
 if (require.main === module) main();
