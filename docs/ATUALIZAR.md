@@ -136,7 +136,7 @@ flowchart LR
   prospectar --> prosp["prospeccao/<br/>relatórios, só nesta máquina"]
 ```
 
-Para ver cada passo com a tela que ele abre, peça ao assistente, com o plugin novo instalado: "me mostra como as skills funcionam". Ele abre no navegador um passeio de sete paradas, com exemplos.
+Para ver cada passo com a tela que ele abre, peça ao assistente, com o plugin novo instalado: "me mostra como as skills funcionam". Ele abre no navegador um tutorial em cartões, com a frase pronta para cada pedido e um exemplo da tela.
 
 ### Um exemplo de semana
 
@@ -336,7 +336,7 @@ Conte à pessoa só o que mudou e o que ficou para ela decidir, sem ler a tabela
 
 Peça à pessoa para dizer "o que eu faço hoje?". A porta `profills` tem de responder dizendo o roteiro que escolheu. Se a lista de empresas está vazia, ela oferece começar por ela; se há empresas, oferece a rotina da semana. A pessoa não precisa seguir agora: o teste é a porta responder.
 
-Depois abra o passeio pelas skills, para a pessoa ver como cada uma funciona agora: é o arquivo `assets/como-funciona.html` da skill `profills`, que a própria porta abre quando alguém pede "me mostra como as skills funcionam". Não o leia em voz alta: deixe a pessoa olhar e pergunte se ficou alguma dúvida.
+Se a `preparar` ainda não abriu o tutorial das skills, abra você: é o arquivo `assets/como-funciona.html` da skill `profills`, na seção `#novidades`, que mostra o que mudou e a frase pronta para cada pedido. Não o leia em voz alta: deixe a pessoa olhar e pergunte se ficou alguma dúvida.
 
 Feche dizendo três coisas: que as skills estão na versão nova, onde ficou a cópia da pasta antiga (`.backup/<data>/`) e qual é o próximo passo que você recomenda, um só.
 

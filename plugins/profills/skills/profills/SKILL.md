@@ -49,7 +49,7 @@ Concluído quando o pedido foi para a skill dona, ou quando ele é vago ou atrav
 
 ## Quando ele pergunta como funciona
 
-"Como funcionam as skills", "me mostra o que dá para fazer", "me ensina a usar": abra `assets/como-funciona.html` desta skill no navegador dele (intenção `abrir-arquivo`). É um passeio de sete paradas: em cada uma, o que ele diz, o que você faz e o que aparece na tela, com exemplos inventados. Diga em uma frase o que abriu e termine pela escolha recomendada do estado dele: a tabela de "Por onde eu começo" do passo 2 diz qual é.
+"Como funcionam as skills", "me mostra o que dá para fazer", "me ensina a usar": abra `assets/como-funciona.html` desta skill no navegador dele (intenção `abrir-arquivo`). É um tutorial em cartões, um por coisa que ele pode querer fazer, cada um com a frase pronta para copiar, o que acontece e um exemplo da tela. Abra na seção `#comecar` quando ele nunca usou, e na `#novidades` quando ele diz que já usava a versão antiga. Diga em uma frase o que abriu e termine pela escolha recomendada do estado dele: a tabela de "Por onde eu começo" do passo 2 diz qual é.
 
 Não leia a página em voz alta nem a resuma no chat. Concluído quando a página abriu, ou, sem navegador para abrir, quando você disse o caminho do arquivo.
 
