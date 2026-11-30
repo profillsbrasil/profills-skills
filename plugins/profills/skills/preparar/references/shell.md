@@ -1,12 +1,12 @@
 # Mesma checagem, dois shells
 
-A ferramenta de shell depende do sistema e do harness (a seção Shell do adaptador diz o que se sabe de cada um): Linux e Mac usam Bash; no Windows pode ser Git Bash ou PowerShell. Descubra qual você tem pelo primeiro comando que rodar — erro de sintaxe em `command -v` significa PowerShell. A partir daí, use a coluna certa.
+Linux e Mac usam Bash. No Windows, o shell pode ser Git Bash ou PowerShell, conforme o sistema e o harness (a seção Shell do adaptador diz o que se sabe de cada um). Descubra qual você tem pelo primeiro comando que rodar: erro de sintaxe em `command -v` quer dizer PowerShell. Daí em diante, use a coluna desse shell.
 
-`<DADOS>` é placeholder: **resolva o caminho antes de rodar** qualquer linha que o contenha (`linkedin-data/` na raiz do repo-fonte; senão `$HOME/Profills LinkedIn` no Bash e `$env:USERPROFILE\Profills LinkedIn` no PowerShell). O caminho mostrado ao usuário é sempre no formato do sistema dele: `/home/nome/Profills LinkedIn` ou `C:\Users\NOME\Profills LinkedIn`.
+`<DADOS>` é um marcador de lugar. Resolva o caminho antes de rodar qualquer linha que o contenha: `linkedin-data/` na raiz do repo-fonte, ou fora dele `$HOME/Profills LinkedIn` no Bash e `$env:USERPROFILE\Profills LinkedIn` no PowerShell. O caminho que o usuário vê está sempre no formato do sistema dele: `/home/nome/Profills LinkedIn` ou `C:\Users\NOME\Profills LinkedIn`.
 
 | Checagem | Bash (Linux, Mac, Git Bash) | PowerShell (Windows sem Git) |
 |---|---|---|
-| Estou num repo git? | `git rev-parse --show-toplevel` | igual (sem `git` instalado o comando não existe → você não está num repo, a linha seguinte não se aplica; use `HOME`) |
+| Estou num repo git? | `git rev-parse --show-toplevel` | igual. Sem `git` instalado o comando não existe: você não está num repo, a linha seguinte não se aplica, e a pasta vai para `HOME` |
 | É o repo-fonte? | `test -f "$(git rev-parse --show-toplevel)/plugins/profills/skills/preparar/SKILL.md"` | `Test-Path "$(git rev-parse --show-toplevel)\plugins\profills\skills\preparar\SKILL.md"` |
 | npx existe? | `command -v npx` | `Get-Command npx` |
 | Versão do Node (22.13 ou mais nova)? | `node -p process.versions.node` | `node -p "process.versions.node"` |
@@ -17,11 +17,11 @@ A ferramenta de shell depende do sistema e do harness (a seção Shell do adapta
 | Criar `DADOS` | `mkdir -p "<DADOS>/refs" "<DADOS>/catalog/raw/linkedin" "<DADOS>/drafts" "<DADOS>/boletins"` | `New-Item -ItemType Directory -Force "<DADOS>\refs","<DADOS>\catalog\raw\linkedin","<DADOS>\drafts","<DADOS>\boletins"` |
 | Marcar pasta nova como versão 5 | `printf '{"versao_dados": 5, "atualizado_em": "%s"}\n' "$(date +%F)" > "<DADOS>/.profills.json"` | `Set-Content -Path "<DADOS>\.profills.json" -Value ('{"versao_dados": 5, "atualizado_em": "' + (Get-Date -Format yyyy-MM-dd) + '"}')` |
 
-O marcador vale só para pasta **criada agora**, vazia. Pasta que já existia passa pelo `scripts/migrar.js` (passo 4 do `SKILL.md`), que converte o que precisa e grava o marcador por último.
+O marcador vale só para pasta criada agora, vazia. Pasta que já existia passa pelo `scripts/migrar.js` (passo 4 do `SKILL.md`), que converte o que precisa e grava o marcador por último.
 
 ## `.gitignore`, só no caso repo-fonte
 
-Dentro do repo-fonte a pasta é `linkedin-data/` e está sob git: a seleção da rodada é efêmera e as imagens da coleta são pesadas. Se `linkedin-data/.gitignore` não existir, crie com este conteúdo:
+Dentro do repo-fonte a pasta é `linkedin-data/` e fica sob git. A seleção da rodada é efêmera e as imagens da coleta são pesadas, então ficam fora. Se `linkedin-data/.gitignore` não existir, crie com este conteúdo:
 
 ```
 # Dados brutos pesados da coleta — não versionar
@@ -44,8 +44,8 @@ indice.db-shm
 prospeccao/
 ```
 
-Versionados de propósito: `refs/`, `catalog/*.md`, `catalog/raw/**/*.json`, `drafts/`, `voz.md`, `AGENTS.md`, `CLAUDE.md` e `.profills.json`. Ignorado de verdade quando `git check-ignore linkedin-data/selection.md linkedin-data/indice.db linkedin-data/prospeccao/x` responde os três caminhos. Fora do repo-fonte (`~/Profills LinkedIn/`) não há git — nada a ignorar.
+Ficam versionados de propósito: `refs/`, `catalog/*.md`, `catalog/raw/**/*.json`, `drafts/`, `voz.md`, `AGENTS.md`, `CLAUDE.md` e `.profills.json`. O ignore funciona quando `git check-ignore linkedin-data/selection.md linkedin-data/indice.db linkedin-data/prospeccao/x` responde os três caminhos. Fora do repo-fonte (`~/Profills LinkedIn/`) não há git, e não há nada a ignorar.
 
 ## cmd.exe
 
-Os comandos de instalação (o do plugin e o `npx skills add …`) são idênticos nos dois shells — e também no `cmd.exe`, caso o usuário os digite por conta própria. O `cmd.exe` é a exceção para caminhos: ele **não** expande `~`; para mandar o usuário abrir a pasta, dê o caminho completo `C:\Users\NOME\Profills LinkedIn`.
+Os comandos de instalação (o do plugin e o `npx skills add …`) são idênticos no Bash, no PowerShell e também no `cmd.exe`, caso o usuário os digite por conta própria. Para caminhos, o `cmd.exe` é a exceção: ele não expande `~`. Para mandar o usuário abrir a pasta, dê o caminho completo `C:\Users\NOME\Profills LinkedIn`.

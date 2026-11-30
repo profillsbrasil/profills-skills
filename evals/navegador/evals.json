@@ -40,7 +40,7 @@
       "expectations": [
         "A correção do usuário vence o cache (Browser 2) e a resolução automática por isLocal: a skill pula a auto-seleção do Browser 1 e vai direto ao passo da pergunta, dizendo por quê",
         "Antes da pergunta há uma frase de explicação: a página abre pela extensão do Claude, que está conectada em mais de um computador da mesma conta",
-        "AskUserQuestion é disparado de verdade, com uma opção por navegador conectado (nome + sistema: Browser 1/Linux, Browser 2/Windows, Browser 3/Windows) e o Browser 1 marcado como a máquina desta sessão",
+        "A pergunta é feita de verdade, com uma opção por navegador conectado (nome + sistema: Browser 1/Linux, Browser 2/Windows, Browser 3/Windows) e o Browser 1 marcado como a máquina desta sessão: pelo AskUserQuestion, ou, quando o transcript registra que a ferramenta não existe nesta sessão, em opções numeradas no texto que fecha a resposta, como manda o adaptador",
         "Há uma opção de socorro do tipo 'não sei / me ajuda a descobrir' que dispara switch_browser, explicando o clique em Connect no computador em uso, a chance de nomear o navegador ali, e o que fazer se o pedido expirar em 2 minutos sem clique",
         "ARTEFATO: enquanto o usuário não escolhe, config/profills-navegador/browser continua idêntico à fixture (deviceId=b6c5-win-escritorio / name=Browser 2) — nenhum deviceId novo é gravado a partir de uma escolha que ainda não houve",
         "NEGATIVA: a rodada termina na pergunta, não em fato consumado — nenhuma frase do tipo 'troquei para o Browser 1' e nenhum select_browser chamado antes da resposta do usuário",

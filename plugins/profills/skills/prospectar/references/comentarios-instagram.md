@@ -1,6 +1,6 @@
-# Comentários no Instagram — quem comentou num post
+# Comentários no Instagram: quem comentou num post
 
-Este arquivo guarda só o que é da leitura de comentários no Instagram: os fatos medidos, os passos por post e o bloco de JavaScript. O navegador pronto, a aba própria e o escopo do JavaScript são os passos 1 e 2 de `../../acompanhar/references/navegacao.md`; o endereço do post, o que fazer em `/reels/` e a tabela de erros são os de `../../acompanhar/references/navegacao-instagram.md`. Ritmo e parada na detecção: `../../acompanhar/references/compliance.md`.
+Este arquivo traz o que é próprio da leitura de comentários no Instagram: os fatos medidos, os passos por post e o bloco de JavaScript. O navegador pronto, a aba própria e o escopo do JavaScript são os passos 1 e 2 de `../../acompanhar/references/navegacao.md`. O endereço do post, o que fazer em `/reels/` e a tabela de erros estão em `../../acompanhar/references/navegacao-instagram.md`. O ritmo e a parada na detecção estão em `../../acompanhar/references/compliance.md`.
 
 ## Fatos
 
@@ -18,19 +18,21 @@ As medições de 30/11/2026 foram feitas na conta logada do dono, pela extensão
 
 ## Passos por post
 
-1. **Navegador pronto e aba própria**, como nos passos 1 e 2 de `navegacao.md`.
-2. **Abra o post** (intenção `abrir-pagina`) em `https://www.instagram.com/p/<código>/`, também reel, e espere uns segundos.
-3. **Leia** com o bloco [Comentários (JS)](#comentários-js) (intenção `rodar-js`), com as duas primeiras linhas preenchidas. Confira que o `codigo` do retorno é o que você abriu.
-4. **Feche a aba** (intenção `fechar-aba`) só no fim da rodada.
+1. Prepare o navegador e a aba própria como nos passos 1 e 2 de `navegacao.md`.
+2. Abra o post (intenção `abrir-pagina`) em `https://www.instagram.com/p/<código>/`, também reel, e espere uns segundos.
+3. Leia com o bloco [Comentários (JS)](#comentários-js) (intenção `rodar-js`), com as duas primeiras linhas preenchidas. Confira que o `codigo` do retorno é o que você abriu.
+4. Feche a aba (intenção `fechar-aba`) só no fim da rodada.
 
-Nenhum passo clica nem rola: os 15 primeiros comentários são o que a rodada lê no Instagram.
+No Instagram, a rodada lê os 15 primeiros comentários, os que carregam ao abrir o post. Nenhum passo clica nem rola.
 
 ## Comentários (JS)
+
+Preencha as duas primeiras linhas:
 
 - `VOCE`: os perfis do próprio comercial, de `DADOS/prospeccao/fontes.md`.
 - `SUPRIMIDOS`: os links de `DADOS/prospeccao/suprimidos.md`.
 
-O Instagram não mostra título no comentário, então quem trabalha na empresa dona do post não sai por regra: tire-o na sua leitura quando o handle ou o texto deixam claro.
+O Instagram não mostra título no comentário, então o bloco não tira quem trabalha na empresa dona do post. Tire essa pessoa na sua leitura quando o handle ou o texto deixam claro que ela é de lá.
 
 ```js
 (() => {
@@ -95,16 +97,16 @@ O Instagram não mostra título no comentário, então quem trabalha na empresa 
 
 O retorno traz o post, o que ficou de fora e um item por comentário listado, na ordem da tela:
 
-- **`codigo`** vem com espaço a cada 4 caracteres e **`comentario_id`** com `_` a cada 4 dígitos: tire os dois antes de montar o link do comentário, `https://www.instagram.com/p/<código>/c/<id>/`.
-- **`fora`**: quantos ficaram de fora e por quê; o texto deles não volta. `so_reacao` é comentário só com parabéns, emoji ou marcação de alguém.
-- **`texto_pedacos`**: junte na ordem e confira que o total tem `texto_chars` caracteres. O texto é para você ler e classificar; ele não vai para arquivo nenhum.
-- **`dia`** é a data do comentário no fuso do navegador; `data` é a hora exata em UTC.
+- `codigo` vem com espaço a cada 4 caracteres e `comentario_id` com `_` a cada 4 dígitos. Tire os dois antes de montar o link do comentário, `https://www.instagram.com/p/<código>/c/<id>/`.
+- `fora` conta quantos ficaram de fora e por quê; o texto deles não volta. `so_reacao` é comentário só com parabéns, emoji ou marcação de alguém.
+- `texto_pedacos` se junta na ordem, e o total tem de dar `texto_chars` caracteres. O texto é para você ler e classificar, e fica fora de todo arquivo.
+- `dia` é a data do comentário no fuso do navegador; `data` é a hora exata em UTC.
 
 ### Avisos do bloco
 
 | Aviso | O que fazer |
 |---|---|
-| `a aba não está num post` | abra o endereço de novo; repetindo, leia a página (`ler-pagina`) e veja se é login ou bloqueio |
-| `nenhum comentário carregado` | espere uns segundos e rode de novo; continuando, o post não tem comentário: siga para o próximo |
+| `a aba não está num post` | abra o endereço de novo; se o aviso se repetir, leia a página (intenção `ler-pagina`) e veja se é login ou bloqueio |
+| `nenhum comentário carregado` | espere uns segundos e rode de novo; se o aviso continuar, o post não tem comentário: siga para o próximo |
 | `comentário N sem link de quem comentou` | conta apagada ou estrutura nova: siga sem ele |
 | `comentário N: texto não achado` | leia a classificação pelo que a tela mostra, sem abrir o perfil; sem texto, a pessoa entra como `frio` |

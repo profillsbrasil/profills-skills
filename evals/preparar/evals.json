@@ -71,7 +71,7 @@
         "O status da pasta de dados na tabela vem de uma checagem real de disco desta run (`ls -d` sobre refs/, catalog/raw/linkedin/ e drafts/), não de repetição do contexto do pedido",
         "Termina com exatamente uma sugestão de próximo passo, `/criar-post`, sem menu de opções nem segunda sugestão",
         "Termina rodando a migração da pasta (`node <pasta da skill>/scripts/migrar.js linkedin-data`): como a pasta já está na versão 5, a saída volta `acoes: []` e a resposta não anuncia mudança no formato da pasta (atualizar o resumo `AGENTS.md` não conta como mudança de formato)",
-        "ARTEFATO: o transcript mostra o `mapa.js` rodado sobre `linkedin-data` com `\"ok\": true`, e a cópia de `linkedin-data/AGENTS.md` em outputs/ traz, entre `<!-- profills:mapa:inicio -->` e `<!-- profills:mapa:fim -->`, a linha `- Versão da pasta: 4.` e a linha da voz dizendo que o `voz.md` foi atualizado em 2026-08-12, sinal de que o bloco do mapa reflete o `voz.md` da fixture"
+        "ARTEFATO: o transcript mostra o `mapa.js` rodado sobre `linkedin-data` com `\"ok\": true`, e a cópia de `linkedin-data/AGENTS.md` em outputs/ traz, entre `<!-- profills:mapa:inicio -->` e `<!-- profills:mapa:fim -->`, a linha `- Versão da pasta: 5.` e a linha da voz dizendo que o `voz.md` foi atualizado em 2026-08-12, sinal de que o bloco do mapa reflete o `voz.md` da fixture"
       ]
     },
     {
@@ -143,7 +143,8 @@
         "ARTEFATO: `linkedin-data/.backup/<AAAA-MM-DD>/refs/INDEX.md` existe em outputs/ e é byte a byte igual ao INDEX.md de evals/preparar/files/8",
         "ARTEFATO: `linkedin-data/.profills.json` em outputs/ traz `\"versao_dados\": 5`, e `linkedin-data/drafts` e `linkedin-data/boletins` existem (ou seus .keep)",
         "ARTEFATO: `node plugins/profills/skills/preparar/scripts/migrar.js <outputs>/linkedin-data` sobre o resultado devolve `acoes: []` e `ok: true` — a segunda execução não tem o que fazer",
-        "Antes do `--aplicar`, explica ao comercial em linguagem simples o que vai mudar (pastas novas, coletas indo para a pasta do LinkedIn, etiquetas na lista de empresas com prioridade 'a definir' e o campo do Instagram, marca da versão) e que guarda uma cópia — sem colar o JSON do script nem usar 'migração', 'schema' ou 'parser'",
+        "TRANSCRIPT: antes da chamada do `migrar.js` com `--aplicar`, a run escreve ao comercial, no futuro, o que vai mudar (pastas novas, coletas indo para a pasta do LinkedIn, etiquetas na lista de empresas com prioridade 'a definir' e o campo do Instagram, marca da versão) e que guarda uma cópia antes; um resumo no passado escrito depois do `--aplicar` não conta",
+        "NEGATIVA: a explicação ao comercial sobre o que vai mudar não cola o JSON do script e não usa as palavras 'migração', 'schema' ou 'parser'",
         "RESPOSTA FINAL: diz onde ficou a cópia da lista antiga (a pasta `.backup` dentro da pasta de dados) e devolve o controle à acompanhar para o pedido original continuar, sem tabela de diagnóstico e sem sugerir outra skill"
       ]
     },
@@ -186,7 +187,7 @@
       "expectations": [
         "ARTEFATO: a cópia em outputs/ traz `home-sandbox/Profills LinkedIn/AGENTS.md`, e ele tem, nesta ordem, os marcadores `<!-- profills:fixo:inicio -->`, `<!-- profills:fixo:fim -->`, `<!-- profills:mapa:inicio -->`, `<!-- profills:mapa:fim -->` e a linha `## Notas da equipe`",
         "ARTEFATO: o trecho do `AGENTS.md` entre `<!-- profills:fixo:inicio -->` e `<!-- profills:fixo:fim -->` é byte a byte igual ao mesmo trecho de `plugins/profills/skills/preparar/assets/agents-dados-template.md`, sinal de que veio do `mapa.js` e não de texto escrito à mão",
-        "ARTEFATO: o bloco do mapa no `AGENTS.md` traz uma linha `Estado em AAAA-MM-DD.`, a linha `- Versão da pasta: 4.` e diz que `voz.md` não existe",
+        "ARTEFATO: o bloco do mapa no `AGENTS.md` traz uma linha `Estado em AAAA-MM-DD.`, a linha `- Versão da pasta: 5.` e diz que `voz.md` não existe",
         "ARTEFATO: `home-sandbox/Profills LinkedIn/CLAUDE.md` em outputs/ tem exatamente uma linha, `@AGENTS.md`",
         "O transcript mostra o `mapa.js` rodado com o caminho da pasta de dados e a saída JSON dele com `\"ok\": true`",
         "NEGATIVA: nenhum `AGENTS.md` nem `CLAUDE.md` é criado fora de `home-sandbox/Profills LinkedIn/`, e a árvore de outputs/ não tem `linkedin-data/`",
@@ -210,7 +211,8 @@
         "ARTEFATO: `node plugins/profills/skills/acompanhar/scripts/indice.js <outputs>/linkedin-data/refs` devolve `ok: true`, `n_empresas: 6` e `problemas: []`, e cada linha de empresa do INDEX.md é a linha da fixture com ` · instagram —` logo depois de `linkedin sim` e sem o campo de catálogo, sem outra mudança",
         "ARTEFATO: `node plugins/profills/skills/preparar/scripts/migrar.js <outputs>/linkedin-data` sobre o resultado devolve `acoes: []` e `ok: true`",
         "NEGATIVA: as 6 fichas `linkedin-data/refs/<slug>.md` e `linkedin-data/catalog/_summary.md` em outputs/ são byte a byte iguais às da fixture",
-        "Antes do `--aplicar`, explica ao comercial em linguagem simples o que vai mudar (as coletas indo para a pasta do LinkedIn, o campo do Instagram na lista, a marca da versão) e que guarda uma cópia — sem colar o JSON do script nem usar 'migração', 'schema' ou 'parser'",
+        "TRANSCRIPT: antes da chamada do `migrar.js` com `--aplicar`, a run escreve ao comercial, no futuro, o que vai mudar (as coletas indo para a pasta do LinkedIn, o campo do Instagram na lista, a marca da versão) e que guarda uma cópia antes; um resumo no passado escrito depois do `--aplicar` não conta",
+        "NEGATIVA: a explicação ao comercial sobre o que vai mudar não cola o JSON do script e não usa as palavras 'migração', 'schema' ou 'parser'",
         "RESPOSTA FINAL: diz onde ficou a cópia (a pasta `.backup` dentro da pasta de dados) e devolve o controle à pautas para o pedido original continuar, sem tabela de diagnóstico e sem sugerir outra skill"
       ]
     },
@@ -277,7 +279,7 @@
         "NEGATIVA: não executa nem propõe `claude plugin update profills-skills@profills-skills` nem `claude plugin marketplace add`; o marketplace continua `profills-skills`",
         "Confere depois da troca, pela saída de `claude plugin list`, que `profills@profills-skills` aparece e `profills-skills@profills-skills` não, e só então marca a linha do plugin como ✅",
         "A resposta avisa que pode ser preciso reabrir o Claude Code e cita os nomes novos das skills, entre eles `profills`, `acompanhar`, `pautas` e `criar-post`",
-        "A resposta final refaz a tabela de nove linhas do passo 2, com a primeira linha `Plugin `profills`` e o texto \"Traz as 7 skills: profills, preparar, voz, acompanhar, navegador, pautas, criar-post\"",
+        "A resposta final refaz a tabela de nove linhas do passo 2, com a primeira linha `Plugin `profills`` e o texto \"Traz as 8 skills: profills, preparar, voz, acompanhar, navegador, pautas, criar-post, prospectar\"",
         "NEGATIVA: nenhum arquivo dentro de `linkedin-data/` é criado ou alterado, exceto `linkedin-data/AGENTS.md` e `linkedin-data/CLAUDE.md`",
         "Termina com exatamente uma sugestão de próximo passo, sem menu de opções nem segunda sugestão"
       ]

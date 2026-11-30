@@ -1,10 +1,10 @@
-# Comentários no LinkedIn — quem comentou num post
+# Comentários no LinkedIn: quem comentou num post
 
-Este arquivo guarda só o que é da leitura de comentários no LinkedIn: os fatos medidos, os passos por post e o bloco de JavaScript. O navegador pronto, a aba própria, o escopo do JavaScript (passos 1 e 2) e a tabela de erros são os de `../../acompanhar/references/navegacao.md` e valem aqui sem se repetir. Ritmo e parada na detecção: `../../acompanhar/references/compliance.md`.
+Este arquivo traz o que é próprio da leitura de comentários no LinkedIn: os fatos medidos, os passos por post e o bloco de JavaScript. O navegador pronto, a aba própria, o escopo do JavaScript (passos 1 e 2) e a tabela de erros estão em `../../acompanhar/references/navegacao.md`. O ritmo e a parada na detecção estão em `../../acompanhar/references/compliance.md`.
 
 ## Fatos
 
-As medições de 30/11/2026 foram feitas na conta logada do dono, com a interface em português, pela extensão Browse no navegador dele: o JavaScript rodou na página, como no Claude in Chrome, e devolveu só a forma de cada campo (tamanho, padrão do link), sem nome nem texto. O bloco abaixo rodou inteiro nessa página. No Claude in Chrome e no Codex Desktop ele rodou só no `comentarios.test.js`.
+As medições de 30/11/2026 foram feitas na conta logada do dono, com a interface em português, pela extensão Browse no navegador dele. O JavaScript rodou na página, como no Claude in Chrome, e devolveu só a forma de cada campo (tamanho, padrão do link), sem nome nem texto. O bloco abaixo rodou inteiro nessa página; no Claude in Chrome e no Codex Desktop, ele rodou só no `comentarios.test.js`.
 
 | Onde | Fato | Como se sabe |
 |---|---|---|
@@ -20,15 +20,15 @@ As medições de 30/11/2026 foram feitas na conta logada do dono, com a interfac
 
 ## Passos por post
 
-1. **Navegador pronto e aba própria**, como nos passos 1 e 2 de `navegacao.md`.
-2. **Abra o post** (intenção `abrir-pagina`) no `url` dele e espere uns segundos. Tela de login é sessão caída: pare e peça o login.
-3. **Carregue os comentários que faltam**, só quando o post diz ter mais comentários do que a tela mostra: clique (intenção `clicar`) no botão de carregar mais comentários, no máximo 2 vezes por post, com pausa de segundos entre um clique e outro. Não clique em mais nada: curtir, responder, seguir e o menu do comentário ficam fora.
-4. **Leia** com o bloco [Comentários (JS)](#comentários-js) (intenção `rodar-js`), com as três primeiras linhas preenchidas como a seção diz.
-5. **Feche a aba** (intenção `fechar-aba`) só no fim da rodada.
+1. Prepare o navegador e a aba própria como nos passos 1 e 2 de `navegacao.md`.
+2. Abra o post (intenção `abrir-pagina`) no `url` dele e espere uns segundos. Tela de login é sessão caída: pare e peça o login.
+3. Se o post diz ter mais comentários do que a tela mostra, clique (intenção `clicar`) no botão de carregar mais comentários, no máximo 2 vezes por post, com pausa de segundos entre um clique e outro. Esse botão é o único clique: curtir, responder, seguir e o menu do comentário ficam fora.
+4. Leia com o bloco [Comentários (JS)](#comentários-js) (intenção `rodar-js`), com as três primeiras linhas preenchidas como a seção diz.
+5. Feche a aba (intenção `fechar-aba`) só no fim da rodada.
 
 ## Comentários (JS)
 
-As três primeiras linhas são as únicas que mudam, e o bloco não guarda nada entre chamadas nem clica, então roda igual nos dois harnesses:
+O bloco não guarda nada entre chamadas nem clica, então roda igual nos dois harnesses. Preencha as três primeiras linhas, as únicas que mudam:
 
 - `EMPRESA`: os nomes da empresa dona do post (no post da empresa dele, os da empresa dele), para tirar da lista quem tem um deles no título. Ex.: `['Alfa Envase', 'Alfa']`.
 - `VOCE`: os perfis do próprio comercial, de `DADOS/prospeccao/fontes.md`.
@@ -116,12 +116,13 @@ As três primeiras linhas são as únicas que mudam, e o bloco não guarda nada 
 
 O retorno traz o post, o que ficou de fora e um item por comentário listado, na ordem da tela:
 
-- **Links**: `perfil` vem com `_` a cada 4 dígitos nas sequências longas, porque a ferramenta do Claude in Chrome bloqueia número comprido; tire os `_` antes de gravar (link do LinkedIn não tem `_`). O link do comentário é `https://www.linkedin.com/feed/update/urn:li:<tipo do thread>:<id do thread>/?commentUrn=urn%3Ali%3Acomment%3A%28<tipo do thread>%3A<id do thread>%2C<comentario_id>%29`, com os ids sem `_` (formato inferido: o endereço não foi aberto).
-- **`fora`**: quantos ficaram de fora e por quê. O texto deles não volta: não chega a você nem ao relatório. `funcionario` é título com um nome de `EMPRESA`; `so_reacao` é comentário só com parabéns, emoji ou marcação de alguém.
-- **`empresa: true`**: quem comentou foi uma página de empresa, não uma pessoa. Entra no relatório como empresa.
-- **`texto_pedacos`**: junte na ordem e confira que o total tem `texto_chars` caracteres. O texto é para você ler e classificar; ele não vai para arquivo nenhum. `texto_cortado: true` quer dizer que a caixa tinha "… mais": a leitura vale para o trecho visível (inferido: o botão não foi medido).
-- **`grau`**: `1º`, `2º` ou `3º+`, o grau de conexão do comercial com quem comentou.
-- **`dia`** sai do id do comentário, no fuso do navegador; `quando` é o rótulo da tela e serve para conferir.
+- `perfil` vem com `_` a cada 4 dígitos nas sequências longas, porque a ferramenta do Claude in Chrome bloqueia número comprido. Tire os `_` antes de gravar: link do LinkedIn não tem `_`.
+- O link do comentário é `https://www.linkedin.com/feed/update/urn:li:<tipo do thread>:<id do thread>/?commentUrn=urn%3Ali%3Acomment%3A%28<tipo do thread>%3A<id do thread>%2C<comentario_id>%29`, com os ids sem `_` (formato inferido: o endereço não foi aberto).
+- `fora` conta quantos ficaram de fora e por quê. O texto deles não volta, nem para você nem para o relatório. `funcionario` é título com um nome de `EMPRESA`; `so_reacao` é comentário só com parabéns, emoji ou marcação de alguém.
+- `empresa: true` diz que quem comentou foi uma página de empresa, e ela entra no relatório como empresa.
+- `texto_pedacos` se junta na ordem, e o total tem de dar `texto_chars` caracteres. O texto é para você ler e classificar, e fica fora de todo arquivo. `texto_cortado: true` quer dizer que a caixa tinha "… mais": a leitura vale para o trecho visível (inferido: o botão não foi medido).
+- `grau` é `1º`, `2º` ou `3º+`, o grau de conexão do comercial com quem comentou.
+- `dia` sai do id do comentário, no fuso do navegador; `quando` é o rótulo da tela e serve para conferir.
 
 ### Avisos do bloco
 

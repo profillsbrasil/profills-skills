@@ -1,10 +1,10 @@
-# Navegação no Instagram — dirigindo o navegador logado
+# Navegação no Instagram pelo navegador logado
 
-O Instagram de uma empresa se coleta pelo mesmo navegador logado do LinkedIn, pelas mesmas intenções do adaptador do harness. Este arquivo guarda só o que é do Instagram: os fatos medidos, os passos por conta e os dois blocos de JavaScript. O que vale para as duas redes (navegador pronto, aba própria, escopo do JavaScript, ritmo, parada na detecção) está em `navegacao.md` e `compliance.md` e não se repete aqui.
+O Instagram de uma empresa se coleta pelo mesmo navegador logado do LinkedIn, pelas mesmas intenções do adaptador do harness. Este arquivo guarda só o que é do Instagram: os fatos medidos, os passos por conta e os dois blocos de JavaScript. O que vale para as duas redes (navegador pronto, aba própria, escopo do JavaScript, ritmo, parada na detecção) está em `navegacao.md` e `compliance.md`.
 
 ## Fatos validados ao vivo
 
-Medidos em 26 e 27/11/2026 pelo Claude in Chrome, numa conta logada com a interface em português, em perfis comerciais (`cetromaquinas`, `natgeo`); os 15 comentários ao abrir o post foram medidos também no Codex Desktop.
+Medidos em 26 e 27/11/2026 pelo Claude in Chrome, numa conta logada com a interface em português, em perfis comerciais (`cetromaquinas`, `natgeo`). Os 15 comentários ao abrir o post foram medidos também no Codex Desktop.
 
 | Onde | Fato |
 |---|---|
@@ -25,25 +25,34 @@ Não medido: perfil sem posts, perfil privado, curtidas ocultas pelo dono, legen
 
 ## A coleta abre cada post
 
-A grade dá o código, a ordem e o formato de todo item, e a data só de imagem e carrossel. Curtidas, comentários, a legenda inteira e a data do reel só existem na página do post. Sem elas não há taxa de engajamento nem destaque, então a coleta abre **cada post da janela**, um por página, e usa a grade para não abrir o que não precisa:
+A grade dá o código, a ordem e o formato de todo item, e a data só de imagem e carrossel. Curtidas, comentários, a legenda inteira e a data do reel só existem na página do post. Sem elas não há taxa de engajamento nem destaque, então a coleta abre cada post da janela, um por página. A grade serve para não abrir o que não precisa:
 
-- para no primeiro item não fixado com `dia_alt` antes da janela: a grade vem do mais novo para o mais velho, e tudo depois dele também está fora;
-- pula post fixado com `dia_alt` fora da janela. Fixado sem `dia_alt` (reel) ou sem formato abre, porque pode ser da semana;
-- abre no máximo o teto de posts da janela (5 na padrão).
+- pare no primeiro item não fixado com `dia_alt` antes da janela: a grade vem do mais novo para o mais velho, e tudo depois dele também está fora;
+- pule post fixado com `dia_alt` fora da janela. Fixado sem `dia_alt` (reel) ou sem formato abre, porque pode ser da semana;
+- abra no máximo o teto de posts da janela (5 na padrão).
 
 Na janela padrão uma conta custa até 6 páginas: o perfil e 5 posts. É isso que o limite de páginas por rodada do `compliance.md` conta.
 
 ## Passos por conta
 
-1. **Navegador pronto e aba própria**, como nos passos 1 e 2 de `navegacao.md`: a mesma aba serve às duas redes da empresa.
-2. **Abra o perfil** (intenção `abrir-pagina`) em `https://www.instagram.com/<handle>/` e espere uns segundos.
-3. **Leia o perfil** com o bloco [Perfil (JS)](#perfil-js) (intenção `rodar-js`). Retorno com `pagina: "outra"`: leia a página (intenção `ler-pagina`). Tela de login é sessão caída: pare e peça o login, como no LinkedIn. Handle que não existe é `erro_navegacao`. `privada: true` grava `pagina_nao_gerenciada` com a nota "perfil privado"; `sem_posts: true`, ou nenhum item na janela, grava `sem_posts`.
-4. **Escolha os posts** da lista `itens` pela regra da seção acima. Se a janela pede mais itens que a grade trouxe (só na ampliada), role o perfil (intenção `rolar`), espere e rode o bloco de novo: ele relê a grade inteira.
-5. **Abra cada post escolhido** (intenção `abrir-pagina`) em `https://www.instagram.com/p/<código sem os espaços>/`, também os reels, com pausa de alguns segundos entre um e outro, e rode o bloco [Post (JS)](#post-js). Confira que o `codigo` do retorno é o que você abriu; se não for, abra de novo. Post com `dia` antes da janela encerra a conta.
-6. **Capture a tela** do post (intenção `capturar-tela`) em `screenshots/post-<código>`, pela regra de screenshot do `schema-post.md`.
-7. **Feche a aba** (intenção `fechar-aba`) só no fim da rodada.
+1. Comece com o navegador pronto e a aba própria, como nos passos 1 e 2 de `navegacao.md`. A mesma aba serve às duas redes da empresa.
+2. Abra o perfil (intenção `abrir-pagina`) em `https://www.instagram.com/<handle>/` e espere uns segundos.
+3. Leia o perfil com o bloco [Perfil (JS)](#perfil-js) (intenção `rodar-js`) e siga pelo retorno:
 
-Nenhum passo clica: legenda, contadores e grade estão na página sem clique. Os dois blocos leem sem guardar nada entre chamadas e só usam os globais que o Codex Desktop tem, então rodam iguais nos dois harnesses e não precisam do campo `escopo` nem da linha `TEXTOS` da extração do LinkedIn: um post por página cabe num retorno só.
+   | Retorno ou tela | O que fazer |
+   |---|---|
+   | `pagina: "outra"` | leia a página (intenção `ler-pagina`) |
+   | tela de login | a sessão caiu: pare e peça o login, como no LinkedIn |
+   | handle que não existe | `erro_navegacao` |
+   | `privada: true` | grave `pagina_nao_gerenciada` com a nota "perfil privado" |
+   | `sem_posts: true`, ou nenhum item na janela | grave `sem_posts` |
+
+4. Escolha os posts da lista `itens` pela regra da seção acima. Se a janela pede mais itens que a grade trouxe (só na ampliada), role o perfil (intenção `rolar`), espere e rode o bloco de novo: ele relê a grade inteira.
+5. Abra cada post escolhido (intenção `abrir-pagina`) em `https://www.instagram.com/p/<código sem os espaços>/`, também os reels, com pausa de alguns segundos entre um e outro, e rode o bloco [Post (JS)](#post-js). Confira que o `codigo` do retorno é o que você abriu; se não for, abra de novo. Post com `dia` antes da janela encerra a conta.
+6. Capture a tela do post (intenção `capturar-tela`) em `screenshots/post-<código>`, pela regra de screenshot do `schema-post.md`.
+7. Feche a aba (intenção `fechar-aba`) só no fim da rodada.
+
+Nenhum passo clica: legenda, contadores e grade estão na página sem clique. Os dois blocos leem sem guardar nada entre chamadas e só usam os globais que o Codex Desktop tem. Por isso rodam iguais nos dois harnesses e não precisam do campo `escopo` nem da linha `TEXTOS` da extração do LinkedIn: um post por página cabe num retorno só.
 
 ## Perfil (JS)
 
@@ -99,11 +108,11 @@ Nenhum passo clica: legenda, contadores e grade estão na página sem clique. Os
 
 O retorno traz `handle`, `seguidores`, `seguidores_arredondado`, `posts_no_perfil`, `privada`, `sem_posts`, `avisos` e um item por post da grade, na ordem da tela:
 
-- **`codigo`** vem com espaço a cada 4 caracteres, que a ferramenta do Claude in Chrome bloqueia sem eles: tire os espaços antes de montar o endereço.
-- **`formato`** é `reel`, `carrossel` ou `imagem`, pelo ícone; `null` em post fixado que não é reel, porque o ícone de fixado esconde o tipo. Na página do post o formato sai de novo, e vale o de lá.
-- **`fixado`** marca post fixado no topo.
-- **`dia_alt`** é a data do texto alternativo, só em imagem e carrossel. Serve para escolher o que abrir; a data gravada é a do post.
-- **`seguidores`** é o denominador da taxa do Instagram. "149 mil" vira 149000 com `seguidores_arredondado: true`, que vai para o `meta.json` como no LinkedIn.
+- `codigo` vem com espaço a cada 4 caracteres, sem os quais a ferramenta do Claude in Chrome o bloqueia. Tire os espaços antes de montar o endereço.
+- `formato` é `reel`, `carrossel` ou `imagem`, pelo ícone; `null` em post fixado que não é reel, porque o ícone de fixado esconde o tipo. Na página do post o formato sai de novo, e vale o de lá.
+- `fixado` marca post fixado no topo.
+- `dia_alt` é a data do texto alternativo, só em imagem e carrossel. Serve para escolher o que abrir; a data gravada é a do post.
+- `seguidores` é o denominador da taxa do Instagram. "149 mil" vira 149000 com `seguidores_arredondado: true`, que vai para o `meta.json` como no LinkedIn.
 
 ## Post (JS)
 
@@ -187,18 +196,18 @@ O retorno traz `handle`, `seguidores`, `seguidores_arredondado`, `posts_no_perfi
 
 O retorno traz um post, o da página:
 
-- **`codigo`** e **`dono`**: o `post_id` é `ig:<código sem espaços>` e o `url` é `https://www.instagram.com/p/<código sem espaços>/`. Post com `dono` diferente do handle da conta é colaboração de outra conta: grave e diga na `nota` do `meta.json`.
-- **`dia`** é o `data` do `posts.json`, no fuso do navegador; `data` é a hora exata em UTC.
-- **`formato`**: `reel` pela `og:url`, `carrossel` pelo botão "Avançar", `video` quando há vídeo fora de reel, senão `imagem`.
-- **`legenda_pedacos`**: junte na ordem e confira que o total tem `legenda_chars` caracteres. A legenda é o `texto` do `posts.json`, e o `hook` é a primeira linha dela.
-- **`likes`**, **`comentarios`**, **`reposts`** e **`compartilhamentos`** já vêm em número. O bloco lê a barra e a `og:description` e fica com o mais exato: a barra arredonda acima de mil ("4 mil"), a `og:description` só acima de dez mil. Campo em `arredondados` saiu arredondado das duas fontes.
-- **`comentarios_carregados`** conta os comentários que a página mostrou, sem ler quem comentou: o nome e o texto de quem comenta não entram no catálogo.
+- `codigo` e `dono`: o `post_id` é `ig:<código sem espaços>` e o `url` é `https://www.instagram.com/p/<código sem espaços>/`. Post com `dono` diferente do handle da conta é colaboração de outra conta: grave-o e diga na `nota` do `meta.json`.
+- `dia` é o `data` do `posts.json`, no fuso do navegador; `data` é a hora exata em UTC.
+- `formato`: `reel` pela `og:url`, `carrossel` pelo botão "Avançar", `video` quando há vídeo fora de reel, senão `imagem`.
+- `legenda_pedacos`: junte na ordem e confira que o total tem `legenda_chars` caracteres. A legenda é o `texto` do `posts.json`, e o `hook` é a primeira linha dela.
+- `likes`, `comentarios`, `reposts` e `compartilhamentos` já vêm em número. O bloco lê a barra e a `og:description` e fica com o mais exato: a barra arredonda acima de mil ("4 mil"), a `og:description` só acima de dez mil. Campo em `arredondados` saiu arredondado das duas fontes.
+- `comentarios_carregados` conta os comentários que a página mostrou, sem ler quem comentou: o nome e o texto de quem comenta ficam fora do catálogo.
 
 ### Avisos do bloco
 
 | Aviso | O que fazer |
 |---|---|
-| `a aba não está num perfil` ou `num post` | abra o endereço de novo e rode o bloco; repetindo, leia a página (`ler-pagina`) e veja se é login, bloqueio ou página que não existe |
+| `a aba não está num perfil` ou `num post` | abra o endereço de novo e rode o bloco; repetindo, leia a página (intenção `ler-pagina`) e veja se é login, bloqueio ou página que não existe |
 | `seguidores não achados` | leia o número no topo do perfil e grave-o; sem ele, a taxa dessa conta fica `null` |
 | `grade sem posts carregados` | espere uns segundos e rode de novo; continuando vazia sem `sem_posts`, leia a página |
 | `data tirada da legenda` | a data vale, com segundos de diferença; siga |
@@ -212,6 +221,6 @@ A tabela de erros de `navegacao.md` vale aqui igual (ferramenta ausente, aba no 
 
 | Sintoma | Ação |
 |---|---|
-| Página de conta que não existe (o texto exato não foi medido) | handle errado ou conta apagada: `erro_navegacao` com a nota, e peça o perfil certo ao usuário no fim da rodada |
+| Página de conta que não existe (o texto exato não foi medido) | handle errado ou conta apagada: `erro_navegacao` com a nota, e peça o perfil certo ao comercial no fim da rodada |
 | Aba foi parar em `/reels/` | a página abriu pelo endereço de reel: volte a `https://www.instagram.com/p/<código>/` |
-| "Tente novamente mais tarde", captcha, pedido de confirmar a conta | **pare a coleta das duas redes na hora** e avise o usuário |
+| "Tente novamente mais tarde", captcha, pedido de confirmar a conta | **pare a coleta das duas redes na hora** e avise o comercial |

@@ -1,12 +1,12 @@
 # As skills profills no Codex
 
-As skills deste plugin falam por **intenção**: escrevem "pergunte com opções (intenção `perguntar`)", e não o nome de uma ferramenta. Este arquivo diz o que cada intenção é no Codex. Leia uma vez por sessão, antes do primeiro passo da primeira skill; o equivalente do Claude Code é o `claude-code.md` ao lado.
+As skills deste plugin falam por intenção: escrevem "pergunte com opções (intenção `perguntar`)", e não o nome de uma ferramenta. Este arquivo diz o que cada intenção é no Codex. Leia uma vez por sessão, antes do primeiro passo da primeira skill. O equivalente do Claude Code é o `claude-code.md` ao lado.
 
-O alvo é o **app Codex Desktop** (o app do ChatGPT com a aba Codex), com a extensão ChatGPT no navegador do usuário. O Codex CLI puro num terminal não é alvo: a navegação depende de variáveis que o app injeta.
+O alvo é o app Codex Desktop (o app do ChatGPT com a aba Codex), com a extensão ChatGPT no navegador do usuário. O Codex CLI puro num terminal fica fora do alvo, porque a navegação depende de variáveis que o app injeta.
 
-Cada linha traz a ferramenta, como saber que ela falta, o que fazer sem ela e a evidência. **Verificado** quer dizer rodado na máquina do dono, lido na documentação oficial ou no código; **inferido** quer dizer deduzido de evidência indireta. Intenção sem a ferramenta segue a coluna "Sem a ferramenta": nunca pule o passo em silêncio.
+Cada linha da tabela traz a ferramenta, como saber que ela falta, o que fazer sem ela e a evidência. Verificado quer dizer rodado na máquina do dono, lido na documentação oficial ou no código. Inferido quer dizer deduzido de evidência indireta. Quando a ferramenta falta, siga a coluna "Sem a ferramenta" em vez de pular o passo em silêncio.
 
-Medição que sustenta os "verificado" do navegador e da pergunta: Codex Desktop 26.1120 para Linux, em testes só de leitura do próprio Codex em 2026-11-26, na máquina do dono (três rodadas na aba Publicações do LinkedIn para o `rodar-js` e o `rolar`).
+Os "verificado" do navegador e da pergunta vêm do Codex Desktop 26.1120 para Linux, em testes só de leitura do próprio Codex em 2026-11-26, na máquina do dono (três rodadas na aba Publicações do LinkedIn para o `rodar-js` e o `rolar`).
 
 ## Intenções
 
@@ -32,15 +32,21 @@ Medição que sustenta os "verificado" do navegador e da pergunta: Codex Desktop
 
 ## Navegador certo na extensão ChatGPT
 
-1. **Estado**: rode `cua.getState()` pelo `mcp__cua_repl.js`. Com a extensão conectada, ele devolve o navegador com `type: "extension"` e um `extensionInstanceId` (verificado). Ferramenta ausente, erro de conexão ou nenhum navegador `type: "extension"`: a extensão falta ou está desligada neste computador, conduza o roteiro de instalação. Erro estranho do `cua`: `mcp__cua_repl.js_reset` uma vez e `cua.getState()` de novo; voltou o mesmo erro, roteiro de instalação.
-2. **Qual navegador**: use só navegador `type: "extension"`. O `type: "iab"` é o navegador de dentro do app, sem os logins do comercial: nunca colete por ele. Com mais de um `extension` (por exemplo Chrome e Brave, ou dois perfis), cada um vem com `family`, `name` e às vezes `profileName` (lido no código do app 26.1120, não exercitado). Pergunte (intenção `perguntar`) em qual deles o LinkedIn e o Instagram estão logados, uma opção por navegador, e use o escolhido na sessão inteira. Com um só, use-o e anuncie em uma frase: "abrindo no seu <nome do navegador>".
-3. **Não há cache em disco** nem escolha entre computadores: a extensão ChatGPT fala com o app deste computador. O arquivo `~/.config/profills-navegador/browser` é do Claude in Chrome e não se usa aqui.
-4. **Prontidão**: abra uma aba própria, navegue e confirme que carregou lendo dado estruturado (o título da aba pela árvore de acessibilidade ou `document.title` por JS de leitura), nunca por captura de tela.
+1. **Estado**: rode `cua.getState()` pelo `mcp__cua_repl.js`. Com a extensão conectada, ele devolve o navegador com `type: "extension"` e um `extensionInstanceId` (verificado). Ferramenta ausente, erro de conexão ou nenhum navegador `type: "extension"` quer dizer que a extensão falta ou está desligada neste computador: conduza o roteiro de instalação. Diante de um erro estranho do `cua`, rode `mcp__cua_repl.js_reset` uma vez e `cua.getState()` de novo. Se voltar o mesmo erro, siga o roteiro de instalação.
+2. **Qual navegador**: use só navegador `type: "extension"`. O `type: "iab"` é o navegador de dentro do app, sem os logins do comercial, e a coleta nunca passa por ele. Com mais de um `extension` (por exemplo Chrome e Brave, ou dois perfis), cada um vem com `family`, `name` e às vezes `profileName` (lido no código do app 26.1120, não exercitado). Pergunte (intenção `perguntar`) em qual deles o LinkedIn e o Instagram estão logados, uma opção por navegador, e use o escolhido na sessão inteira. Com um só, use-o e anuncie em uma frase: "abrindo no seu <nome do navegador>".
+3. **Sem cache**: aqui não há cache em disco nem escolha entre computadores, porque a extensão ChatGPT fala com o app deste computador. O arquivo `~/.config/profills-navegador/browser` é só do Claude in Chrome.
+4. **Prontidão**: abra uma aba própria, navegue e confirme que ela carregou lendo dado estruturado (o título da aba pela árvore de acessibilidade, ou `document.title` por JS de leitura), nunca por captura de tela.
 5. **Handoff**: o navegador (`name` e `extensionInstanceId`) e o identificador da aba aberta.
 
-Login, captcha ou "atividade incomum" no meio da coleta: pare e peça ao comercial no chat, como no Claude.
+Diante de login, captcha ou "atividade incomum" no meio da coleta, pare e peça ao comercial no chat, como no Claude.
 
-Os contornos dos blocos JS da `navegacao.md` e da `navegacao-instagram.md` (o `_` a cada 4 dígitos no id, o espaço a cada 4 caracteres no código do post do Instagram e o texto em pedaços de 850) existem por causa do Claude in Chrome. Aqui eles não atrapalham: tire os `_` e os espaços e junte os pedaços do mesmo jeito. Os blocos do Instagram não guardam estado nem clicam, e o `extracao.test.js` os roda no ambiente com as restrições daqui; numa página real do Instagram no Codex Desktop eles não foram rodados; o que foi medido no Codex Desktop é que 15 comentários carregam ao abrir um post. Se o retorno do `evaluate` também corta texto longo não foi medido; a soma dos pedaços contra `texto_chars` mostra quando cortou. Os blocos de comentários da `prospectar` (`comentarios-linkedin.md` e `comentarios-instagram.md`) seguem as mesmas regras e rodaram aqui só no `comentarios.test.js`.
+Os contornos dos blocos JS da `navegacao.md` e da `navegacao-instagram.md` existem por causa do Claude in Chrome: o `_` a cada 4 dígitos no id, o espaço a cada 4 caracteres no código do post do Instagram e o texto em pedaços de 850. Aqui eles não atrapalham. Tire os `_` e os espaços e junte os pedaços do mesmo jeito.
+
+O que se sabe dos blocos no Codex Desktop:
+
+- Os blocos do Instagram não guardam estado nem clicam, e o `extracao.test.js` os roda no ambiente com as restrições daqui. Numa página real do Instagram no Codex Desktop eles não foram rodados. O que foi medido no Codex Desktop é que 15 comentários carregam ao abrir um post.
+- Não foi medido se o retorno do `evaluate` também corta texto longo. A soma dos pedaços contra `texto_chars` mostra quando cortou.
+- Os blocos de comentários da `prospectar` (`comentarios-linkedin.md` e `comentarios-instagram.md`) seguem as mesmas regras e rodaram aqui só no `comentarios.test.js`.
 
 ## Plugin
 
@@ -54,14 +60,17 @@ O app Codex Desktop e o CLI dividem a mesma pasta `~/.codex` (inferido: o app es
 | Trocar a instalação antiga | `codex plugin remove profills-skills@profills-skills`, depois `codex plugin marketplace upgrade` e por fim `codex plugin add profills@profills-skills`. O marketplace continua com o nome `profills-skills`; só o plugin mudou de nome |
 | Skill nova não aparece | Fechar e abrir o app Codex Desktop |
 
-Evidência das linhas acima: que `codex plugin remove` e `codex plugin add` atualizam um plugin de marketplace local, e que `codex plugin marketplace upgrade` só vale para marketplace Git, foi medido pelo dono no Codex Desktop (o `upgrade` se descreve como "Refresh configured Git marketplace snapshots" no `--help` do CLI 0.172). O `remove` e o `add` depois do `upgrade` num marketplace Git, e a sequência inteira da troca da instalação antiga, são inferidos: não foram rodados com o plugin renomeado.
+Evidência das linhas acima:
+
+- Medido pelo dono no Codex Desktop: `codex plugin remove` e `codex plugin add` atualizam um plugin de marketplace local, e `codex plugin marketplace upgrade` só vale para marketplace Git (o `upgrade` se descreve como "Refresh configured Git marketplace snapshots" no `--help` do CLI 0.172).
+- Inferido, sem rodar com o plugin renomeado: o `remove` e o `add` depois do `upgrade` num marketplace Git, e a sequência inteira da troca da instalação antiga.
 
 Sem o CLI no terminal, o caminho é o próprio app: **Plugins**, e o "+" no plugin (documentação learn.chatgpt.com/docs/plugins; adicionar um marketplace pelo app não foi conferido). Dentro de uma conversa do app, a skill que está rodando a partir de `~/.codex/plugins/cache/` já prova que o plugin está instalado.
 
 ## Codex ausente
 
-A extensão ChatGPT só trabalha pelo app ChatGPT desktop (aba Codex). Sem o app, conduza pela página oficial do ChatGPT desktop para o sistema do usuário, com login na conta do ChatGPT; a configuração da extensão fica em **Settings → Computer Use** dentro do app (documentação learn.chatgpt.com/docs/chrome-extension).
+A extensão ChatGPT só trabalha pelo app ChatGPT desktop (aba Codex). Sem o app, conduza pela página oficial do ChatGPT desktop para o sistema do usuário, com login na conta do ChatGPT. A configuração da extensão fica dentro do app, em **Settings** e depois **Computer Use** (documentação learn.chatgpt.com/docs/chrome-extension).
 
 ## Shell
 
-O app roda os comandos no shell do sistema. Linux e Mac usam Bash; no Windows, qual shell o app usa não foi conferido: descubra pelo primeiro comando que rodar (erro de sintaxe em `command -v` quer dizer PowerShell) e use a coluna certa de `skills/preparar/references/shell.md`.
+O app roda os comandos no shell do sistema. Linux e Mac usam Bash. No Windows, o shell do app não foi conferido: descubra qual é pelo primeiro comando que rodar (erro de sintaxe em `command -v` quer dizer PowerShell) e use a coluna certa de `skills/preparar/references/shell.md`.

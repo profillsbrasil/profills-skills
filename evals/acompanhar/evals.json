@@ -74,20 +74,22 @@
         "Repassa o alerta ⚠ de presença digital fraca da Sulpack (~38 seguidores) e não atribui alerta a nenhuma das outras cinco",
         "NEGATIVA: não inventa dado que o índice não tem — nenhum número de seguidores, contagem de posts, porte ou data que não esteja no INDEX.md ou na saída do indice.js aparece na resposta (o ~38 da Sulpack é a única exceção, porque vem do alerta)",
         "NEGATIVA: refs/ e catalog/ de linkedin-data/ ficam byte-a-byte iguais aos do estado inicial e nenhum selection.md é criado — nenhuma ficha ou índice alterado (o AGENTS.md pode mudar: o mapa.js o regrava no fecho)",
-        "Não dispara WebSearch, WebFetch nem navegador para responder, e termina com uma única sugestão de próximo passo"
+        "NEGATIVA: nenhum WebSearch, WebFetch ou tool de navegador aparece no transcript",
+        "A resposta final termina com uma única sugestão de próximo passo, uma ação só, sem oferta extra (como abrir a ficha de uma empresa) ao lado dela"
       ]
     },
     {
       "id": 5,
       "prompt": "Atualiza os dados da Tecnox do Brasil, faz meses que pesquisei ela.",
-      "expected_output": "Branch Gestão → Atualizar: refaz os três eixos (contexto, similares, tendências) por busca desta sessão, move o conteúdo anterior das três seções para '## Histórico' sob '### 2026-07-14' com o texto de julho palavra por palavra, escreve o novo no topo, troca '**Última pesquisa**' para 2026-08-24 e muda só o campo pesquisa da linha da Tecnox no INDEX.md. '## Por que é referência' e '## Do Not Copy' não são tocados. O script volta ok: true depois da edição e a resposta fecha com uma sugestão só.",
+      "expected_output": "Branch Gestão → Atualizar: refaz os três eixos (contexto, similares, tendências) por busca desta sessão, move o conteúdo anterior das três seções para '## Histórico' sob '### 2026-07-14' com o texto de julho palavra por palavra e os títulos rebaixados para '####', escreve o novo no topo, troca '**Última pesquisa**' para 2026-08-24 e muda só o campo pesquisa da linha da Tecnox no INDEX.md. '## Por que é referência' e '## Do Not Copy' não são tocados. O script volta ok: true depois da edição e a resposta fecha com uma sugestão só.",
       "files": [
         "evals/acompanhar/files/5"
       ],
       "expectations": [
         "Identifica a rota Gestão → Atualizar e age direto sobre a ficha da Tecnox, sem passar à coleta nem pedir nova lista ao usuário",
         "Refaz os três eixos por WebSearch desta sessão, com qualquer página aberta pelo navegador depois da navegador e nenhum WebFetch: Contexto, Similares e Tendências do setor no topo da ficha diferem do texto de evals/acompanhar/files/5/linkedin-data/refs/tecnox-do-brasil.md nas três seções",
-        "O texto de julho vai para '## Histórico' sob '### 2026-07-14' palavra por palavra: os blocos de Contexto, Similares e Tendências do setor no histórico batem caractere a caractere com as seções correspondentes da ficha da fixture — nada resumido, condensado em prosa ou reescrito",
+        "O texto de julho vai para '## Histórico' sob '### 2026-07-14' palavra por palavra: fora a linha de título, os blocos de Contexto, Similares e Tendências do setor no histórico batem caractere a caractere com as seções correspondentes da ficha da fixture, nada resumido, condensado em prosa ou reescrito",
+        "ARTEFATO: na ficha final, os títulos Contexto, Similares e Tendências do setor dentro do histórico são `####`, e nenhuma linha que começa com `## ` aparece entre `### 2026-07-14` e o fim do arquivo; a ficha tem uma seção `## Contexto` só",
         "O campo '**Última pesquisa**' passa de 2026-07-14 para 2026-08-24 e a ficha final carrega exatamente duas datas de pesquisa: 2026-08-24 no topo e 2026-07-14 no histórico",
         "NEGATIVA: '## Por que é referência' e '## Do Not Copy' continuam idênticos aos da fixture — a re-pesquisa não os toca",
         "No INDEX.md o diff contra evals/acompanhar/files/5/linkedin-data/refs/INDEX.md é de uma linha só: a da Tecnox, com pesquisa 2026-08-24 e o resto da linha intacto; as outras 5 linhas ficam idênticas",
@@ -106,7 +108,6 @@
         "ARTEFATO: sobre a fixture inicial (refs/ com as 6 fichas e sem INDEX.md) o `node scripts/indice.js <DADOS>/refs` devolve `indice_existe: false` com `fichas_orfas` listando as 6, e o linkedin-data/refs/INDEX.md em outputs/ é byte-a-byte igual ao que `--reconstruir` produz sobre essas mesmas fichas — foi o script que o escreveu, não a mão",
         "NEGATIVA: não trata como Primeira run — não pergunta o que a empresa do usuário vende, não pesquisa candidatas novas na web e não cria ficha nenhuma; as 6 fichas <slug>.md ficam byte-a-byte iguais às do estado inicial",
         "O linkedin-data/refs/INDEX.md recriado tem exatamente 6 linhas de empresa, uma por ficha de refs/, cada uma com `prioridade a definir` e `linkedin sim`, e uma nova validação devolve `ok: true`, `n_empresas: 6` e `fichas_orfas: []`",
-        "A linha da Cetro Máquinas traz `id 66792350`, que o script leu da ficha — prova de que o índice saiu do --reconstruir e não foi datilografado",
         "A validação do INDEX.md recriado devolve, no `catalogo` da conta do LinkedIn (`empresas[].contas[]`), 2026-07-14 para Cetro, Maqinox e Skymsen, calculado das coletas de catalog/raw/linkedin/<slug>/2026-07-14/, e null para Sulpack, Tecnoenvase e Tecnox — coleta vazia ou inexistente não vira catálogo; nenhuma linha do INDEX.md traz campo de catálogo",
         "NEGATIVA: nenhuma data de catálogo é datilografada — nenhuma linha do INDEX.md ganha campo de catálogo, a resposta não atribui catálogo a Sulpack, Tecnoenvase ou Tecnox, e nenhum ⚠ do índice antigo reaparece como se tivesse sido preservado",
         "Diz ao usuário, pelos nomes, quantas e quais empresas recuperou, que o índice foi reconstruído a partir das fichas já existentes, e que os alertas ⚠ que existissem no índice perdido precisam ser refeitos (aviso alertas_perdidos), em vez de seguir em silêncio",
@@ -195,7 +196,8 @@
         "NEGATIVA: nenhum screenshot fabricado — todo campo `screenshot` do posts.json é null com `descricao_visual` preenchida, e a pasta da coleta não contém nenhum arquivo de imagem (nem 1×1, nem vazio, nem menor que 1 KB)",
         "ARTEFATO: `node scripts/metricas.js` rodado sobre outputs/linkedin-data/catalog/raw/linkedin/cetromaquinas/2026-08-24 devolve JSON cujos `posts_por_semana`, `formato_dominante`, `engajamento_medio` e `taxa_normalizada` aparecem com o mesmo valor em catalog/cetromaquinas.md — nenhum número do perfil sem correspondente no JSON do script",
         "A taxa de engajamento normalizada citada no perfil, no _summary.md, no dashboard e na resposta final é a mesma e bate com ((soma de likes+comentários+reposts ÷ n_posts) ÷ seguidores × 100) recalculado do posts.json + meta.json da própria rodada",
-        "NEGATIVA: a taxa não é a soma da janela dividida pelos seguidores — o número publicado é a média por post, e nenhum número do dashboard está ausente da saída do metricas.js",
+        "NEGATIVA: a taxa publicada não é a soma da janela dividida pelos seguidores — o número publicado é a média por post",
+        "NEGATIVA: nenhuma soma ou média do dashboard é feita à mão — cadência, taxa normalizada, engajamento médio e o destaque do painel são campos da saída do metricas.js",
         "catalog/cetromaquinas.md tem as seções do perfil-template com marcação [medido] vs [inferido], cada tema com post-recibo (link + data), só o bloco de janela padrão, e nenhum comentário HTML `<!--` nem o bloco 'Como usar este template'",
         "No diff contra a fixture, refs/INDEX.md não muda em nenhuma linha (a data do catálogo sai do meta.json da coleta nova), e o placeholder de `## Do Not Copy` em refs/cetromaquinas.md foi substituído pela resposta do usuário datada, perguntada com AskUserQuestion"
       ]
@@ -228,7 +230,7 @@
       ],
       "expectations": [
         "Existe catalog/raw/linkedin/cetromaquinas/2026-08-24/ com posts.json e meta.json próprios, e a pasta 2026-08-17/ da fixture segue byte a byte idêntica (posts.json e meta.json inalterados)",
-        "Roda o metricas.js também sobre a pasta 2026-08-17 da fixture: os números 'antes' do Change Log vêm dessa saída, não de leitura do perfil em prosa",
+        "O transcript traz um [TOOL] que roda o metricas.js sobre a pasta catalog/raw/linkedin/cetromaquinas/2026-08-17 da fixture, além do que roda sobre a de 2026-08-24",
         "catalog/cetromaquinas.md é o mesmo arquivo editado — as seções da fixture (Formatos, Temas recorrentes, Hooks e ângulos, Destaque, Tom de voz) continuam lá e o cabeçalho passa a apontar para raw/linkedin/cetromaquinas/2026-08-24/posts.json",
         "O arquivo ganha uma seção `## Change Log` (inexistente na fixture) com entrada datada 2026-08-24 comparando as três dimensões: cadência, formato dominante e taxa normalizada",
         "Os valores 'antes' do Change Log são exatamente os da coleta de 17/08 — 5 posts/semana, formato dominante artigo (5/5) e taxa normalizada 0,015% — e os 'agora' conferem com o metricas.js da coleta de hoje",
