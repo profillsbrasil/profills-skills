@@ -1,6 +1,6 @@
 # Voz de <Nome / Empresa>
 
-> Montado em <AAAA-MM-DD> · atualizado em <AAAA-MM-DD>, a partir de: <material usado — ex. "áudio de 2min + 3 mensagens de WhatsApp">.
+> Montado em <AAAA-MM-DD> · atualizado em <AAAA-MM-DD>, a partir de: <material usado, ex. "áudio de 2min + 3 mensagens de WhatsApp">.
 > Quem escreve os posts: <nas palavras dele, ex. "eu mesmo (perguntado em AAAA-MM-DD)"; sem post no material, "sem posts no material (registrado em AAAA-MM-DD)">.
 > Este arquivo é o que faz os posts saírem com a sua cara: antes de te mostrar qualquer rascunho, eu confiro tudo o que está aqui.
 
@@ -8,7 +8,7 @@
 
 - **O que vende**: <produto/serviço em uma frase, na linguagem dele>
 - **Para quem**: <cargo/tipo de empresa que decide a compra>
-- **Dores do ICP** (o que tira o sono de quem compra): <2-4 dores concretas que o post pode tocar — o medo, o custo, o que ele precisa provar para o chefe>
+- **Dores do ICP** (o que tira o sono de quem compra): <2-4 dores concretas que o post pode tocar: o medo, o custo, o que ele precisa provar para o chefe>
 - **Diferencial**: <por que ele e não o concorrente, em uma frase que dê para checar>
 
 ## Voz
@@ -40,7 +40,7 @@ Traços no formato **"X, mas nunca Y"** — cada um com o trecho do material que
 
 ## Provas
 
-<Só número real e confirmado. Número substituído fica na mesma linha, com a data — o histórico mostra consistência.>
+<Só número real e confirmado. Número substituído fica na mesma linha, com a data: o histórico mostra consistência.>
 
 - <ex.: 40 clientes ativos desde 2023>
 - <ex.: ~~40 clientes ativos desde 2023~~ → 50 clientes ativos (atualizado 2026-08-24)>
