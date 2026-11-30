@@ -49,7 +49,7 @@ O caminho comum é voz, acompanhar e criar-post. A `pautas` chama a `acompanhar`
 
 Estado em 2026-11-30. Gerado pelo `mapa.js` a partir dos arquivos desta pasta; não edite à mão.
 
-- Versão da pasta: 4.
+- Versão da pasta: 5.
 - Empresas no índice: 6 (prioridade a definir: 6). Sem página no LinkedIn: 0. Com Instagram: 0.
 - Problemas no índice: nenhum.
 - Última coleta: 2026-07-14, com 5 conta(s) no LinkedIn.

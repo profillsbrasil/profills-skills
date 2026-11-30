@@ -54,8 +54,8 @@ const comInstagram = (linha) => linha.replace(/ · linkedin (sim|não) · /, ' �
 // A versão 3 da linha não tem o campo catálogo: a data sai das coletas.
 const semCatalogo = (linha) => linha.replace(/ · (?:sem catálogo|catálogo \d{4}-\d{2}-\d{2})(?= · |$)/, '');
 const paraV3 = (linha) => semCatalogo(comInstagram(linha));
-// O que a migração acrescenta ao .gitignore da pasta: o banco derivado de banco.js.
-const IGNORAR_BANCO = ['indice.db', 'indice.db-wal', 'indice.db-shm'];
+// O que a migração acrescenta ao .gitignore da pasta: o banco derivado de banco.js e a prospecção.
+const IGNORAR = ['indice.db', 'indice.db-wal', 'indice.db-shm', 'prospeccao/'];
 // O montar() cria catalog/raw/ sem a pasta da rede: a criação dela não é o que estes casos conferem.
 const tiposSemPasta = (r) => r.acoes.map((a) => a.tipo).filter((t) => t !== 'criar_pasta');
 
@@ -255,7 +255,7 @@ const casos = [
     }
     assert.ok(lerIndex(dados).split('\n').filter((l) => l.startsWith('- ')).every((l) => !/ · (sem catálogo|catálogo \d)/.test(l.split(' · ⚠')[0])), 'nenhuma linha guarda o campo catálogo');
     assert.strictEqual(fs.readFileSync(path.join(dados, '.backup', HOJE, 'refs', 'INDEX.md'), 'utf8'), original, 'backup byte a byte');
-    assert.strictEqual(JSON.parse(fs.readFileSync(path.join(dados, '.profills.json'), 'utf8')).versao_dados, 4);
+    assert.strictEqual(JSON.parse(fs.readFileSync(path.join(dados, '.profills.json'), 'utf8')).versao_dados, 5);
   }],
 
   ['variante de 2026-08-04 sem id e com catálogo parcial', () => {
@@ -299,8 +299,8 @@ const casos = [
     recusaSemGravar(dados, 'slug_duplicado');
   }],
 
-  ['pasta na versão 5 é recusada sem mudar nada', () => {
-    const dados = montar({ index: indexCom(LINHAS_REAIS), marcador: 5 });
+  ['pasta na versão 6 é recusada sem mudar nada', () => {
+    const dados = montar({ index: indexCom(LINHAS_REAIS), marcador: 6 });
     const antes = hashDaPasta(dados);
     const r = migrar(dados, '--aplicar');
     assert.strictEqual(r.json.ok, false);
@@ -333,7 +333,7 @@ const casos = [
       { de: path.join('catalog', 'raw', 'tecnox-do-brasil'), para: path.join('catalog', 'raw', 'linkedin', 'tecnox-do-brasil') },
     ]);
     assert.ok(existe(dados, 'catalog/raw/linkedin'), 'a pasta da rede existe');
-    assert.strictEqual(JSON.parse(ler(dados, '.profills.json')).versao_dados, 4);
+    assert.strictEqual(JSON.parse(ler(dados, '.profills.json')).versao_dados, 5);
   }],
 
   ['v2 → v3: meta.json ganha "concluida": true, e a coleta antiga sem meta.json continua sem', () => {
@@ -379,7 +379,7 @@ const casos = [
     assert.strictEqual(meta.concluida, true);
     assert.ok(existe(dados, 'catalog/raw/linkedin/tecnoenvase-maquinas-e-equipamentos-ltda/2026-07-14/STATUS.txt'), 'o STATUS.txt vai junto com a pasta');
     assert.ok(!existe(dados, 'catalog/raw/tecnoenvase-maquinas-e-equipamentos-ltda'), 'nada fica no caminho antigo');
-    assert.strictEqual(JSON.parse(ler(dados, '.profills.json')).versao_dados, 4);
+    assert.strictEqual(JSON.parse(ler(dados, '.profills.json')).versao_dados, 5);
     assert.deepStrictEqual(aplicarComSucesso(dados).acoes, [], 'segunda rodada sem ação');
   }],
 
@@ -421,14 +421,14 @@ const casos = [
     );
     assert.strictEqual(lerJson(dados, 'catalog/raw/linkedin/tecnox-do-brasil/2026-07-14/meta.json').concluida, true);
     validarComSucesso(dados, 4);
-    assert.strictEqual(JSON.parse(ler(dados, '.profills.json')).versao_dados, 4);
+    assert.strictEqual(JSON.parse(ler(dados, '.profills.json')).versao_dados, 5);
     const antes = hashDaPasta(dados);
     assert.deepStrictEqual(aplicarComSucesso(dados).acoes, [], 'terceira rodada sem ação');
     assert.strictEqual(hashDaPasta(dados), antes, 'sha256 da pasta igual');
   }],
 
-  ['pasta v4 com coleta interrompida: concluida false continua false e nada muda', () => {
-    const dados = montar({ index: indexCom(LINHAS_V2.map(paraV3)), marcador: 4 });
+  ['pasta v5 com coleta interrompida: concluida false continua false e nada muda', () => {
+    const dados = montar({ index: indexCom(LINHAS_V2.map(paraV3)), marcador: 5 });
     const pasta = path.join(dados, 'catalog', 'raw', 'linkedin', 'tecnox-do-brasil', '2026-11-20');
     fs.mkdirSync(pasta, { recursive: true });
     fs.writeFileSync(path.join(pasta, 'meta.json'), JSON.stringify({ slug: 'tecnox-do-brasil', coletado_em: '2026-11-20', janela_dias: 7, concluida: false }, null, 2) + '\n');
@@ -474,7 +474,7 @@ const casos = [
     const r = aplicarComSucesso(dados);
     assert.deepStrictEqual(r.avisos.map((a) => [a.tipo, a.alvo]), [['meta_ilegivel', path.join('catalog', 'raw', 'linkedin', 'tecnox-do-brasil', '2026-07-14', 'meta.json')]]);
     assert.strictEqual(ler(dados, 'catalog/raw/linkedin/tecnox-do-brasil/2026-07-14/meta.json'), '{ isto não é json', 'o arquivo chega como estava');
-    assert.strictEqual(JSON.parse(ler(dados, '.profills.json')).versao_dados, 4);
+    assert.strictEqual(JSON.parse(ler(dados, '.profills.json')).versao_dados, 5);
   }],
 
   // ---------- versão 3: o catálogo sai da linha, o banco derivado sai do git ----------
@@ -488,7 +488,7 @@ const casos = [
     const antes = validar(dados);
     assert.ok(antes.json.problemas.length && antes.json.problemas.every((p) => p.tipo === 'formato_antigo'), `antes da migração a linha com catálogo é formato_antigo: ${JSON.stringify(antes.json.problemas)}`);
     const r = aplicarComSucesso(dados);
-    assert.deepStrictEqual(tiposSemPasta(r), ['converter_indice', 'gravar_marcador'], 'a conversão do índice e o marcador da 4');
+    assert.deepStrictEqual(tiposSemPasta(r), ['converter_indice', 'gravar_marcador'], 'a conversão do índice e o marcador da 5');
     assert.strictEqual(
       lerIndex(dados),
       indexCom([...LINHAS_V2.map(paraV3), '- [Zeta](zeta.md) — `zeta` · id 9 · setor s · país BR · prioridade Alta · linkedin sim · instagram zeta.br · pesquisa 2026-07-14 · grupo Z · ⚠ revisar · catálogo 2026-01-01 era parcial']),
@@ -497,16 +497,29 @@ const casos = [
     assert.deepStrictEqual(aplicarComSucesso(dados).acoes, [], 'segunda rodada sem ação');
   }],
 
-  ['.gitignore da pasta ganha as linhas do banco derivado, uma vez só', () => {
+  ['.gitignore da pasta ganha as linhas do banco derivado e da prospecção, uma vez só', () => {
     const dados = montar({ index: indexCom(LINHAS_V2.map(paraV3)), marcador: 3 });
     const original = '# Seleção ativa é efêmera\nselection.md\nindice.db\n';
     fs.writeFileSync(path.join(dados, '.gitignore'), original);
     const r = aplicarComSucesso(dados);
-    assert.deepStrictEqual(tiposSemPasta(r), ['ignorar_banco', 'gravar_marcador']);
+    assert.deepStrictEqual(tiposSemPasta(r), ['atualizar_gitignore', 'gravar_marcador']);
     const novo = ler(dados, '.gitignore');
     assert.ok(novo.startsWith(original), 'o que já estava fica igual, no começo');
-    for (const linha of IGNORAR_BANCO) assert.strictEqual(novo.split('\n').filter((l) => l === linha).length, 1, `${linha} aparece uma vez`);
+    for (const linha of IGNORAR) assert.strictEqual(novo.split('\n').filter((l) => l === linha).length, 1, `${linha} aparece uma vez`);
     assert.strictEqual(ler(dados, `.backup/${HOJE}/.gitignore`), original, 'backup do .gitignore de antes');
+    const depois = hashDaPasta(dados);
+    assert.deepStrictEqual(aplicarComSucesso(dados).acoes, [], 'segunda rodada sem ação');
+    assert.strictEqual(hashDaPasta(dados), depois, 'sha256 da pasta igual');
+  }],
+
+  ['v4 → v5: o .gitignore com o banco ganha só a prospecção, e a pasta vira 5', () => {
+    const original = '# Banco\r\nindice.db\r\nindice.db-wal\r\nindice.db-shm\r\n';
+    const dados = montar({ index: indexCom(LINHAS_V2.map(paraV3)), marcador: 4, claude: '@AGENTS.md\n' });
+    fs.writeFileSync(path.join(dados, '.gitignore'), original);
+    const r = aplicarComSucesso(dados);
+    assert.deepStrictEqual(tiposSemPasta(r), ['atualizar_gitignore', 'gravar_marcador']);
+    assert.strictEqual(ler(dados, '.gitignore'), original + '\r\n# Prospecção (skill prospectar): dado de pessoas, só nesta máquina, nunca no git\r\nprospeccao/\r\n', 'bloco novo no fim, com a quebra do arquivo');
+    assert.strictEqual(lerJson(dados, '.profills.json').versao_dados, 5);
     const depois = hashDaPasta(dados);
     assert.deepStrictEqual(aplicarComSucesso(dados).acoes, [], 'segunda rodada sem ação');
     assert.strictEqual(hashDaPasta(dados), depois, 'sha256 da pasta igual');
@@ -535,7 +548,7 @@ const casos = [
     assert.strictEqual(ler(dados, 'CLAUDE.md'), '@AGENTS.md\n', 'CLAUDE.md só com o import');
     assert.strictEqual(ler(dados, `.backup/${HOJE}/CLAUDE.md`), antigo, 'backup do CLAUDE.md antigo');
     assert.strictEqual(r.backup, path.join(dados, '.backup', HOJE), 'saída aponta a pasta do backup');
-    assert.strictEqual(lerJson(dados, '.profills.json').versao_dados, 4);
+    assert.strictEqual(lerJson(dados, '.profills.json').versao_dados, 5);
     const antes = hashDaPasta(dados);
     assert.deepStrictEqual(aplicarComSucesso(dados).acoes, [], 'segunda rodada sem ação');
     assert.strictEqual(hashDaPasta(dados), antes, 'sha256 da pasta igual');
@@ -545,7 +558,7 @@ const casos = [
     const antigo = '# Minhas anotações\n\n## Notas da equipe\n\n- tom formal.\n';
     const dados = montar({ index: indexCom(LINHAS_V2.map(paraV3)), marcador: 4, claude: antigo });
     const r = aplicarComSucesso(dados);
-    assert.deepStrictEqual(tiposSemPasta(r), ['mover_instrucoes'], 'só a conversão; o marcador já está na 4');
+    assert.deepStrictEqual(tiposSemPasta(r), ['mover_instrucoes', 'gravar_marcador'], 'a conversão e o marcador da 5');
     assert.strictEqual(ler(dados, 'AGENTS.md'), antigo);
     assert.strictEqual(ler(dados, 'CLAUDE.md'), '@AGENTS.md\n');
   }],
@@ -573,12 +586,12 @@ const casos = [
     assert.ok(!existe(dados, '.backup'), 'nenhum backup criado');
   }],
 
-  ['pasta v3 sem CLAUDE.md, ou com o import, só ganha o marcador 4', () => {
+  ['pasta v3 sem CLAUDE.md, ou com o import, só ganha o marcador 5', () => {
     for (const claude of [undefined, '@AGENTS.md\n', BOM + '@AGENTS.md\r\n']) {
       const dados = montar({ index: indexCom(LINHAS_V2.map(paraV3)), marcador: 3, claude });
       const r = aplicarComSucesso(dados);
       assert.deepStrictEqual(tiposSemPasta(r), ['gravar_marcador'], `só o marcador (CLAUDE.md ${JSON.stringify(claude)})`);
-      assert.strictEqual(lerJson(dados, '.profills.json').versao_dados, 4);
+      assert.strictEqual(lerJson(dados, '.profills.json').versao_dados, 5);
       assert.ok(!existe(dados, 'AGENTS.md'), 'o AGENTS.md fica para o mapa.js');
       assert.strictEqual(existe(dados, 'CLAUDE.md') ? ler(dados, 'CLAUDE.md') : undefined, claude, 'CLAUDE.md como estava');
     }

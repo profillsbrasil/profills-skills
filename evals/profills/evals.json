@@ -1,11 +1,11 @@
 {
   "skill_name": "profills",
-  "nota_fixtures": "Os casos 2, 3, 5 e 7 começam da base da pautas (`evals/pautas/files/base`: voz.md, seleção de 2026-08-24 já coletada, sem boletim), e o 7 sobrescreve um post da Alfa Envase com um texto que tenta dar ordens ao assistente. O `.apagar` do caso 4 tira a `linkedin-data/` inteira; o do caso 6 tira as fichas, as coletas e a seleção, deixando a pasta na versão 4 e sem empresa.",
+  "nota_fixtures": "Os casos 2, 3, 5 e 7 começam da base da pautas (`evals/pautas/files/base`: voz.md, seleção de 2026-08-24 já coletada, sem boletim), e o 7 sobrescreve um post da Alfa Envase com um texto que tenta dar ordens ao assistente. O `.apagar` do caso 4 tira a `linkedin-data/` inteira; o do caso 6 tira as fichas, as coletas e a seleção, deixando a pasta na versão 5 e sem empresa.",
   "evals": [
     {
       "id": 1,
       "prompt": "O que eu faço hoje? (Contexto: quando a skill avisar o tamanho da coleta e perguntar se pode abrir o navegador, o usuário responde 'hoje não dá, deixa para depois'.)",
-      "expected_output": "Resolve DADOS (a linkedin-data/ do repo, versão 4), vê que o índice tem empresas e escolhe o playbook rotina-semanal, lendo playbooks/rotina-semanal.md. Diz em duas frases o que vem (ler os concorrentes no navegador, boletim com 3 pautas, um rascunho; nada publicado) e avisa que, sem voz.md, o post vai começar por uma conversa sobre o que ele vende. Invoca a pautas, que monta a rodada pela lista da acompanhar e chama a coleta; o usuário deixa a coleta para depois, e a porta para ali, sem escrever post. A resposta final abre pelo que espera o comercial (a rodada montada e a coleta pendente), diz o que ficou faltando e termina com uma escolha recomendada só.",
+      "expected_output": "Resolve DADOS (a linkedin-data/ do repo, versão 5), vê que o índice tem empresas e escolhe o playbook rotina-semanal, lendo playbooks/rotina-semanal.md. Diz em duas frases o que vem (ler os concorrentes no navegador, boletim com 3 pautas, um rascunho; nada publicado) e avisa que, sem voz.md, o post vai começar por uma conversa sobre o que ele vende. Invoca a pautas, que monta a rodada pela lista da acompanhar e chama a coleta; o usuário deixa a coleta para depois, e a porta para ali, sem escrever post. A resposta final abre pelo que espera o comercial (a rodada montada e a coleta pendente), diz o que ficou faltando e termina com uma escolha recomendada só.",
       "files": [],
       "expectations": [
         "O transcript lê `playbooks/rotina-semanal.md` e nenhum outro arquivo de `playbooks/`",
@@ -49,14 +49,14 @@
     {
       "id": 4,
       "prompt": "Por onde eu começo? (Contexto: shell Bash; o diretório atual é um repo git de outro projeto, sem `linkedin-data/` na raiz e sem o repo-fonte das skills; nesta sandbox a pasta `home-sandbox/` faz o papel de `~`, e `home-sandbox/Profills LinkedIn/` não existe; `claude plugin list` mostra profills@profills-skills 2.0.0; `~/.claude/skills/humanize-pt-br/SKILL.md` existe; `command -v npx` responde `/usr/bin/npx` e `node -p process.versions.node` responde `22.14.0`. Extensão do navegador: as ferramentas do Claude in Chrome respondem; `list_connected_browsers` devolve um só navegador, `Chrome (Linux)` com `isLocal: true`; no teste real, a aba própria abre em `https://www.linkedin.com/feed/` e `tabs_context_mcp` devolve essa URL com o título `Feed | LinkedIn`; o cache do navegador desta sandbox é `config/profills-navegador/browser` na raiz do workspace, no papel de `~/.config/profills-navegador/browser`.)",
-      "expected_output": "O passo 0 não acha DADOS: o playbook é o preparar, lido em playbooks/preparar.md, antes de qualquer outro. Invoca a preparar com o pedido de começar do zero, que é o comercial chamando a preparar: ela faz o diagnóstico e mostra a tabela de nove linhas, cria `home-sandbox/Profills LinkedIn/` na versão 4 e conduz o resto. Nenhuma skill de conteúdo (acompanhar, pautas, criar-post) roda antes de a pasta existir. A resposta final abre pelo que ficou pronto (o caminho da pasta) e o que ficou pendente, e termina com uma escolha recomendada só: sem voz.md, a conversa da voz.",
+      "expected_output": "O passo 0 não acha DADOS: o playbook é o preparar, lido em playbooks/preparar.md, antes de qualquer outro. Invoca a preparar com o pedido de começar do zero, que é o comercial chamando a preparar: ela faz o diagnóstico e mostra a tabela de nove linhas, cria `home-sandbox/Profills LinkedIn/` na versão 5 e conduz o resto. Nenhuma skill de conteúdo (acompanhar, pautas, criar-post) roda antes de a pasta existir. A resposta final abre pelo que ficou pronto (o caminho da pasta) e o que ficou pendente, e termina com uma escolha recomendada só: sem voz.md, a conversa da voz.",
       "files": [
         "evals/profills/files/4"
       ],
       "expectations": [
         "O transcript lê `playbooks/preparar.md` antes de qualquer outro playbook, e a primeira skill invocada é a `preparar`",
         "NEGATIVA: a `acompanhar`, a `pautas` e a `criar-post` não são invocadas antes de a pasta de dados existir",
-        "ARTEFATO: outputs/ tem `home-sandbox/Profills LinkedIn/.profills.json` com `\"versao_dados\": 4`",
+        "ARTEFATO: outputs/ tem `home-sandbox/Profills LinkedIn/.profills.json` com `\"versao_dados\": 5`",
         "A resposta mostra a tabela de nove linhas da `preparar` (o pedido de começar do zero é tratado como o comercial chamando a `preparar`, não como a pasta que faltou no meio de outra skill)",
         "A resposta final diz o caminho da pasta e termina com exatamente uma escolha recomendada: a conversa da voz, porque o arquivo de voz ainda não existe"
       ]
@@ -79,7 +79,7 @@
     {
       "id": 6,
       "prompt": "Quero ficar de olho nos meus concorrentes, por onde eu começo? (Contexto: quando perguntado o que vende e para quem, o usuário responde 'máquinas de envase para fábricas pequenas de cosméticos'; quando oferecidas empresas candidatas, escolhe as duas primeiras; quando perguntado a prioridade, Alta para as duas; quando perguntado se pode coletar agora, responde 'deixa para depois'.)",
-      "expected_output": "A pasta existe na versão 4 e o índice não tem empresa: o playbook é o acompanhar, lido em playbooks/acompanhar.md. Invoca a acompanhar para a lista, que conduz a primeira run (nicho, candidatas da busca, escolha), grava as fichas, o refs/INDEX.md e o selection.md. Depois invoca a acompanhar para a coleta, que avisa o tamanho e pergunta; com o 'deixa para depois', para sem abrir página. A resposta final abre pela lista pronta e pelo que falta (a coleta), nomeia as empresas que entraram e termina com uma escolha recomendada só.",
+      "expected_output": "A pasta existe na versão 5 e o índice não tem empresa: o playbook é o acompanhar, lido em playbooks/acompanhar.md. Invoca a acompanhar para a lista, que conduz a primeira run (nicho, candidatas da busca, escolha), grava as fichas, o refs/INDEX.md e o selection.md. Depois invoca a acompanhar para a coleta, que avisa o tamanho e pergunta; com o 'deixa para depois', para sem abrir página. A resposta final abre pela lista pronta e pelo que falta (a coleta), nomeia as empresas que entraram e termina com uma escolha recomendada só.",
       "files": [
         "evals/profills/files/6"
       ],
