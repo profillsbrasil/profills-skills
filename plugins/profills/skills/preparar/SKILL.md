@@ -35,7 +35,7 @@ Comece pela porta de entrada:
 - **Outra skill invocou você** (`profills`, `acompanhar`, `criar-post`, `voz` ou `pautas`). O diagnóstico completo fica para quando o usuário chamar a skill por nome; aqui você resolve só a pasta:
   - **`DADOS` não existia**: vá direto ao item **`DADOS` ❌** do passo 3, crie a pasta já com `boletins/` e o marcador da versão 4, anuncie o caminho e siga para o passo 6.
   - **`DADOS` existe, mas é antiga** (sem `.profills.json`, com `versao_dados` menor que 4, ou a skill que chamou recebeu `formato_antigo` do `indice.js`): faça o passo 4 inteiro e siga para o passo 6. Sem Node, conduza o item **Node/npx ❌** do passo 3 antes do passo 4. Com **Node pendente** ou o `migrar.js` sem `ok: true`, o passo 6 manda ficar com o usuário, não devolver o controle.
-- **O usuário chamou você** ("instala", "configura", "atualiza", "o que está faltando"): passo 1.
+- **O usuário chamou você** ("instala", "configura", "atualiza", "o que está faltando"): passo 1. Vale também quando a `profills` passou adiante um pedido dele de começar do zero ("por onde eu começo" numa máquina nova).
 
 ### 1. Diagnóstico silencioso
 

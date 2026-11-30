@@ -1,0 +1,14 @@
+### Preparar
+
+**Antes de qualquer conteúdo, a máquina e a pasta de dados ficam prontas.** É o primeiro playbook sempre que `DADOS` falta ou é de uma versão antiga, qualquer que seja o pedido.
+
+**Quando usar**: o passo 0 do `SKILL.md` achou `DADOS` ausente ou antiga; "por onde eu começo" numa máquina nova; "acabei de instalar, e agora?".
+
+**Antes, confira** (em silêncio):
+
+- Se o pedido original era outro playbook (rotina, post, pautas), guarde qual: ele volta depois do passo 2.
+
+1. **Preparar**: invoque a `preparar` e passe o pedido do comercial. Pedido de começar do zero ("por onde eu começo" numa máquina nova, "instala") é o comercial chamando a `preparar`: ela faz o diagnóstico inteiro e mostra a tabela. Pasta que faltou no meio de outro playbook é outra skill chamando: ela resolve só a pasta e devolve o controle. Concluído quando `DADOS` existe na versão atual, ou quando a `preparar` deixou uma pendência que só o comercial destrava (o Node, o Git); nesse caso pare e feche pelo contrato abaixo.
+2. **Volte ao pedido original**: se o comercial tinha pedido outro playbook, siga-o agora a partir do passo 1 dele. Senão, siga para a resposta.
+
+**Resposta:** abre pelo que espera o comercial: o que ficou pronto (a pasta de dados, com o caminho no formato do sistema dele) e o que ficou pendente, com o comando ou o passo que só ele faz. Termina com uma escolha recomendada só: com pendência, a ação que destrava; sem `DADOS/voz.md`, a conversa da voz (`voz`), porque é ela que faz os posts soarem como ele; com a voz pronta, começar a acompanhar os concorrentes (`acompanhar.md`).
