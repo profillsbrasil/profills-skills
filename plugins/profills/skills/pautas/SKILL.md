@@ -100,7 +100,7 @@ Concluído quando `faltam_coletar` está vazio ou o comercial escolheu deixar as
 
 ### 3. Escreva o boletim
 
-Com `voz_existe: true`, leia `DADOS/voz.md` antes: o que o comercial vende, e para quem, decide o que cada novidade indica. Sem voz, escreva a leitura pelo setor e siga. O boletim não para para montar a voz.
+Com `voz_existe: true`, leia `DADOS/voz.md` antes: o que o comercial vende, e para quem, decide o que cada novidade indica. Sem o arquivo, escreva a leitura pelo setor e siga. O boletim não para para montar a identidade.
 
 Grave `DADOS/<arquivo_boletim>` seguindo `assets/boletim-template.md`. Uma segunda rodada no mesmo dia sobrescreve o arquivo do dia. Com `boletim_do_dia_existe: true`, diga isso em uma frase.
 

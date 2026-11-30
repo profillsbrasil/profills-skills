@@ -40,7 +40,7 @@ Quando o pedido já diz o que ele quer, invoque a skill dona sem playbook. Ela f
 | "Gera um post sobre X", "escreve inspirado no que a Y postou" | `criar-post` |
 | "O que os concorrentes fizeram", "me dá pautas novas" | `pautas` |
 | "Adiciona a empresa X", "o que as empresas andam postando", "analisa os posts da Y" | `acompanhar` |
-| "Cria meu arquivo de voz", "isso não soa como eu" | `voz` |
+| "Cria minha identidade", "meu arquivo de voz", "isso não soa como eu" | `identidade` |
 | "Quem comentou no meu post", "quem comentou nos posts da Y", "leads nos comentários" | `prospectar` |
 | "Instala", "atualiza as skills", "o que está faltando" | `preparar` |
 | A aba abriu no outro computador, a extensão do navegador falta | `navegador` |
@@ -94,7 +94,7 @@ A skill invocada pela porta devolve o controle sem sugestão própria, então es
 
 Fecho certo, a última linha da resposta:
 
-> Minha recomendação: poste a variação B primeiro, porque ela abre pela dor que mais aparece no seu arquivo de voz.
+> Minha recomendação: poste a variação B primeiro, porque ela abre pela dor que mais aparece na sua identidade.
 
 Fecho errado, com duas escolhas:
 

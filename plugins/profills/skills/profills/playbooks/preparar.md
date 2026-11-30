@@ -18,5 +18,5 @@ Antes de qualquer conteúdo, a máquina e a pasta de dados ficam prontas. Este �
 **Resposta:** abre pelo que ficou pronto (a pasta de dados, com o caminho no formato do sistema dele) e pelo que ficou pendente, com o comando ou o passo que só ele faz. Escolha recomendada, a primeira desta lista que casar com o estado:
 
 - com pendência: a ação que destrava;
-- sem `DADOS/voz.md`: a conversa da voz (`voz`), porque é ela que faz os posts soarem como ele;
-- com a voz pronta: começar a acompanhar os concorrentes (`acompanhar.md`).
+- sem `DADOS/voz.md`: a conversa da identidade (`identidade`), porque é ela que faz os posts soarem como ele;
+- com a identidade gravada: começar a acompanhar os concorrentes (`acompanhar.md`).

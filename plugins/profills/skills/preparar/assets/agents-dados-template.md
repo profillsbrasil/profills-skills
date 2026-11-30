@@ -1,7 +1,7 @@
 <!-- profills:fixo:inicio -->
 # Pasta de dados da Profills
 
-Esta pasta guarda o trabalho de LinkedIn e Instagram de um comercial da Profills: as empresas que ele acompanha, o que elas postam, a voz dele e os rascunhos de post. Este arquivo é o `AGENTS.md` da pasta: o Codex o lê direto, e o Claude Code o lê pelo `CLAUDE.md` ao lado, que só traz a linha `@AGENTS.md`. Quem usa é o comercial, não um programador. Fale com ele em pt-BR, em linguagem simples, um passo por vez, e explique o que vai fazer antes de fazer.
+Esta pasta guarda o trabalho de LinkedIn e Instagram de um comercial da Profills: as empresas que ele acompanha, o que elas postam, a identidade dele (quem ele é, o que vende, para quem e o jeito de falar e de escrever post) e os rascunhos de post. Este arquivo é o `AGENTS.md` da pasta: o Codex o lê direto, e o Claude Code o lê pelo `CLAUDE.md` ao lado, que só traz a linha `@AGENTS.md`. Quem usa é o comercial, não um programador. Fale com ele em pt-BR, em linguagem simples, um passo por vez, e explique o que vai fazer antes de fazer.
 
 ## Qual skill usar
 
@@ -9,7 +9,7 @@ Esta pasta guarda o trabalho de LinkedIn e Instagram de um comercial da Profills
 |---|---|
 | Não sabe por onde começar, "o que eu faço hoje", a rotina da semana | `profills` |
 | Instalar, conferir ou atualizar as skills e esta pasta | `preparar` |
-| Criar ou ajustar o arquivo de voz ("não soa como eu") | `voz` |
+| Criar ou ajustar a identidade ("não soa como eu", "meu arquivo de voz") | `identidade` |
 | Escolher, incluir ou rever as empresas acompanhadas | `acompanhar` |
 | Ver o que as empresas andam postando | `acompanhar` |
 | Navegador não abre, abriu no outro PC, extensão faltando | `navegador` |
@@ -17,7 +17,7 @@ Esta pasta guarda o trabalho de LinkedIn e Instagram de um comercial da Profills
 | Escrever um post | `criar-post` |
 | Saber quem comentou nos posts dele ou dos concorrentes, para abordar | `prospectar` |
 
-O caminho comum é voz, acompanhar e criar-post. A `pautas` chama a `acompanhar` por você e termina com pautas que a `criar-post` usa; a `profills` encadeia as três na rotina da semana. Cada skill lê o que a anterior gravou nesta pasta, então use a skill em vez de refazer o trabalho dela à mão.
+O caminho comum é identidade, acompanhar e criar-post. A `pautas` chama a `acompanhar` por você e termina com pautas que a `criar-post` usa; a `profills` encadeia as três na rotina da semana. Cada skill lê o que a anterior gravou nesta pasta, então use a skill em vez de refazer o trabalho dela à mão.
 
 ## Regras
 
@@ -39,7 +39,7 @@ O caminho comum é voz, acompanhar e criar-post. A `pautas` chama a `acompanhar`
 | `catalog/<empresa>.md` e `catalog/_summary.md` | O perfil de cada empresa e o comparativo entre elas | `acompanhar` |
 | `drafts/` | Os posts escritos, um arquivo por post e por rede, e a pasta de cada tema com as variações e a página que as mostra (`variacoes.html`) | `criar-post` |
 | `boletins/` | Um boletim por dia: novidades dos concorrentes, cobertura e 3 pautas | `pautas` |
-| `voz.md` | O que o comercial vende, para quem e como ele fala | `voz` |
+| `voz.md` | A identidade do comercial | `identidade` |
 | `AGENTS.md` e `CLAUDE.md` | Estas instruções, que o Claude Code e o Codex leem ao abrir a pasta; o `CLAUDE.md` só importa o `AGENTS.md` | o `mapa.js` da `preparar` |
 | `prospeccao/` | As contas do comercial (`fontes.md`), quem não aparece mais (`suprimidos.md`) e um relatório por rodada de quem comentou. É dado de pessoas: fica só nesta máquina, fora do git, e não se copia para outro lugar | `prospectar` |
 | `.profills.json` | A versão do formato desta pasta | `preparar` |

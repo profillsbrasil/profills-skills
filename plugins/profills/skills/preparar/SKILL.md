@@ -20,7 +20,7 @@ Esta skill deixa o ambiente pronto antes de qualquer skill do pipeline rodar. Qu
 
 ## Pasta de dados (`DADOS`)
 
-Esta skill é a dona da regra. As outras seis (`profills`, `acompanhar`, `criar-post`, `voz`, `pautas` e `prospectar`) copiam o texto abaixo, literal, na linha que começa por `**Pasta de dados (`DADOS`)**`:
+Esta skill é a dona da regra. As outras seis (`profills`, `acompanhar`, `criar-post`, `identidade`, `pautas` e `prospectar`) copiam o texto abaixo, literal, na linha que começa por `**Pasta de dados (`DADOS`)**`:
 
 > se o diretório atual está num repo git com `linkedin-data/` na raiz (`git rev-parse --show-toplevel`), `DADOS` é essa pasta; senão é `~/Profills LinkedIn/`. Se nenhuma das duas existe, ou se `DADOS/.profills.json` falta ou traz `versao_dados` menor que 5, invoque a skill `preparar` — ela cria ou atualiza a pasta e confere o resto da instalação.
 
@@ -34,7 +34,7 @@ Linux e Mac usam Bash. Windows usa Git Bash ou PowerShell. O `references/shell.m
 
 Escolha a porta de entrada:
 
-- Outra skill invocou você (`profills`, `acompanhar`, `criar-post`, `voz`, `pautas` ou `prospectar`). Resolva só a pasta: o diagnóstico completo fica para quando o usuário chamar a skill pelo nome.
+- Outra skill invocou você (`profills`, `acompanhar`, `criar-post`, `identidade`, `pautas` ou `prospectar`). Resolva só a pasta: o diagnóstico completo fica para quando o usuário chamar a skill pelo nome.
   - `DADOS` não existia: vá direto ao item `DADOS` ❌ do passo 3, crie a pasta já com `boletins/` e o marcador da versão 5, anuncie o caminho e siga para o passo 6.
   - `DADOS` existe, mas é antiga (sem `.profills.json`, com `versao_dados` menor que 5, ou a skill que chamou recebeu `formato_antigo` do `indice.js`): faça o passo 4 inteiro e siga para o passo 6. Sem Node, conduza o item Node/npx ❌ do passo 3 antes do passo 4. Com o Node pendente ou o `migrar.js` sem `ok: true`, o passo 6 manda ficar com o usuário em vez de devolver o controle.
 - O usuário chamou você ("instala", "configura", "atualiza", "o que está faltando"): comece no passo 1. Vale também quando a `profills` passou adiante um pedido dele de começar do zero, como "por onde eu começo" numa máquina nova.
@@ -70,20 +70,20 @@ Mostre exatamente uma tabela, com estas três colunas e estas nove linhas, nesta
 
 | Peça | O que faz | Status |
 |---|---|---|
-| Plugin `profills` | Traz as 8 skills: profills, preparar, voz, acompanhar, navegador, pautas, criar-post, prospectar | ✅/❌ |
+| Plugin `profills` | Traz as 8 skills: profills, preparar, identidade, acompanhar, navegador, pautas, criar-post, prospectar | ✅/❌ |
 | humanize-pt-br | Tira as marcas de IA do texto final | ✅/❌ |
 | Node/npx | Roda as contas das skills (acompanhar, pautas, criar-post) e instala a humanize-pt-br | ✅/❌ |
 | Pasta de dados | Guarda empresas, catálogos e rascunhos | ✅/❌ |
 | Versão da pasta | Deixa a pasta no formato que estas skills leem | ✅/❌ |
 | Lista de empresas | As empresas que você acompanha no LinkedIn | N empresas / vazia / — |
-| Arquivo de voz | O que você vende, para quem e como você fala | ✅/❌ |
+| Identidade | Quem você é, o que vende, para quem e o seu jeito de falar e de escrever post | ✅/❌ |
 | Extensão do navegador | Deixa as skills lerem o LinkedIn e o Instagram no seu navegador, com o seu login | ✅/❌/a testar |
 | unslop (opcional) | Corta clichês de IA — redundante com a humanize-pt-br | ✅/— |
 
 A mesma forma vale toda vez que a tabela aparece, inclusive quando o passo 5 a refaz depois de atualizar. Uma nota curta cabe na coluna Status ("via repo", "nome antigo", "Node 20.11, precisa da 22.13 ou mais nova", "sem mudança"). A coluna "O que faz" fica sempre, com o texto acima. Depois de trocar a instalação antiga, por exemplo:
 
 ```
-Certo:  | Plugin `profills` | Traz as 8 skills: profills, preparar, voz, acompanhar, navegador, pautas, criar-post, prospectar | ✅ trocado pelo nome novo |
+Certo:  | Plugin `profills` | Traz as 8 skills: profills, preparar, identidade, acompanhar, navegador, pautas, criar-post, prospectar | ✅ trocado pelo nome novo |
 Errado: | Plugin `profills` | ✅ trocado pelo nome novo |
 ```
 
@@ -156,7 +156,7 @@ Vale com a peça em ❌ ou `a testar`, e vem por último porque é o único item
 | O teste passou: o título lido por dado estruturado e a URL ainda em `linkedin.com/feed` | ✅, e só neste caso |
 | LinkedIn deslogado nesse navegador | ❌ "extensão funciona, falta entrar no LinkedIn neste navegador" |
 | O teste falhou | ❌ com o passo que travou |
-| Ele quis deixar para depois | ❌ "fica para depois", e você diz em uma frase que a voz e os posts funcionam sem ela, mas coletar o que as empresas postam precisa dela |
+| Ele quis deixar para depois | ❌ "fica para depois", e você diz em uma frase que a identidade e os posts funcionam sem ela, mas coletar o que as empresas postam precisa dela |
 
 Extensão para depois não é pendência aberta: o fecho segue normal.
 
@@ -164,7 +164,7 @@ Concluído quando cada linha ❌ ou `a testar` da tabela virou ✅, virou uma de
 
 ### 4. Atualizar a pasta
 
-A pasta de dados guarda o trabalho do comercial: empresas, catálogos, rascunhos, voz. Quando as skills mudam o formato de um desses arquivos, o `scripts/migrar.js` desta skill leva a pasta até a versão atual e guarda uma cópia de tudo que reescreve. Ele precisa do Node. Sem ele, vale o Node pendente do passo 3.
+A pasta de dados guarda o trabalho do comercial: empresas, catálogos, rascunhos, a identidade. Quando as skills mudam o formato de um desses arquivos, o `scripts/migrar.js` desta skill leva a pasta até a versão atual e guarda uma cópia de tudo que reescreve. Ele precisa do Node. Sem ele, vale o Node pendente do passo 3.
 
 1. Veja o que vai mudar, sem mudar nada. Rode `node "<pasta desta skill>/scripts/migrar.js" "<DADOS>"`. A saída é JSON: `versao_atual`, `acoes[]` (cada uma com `tipo`, `alvo` e `detalhe`; a `mover_coleta` traz também o `de`), `problemas[]`, `avisos[]` e `ok`. Uma execução leva a pasta de qualquer versão anterior até a atual, e também termina uma pasta já marcada que ainda tenha o campo catálogo na lista. Concluído quando você tem a lista de ações.
 
@@ -232,13 +232,13 @@ O usuário chamou você: a resposta termina com exatamente uma sugestão. Ela é
 | Situação | A única sugestão |
 |---|---|
 | Pendência aberta: Git ausente, plugin que não instalou ou Node pendente | A ação que destrava a pendência, com o comando a repetir depois. Com mais de uma, a primeira desta ordem: Git ausente (bloqueia o plugin: instalar o Git e repetir os dois comandos do plugin), plugin que não instalou, Node pendente. |
-| `DADOS/voz.md` não existe | A `voz`, chamada pelo nome como a intenção `chamar-skill-pelo-nome` diz. Em uma frase: é a conversa da voz dele neste PC. |
+| `DADOS/voz.md` não existe | A `identidade`, chamada pelo nome como a intenção `chamar-skill-pelo-nome` diz. Em uma frase: é a conversa que grava a identidade dele neste PC, com quem ele é, o que vende, para quem e o jeito dele de falar e de escrever post. |
 | `DADOS/voz.md` existe | A `criar-post`, chamada do mesmo jeito. Em uma frase: o setup deste PC está pronto, agora a gente faz um post pra ele ver como funciona. Sem catálogo, a `criar-post` segue só com o tema. |
 
-Com pendência aberta, a ação que destrava é a única coisa que a resposta pede ao usuário. Ela não diz que o setup está pronto e não cita a `voz`, a `acompanhar` nem a `criar-post`, nem de passagem. No Windows sem Git e com o Node para depois:
+Com pendência aberta, a ação que destrava é a única coisa que a resposta pede ao usuário. Ela não diz que o setup está pronto e não cita a `identidade`, a `acompanhar` nem a `criar-post`, nem de passagem. No Windows sem Git e com o Node para depois:
 
 - Certo: "Falta uma coisa para as skills funcionarem: instalar o Git for Windows (https://git-scm.com/downloads/win). Depois, abra um terminal novo e repita os dois comandos do plugin."
-- Errado: o mesmo fecho seguido de "e, para começar a lista, peça à `acompanhar` para importar sua planilha", ou de "depois a gente grava a sua voz".
+- Errado: o mesmo fecho seguido de "e, para começar a lista, peça à `acompanhar` para importar sua planilha", ou de "depois a gente grava a sua identidade".
 
 Duas orientações podem vir antes da sugestão sem contar como segunda sugestão:
 

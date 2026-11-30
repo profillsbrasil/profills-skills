@@ -187,8 +187,8 @@ function linhasIndice(m) {
 }
 
 function linhaVoz(v) {
-  if (!v.existe) return '- Voz: `voz.md` não existe; a `criar-post` chama a `voz` antes do primeiro post.';
-  return v.atualizado_em ? `- Voz: \`voz.md\` atualizado em ${v.atualizado_em}.` : '- Voz: `voz.md` existe, sem data "atualizado em" no cabeçalho.';
+  if (!v.existe) return '- Identidade: `voz.md` não existe; a `criar-post` chama a `identidade` antes do primeiro post.';
+  return v.atualizado_em ? `- Identidade: \`voz.md\` atualizado em ${v.atualizado_em}.` : '- Identidade: `voz.md` existe, sem data "atualizado em" no cabeçalho.';
 }
 
 function linhasPendencias(p) {

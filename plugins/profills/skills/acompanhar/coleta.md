@@ -34,7 +34,7 @@ Concluído quando você tem nome, slug e id de cada empresa e a conta de cada re
 
 ### 2. Carregue o contexto do comercial
 
-Se `DADOS/voz.md` existir, leia-o antes: o produto e o público dele definem o que é relevante nos posts das empresas. Sem o arquivo, catalogue de forma neutra e siga; esta skill não para para montar a voz.
+Se `DADOS/voz.md` existir, leia-o antes: o produto e o público dele definem o que é relevante nos posts das empresas. Sem o arquivo, catalogue de forma neutra e siga; esta skill não para para montar a identidade.
 
 Concluído quando você sabe o que o comercial vende, ou registrou que está catalogando neutro.
 
