@@ -4,4 +4,3 @@
 
 # Skills vão unzipadas no plugin. Zip local fica atrasado da pasta.
 plugins/profills/skills/*.zip
-plugins/profills/skills/profills-post/scripts/picker/.test-dados-*

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Variações: Manutenção preventiva de envasadora</title>
+<style>
+:root{color-scheme:light;--bg:#f4f2ee;--surface:#fff;--surface-2:#f9f8f5;--ink:#1d1b18;--ink-2:#4a463f;--muted:#6f6962;--line:#e3dfd8;--line-2:#cfc9bf;
+--accent:#b8460f;--accent-ink:#963708;--accent-soft:#fbeadf;--ok:#1f7a4d;--ok-soft:#e1f2e8;--warn:#9a6400;--warn-soft:#fbf0d4;--bad:#b3261e;--bad-soft:#fbe3e1;
+--mark-bg:#fde7b0;--mark-ink:#6b4500;--on-accent:#fff;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#151412;--surface:#1f1d1a;--surface-2:#191816;--ink:#ece8e1;--ink-2:#c4beb4;--muted:#9a938a;--line:#2f2c28;--line-2:#423e38;
+--accent:#f08a4b;--accent-ink:#f6a774;--accent-soft:#3a2416;--ok:#5cc88f;--ok-soft:#173326;--warn:#e8b54a;--warn-soft:#3a2d10;--bad:#f2867e;--bad-soft:#3d1c1a;--mark-bg:#4a3810;--mark-ink:#f6d58a;--on-accent:#1a120c}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;padding:24px 16px 72px;overflow-x:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pv{max-width:1320px;margin:0 auto}
+.topo{margin-bottom:12px}
+.topo .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
+.topo h1{font-size:clamp(21px,3vw,28px);line-height:1.2;margin:6px 0;letter-spacing:-.015em;text-wrap:balance}
+.topo p{margin:0;color:var(--ink-2);max-width:72ch}
+.topo .aviso{font-size:13px;color:var(--muted);margin-top:6px}
+.rede{margin-top:28px}
+.rede>h2{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:19px;margin:0 0 14px;padding-top:16px;border-top:1px solid var(--line)}
+.rede>h2 .n{font-size:13px;font-weight:500;color:var(--muted)}
+.par{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+.lado{position:sticky;top:16px}
+@media (max-width:1100px){.par{grid-template-columns:minmax(0,1fr)}.lado{position:static;order:-1}}
+.feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:22px;align-items:start}
+.letra{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:7px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:13px;font-family:var(--mono);flex:none;text-decoration:none}
+.escolhida-rot{font-size:12px;font-weight:700;color:var(--ok);background:var(--ok-soft);border-radius:999px;padding:2px 9px}
+article.v{scroll-margin-top:16px;min-width:0}
+article.v.escolhida .post{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok)}
+.col-rot{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.col-rot b{font-size:15px}
+.col-rot .porque{font-size:12.5px;color:var(--muted);flex-basis:100%}
+mark.campo{background:var(--mark-bg);color:var(--mark-ink);border-radius:4px;padding:0 3px;font-weight:600}
+.tag{color:var(--accent-ink)}
+.post{background:var(--surface);border:1px solid var(--line-2);border-radius:12px;overflow:hidden}
+.post-cab{display:flex;gap:10px;align-items:center;padding:12px 14px}
+.av{width:42px;height:42px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#5c2408);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
+.post.ig .av{border-radius:50%;width:34px;height:34px;font-size:12px}
+.post-cab .nm{font-weight:650;font-size:14px;line-height:1.25}
+.post-cab .sub{font-size:12px;color:var(--muted);line-height:1.3}
+.post-txt{padding:0 14px 12px;font-size:14px;line-height:1.5}
+.post.ig .post-txt{padding-top:4px}
+.post.ig .eu{font-weight:650;margin-right:5px}
+.ft{white-space:pre-wrap;overflow-wrap:anywhere}
+.post.ig .ft{display:inline}
+.ft .mais{border:0;background:none;color:var(--muted);cursor:pointer;padding:0;font-weight:600}
+.ft .resto{display:none}
+.ft.aberto .resto{display:inline}.ft.aberto .mais{display:none}
+.ft .tesoura{display:block;margin:6px 0;font:11px/1.2 var(--mono);color:var(--accent-ink);border-top:1.5px dashed var(--accent);padding-top:3px;white-space:normal}
+.post-barra{display:flex;border-top:1px solid var(--line)}
+.post-barra span{flex:1;text-align:center;padding:9px 2px;font-size:12.5px;color:var(--muted);font-weight:600}
+.midia{background:var(--surface-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px;text-align:center;font-size:12.5px;color:var(--muted)}
+.midia b{display:block;color:var(--ink-2);margin-bottom:3px;font-size:12px;font-family:var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.ig-midia{position:relative;aspect-ratio:4/5;background:var(--surface-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ig-trilha{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.ig-trilha::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:26px 50px}
+.slide .t{font-size:clamp(18px,2.4vw,22px);font-weight:750;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+.slide .x{font-size:14px;color:var(--ink-2)}
+.slide .n{font:11px var(--mono);color:var(--muted)}
+.slide.img{align-items:center;text-align:center;color:var(--muted);font-size:13px}
+.slide.img .moldura{border:1.5px dashed var(--line-2);border-radius:10px;padding:14px 16px;max-width:90%}
+.ig-nav{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);background:var(--surface);cursor:pointer;display:grid;place-items:center;font-size:16px;line-height:1}
+.ig-nav.esq{left:8px}.ig-nav.dir{right:8px}
+.ig-conta{position:absolute;top:10px;right:10px;font:11px var(--mono);background:var(--ink);color:var(--bg);border-radius:999px;padding:2px 8px}
+.ig-acoes{display:flex;gap:14px;padding:10px 14px 4px;color:var(--ink-2)}
+.ig-acoes svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+.ig-acoes .salvar{margin-left:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;border-radius:999px;padding:2px 9px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+.chip.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.chip.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.chip.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.copiar{display:flex;width:100%;align-items:center;justify-content:center;gap:7px;border:0;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:650;padding:11px 16px;cursor:pointer;min-height:44px}
+.copiar:hover{filter:brightness(.93)}
+.copiar.feito{background:var(--ok)}
+.fallback{margin-top:8px;font-size:13px;color:var(--ink-2)}
+.fallback textarea{width:100%;min-height:120px;margin-top:6px;font:13px/1.45 var(--sans);border:1px solid var(--line-2);border-radius:8px;padding:8px;background:var(--surface);color:var(--ink)}
+.tab{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+.lado h3{margin:0 0 6px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:650}
+.tab th,.tab td{padding:9px 8px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.tab thead th{background:var(--surface-2);font-size:11.5px;color:var(--muted);font-weight:650;border-top:0}
+.tab td.num{font-family:var(--mono);font-size:12px;white-space:nowrap}
+.tab td .sub{display:block;font-size:11.5px;color:var(--muted)}
+.tab td .ok{color:var(--ok)}.tab td .bad{color:var(--bad)}.tab td .warn{color:var(--warn)}
+.tab tr.escolhida td{background:var(--ok-soft)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:11px 16px;font-size:14px;max-width:calc(100vw - 32px);box-shadow:0 6px 24px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="pv">
+<header class="topo"><div class="k">Variações de post · LinkedIn · 3 opções</div>
+<h1>Manutenção preventiva de envasadora</h1>
+<p>Escolha a que você postaria: clique em <b>Copiar</b> e diga a letra no chat. Os trechos <mark class="campo">[assim]</mark> são para preencher com o seu dado real.</p>
+<p class="aviso">Prévia aproximada no formato do feed, não a tela oficial. O corte do "mais" é estimado (LinkedIn: 210 caracteres ou 3 linhas).</p></header>
+<main><section class="rede" aria-labelledby="t-linkedin"><h2 id="t-linkedin">LinkedIn<span class="n">3 variações</span></h2><div class="par"><div class="feed"><article class="v" id="v-A" data-rede="linkedin"><div class="col-rot"><span class="letra">A</span><b>Contra a corrente</b><span class="porque">Opinião de frente sobre um costume do setor.</span></div><div class="post"><div class="post-cab"><div class="av">EM</div><div><div class="nm">Envase Modelo</div><div class="sub">Envasadoras para cosmético e alimentos · agora</div></div></div><div class="post-txt"><div class="ft"><span class="visivel">Envasadora não quebra do nada.
+Ela avisa uns 15 dias antes.
+O bico começa a pingar, o peso oscila, o operador ajusta &quot;no olho&quot;.</span> <button type="button" class="mais" data-mais>…mais</button><span class="resto"><span class="tesoura">↑ até aqui aparece antes do "mais"</span>Quem espera parar para chamar a assistência paga a peça e o pedido perdido.
+A preventiva é olhar esses avisos toda semana, com uma lista de 5 itens.
+Quer a lista? Comenta &quot;lista&quot; que eu te mando.</span></div></div><div class="midia"><b>imagem</b>foto do bico dosador pingando</div><div class="post-barra"><span>Curtir</span><span>Comentar</span><span>Compartilhar</span><span>Enviar</span></div></div><div class="chips"><span class="chip ok">abertura 30/210</span><span class="chip ">323 de 2.000 caracteres</span></div><button type="button" class="copiar" data-copiar="A">Copiar A</button></article><article class="v" id="v-B" data-rede="linkedin"><div class="col-rot"><span class="letra">B</span><b>História de cliente</b><span class="porque">Caso real com cidade e produto, sem nome do cliente.</span></div><div class="post"><div class="post-cab"><div class="av">EM</div><div><div class="nm">Envase Modelo</div><div class="sub">Envasadoras para cosmético e alimentos · agora</div></div></div><div class="post-txt"><div class="ft"><span class="visivel">Uma fábrica de cosmético em Diadema parava a linha toda sexta à tarde.
+Não era defeito. Era a limpeza do bico, feita na pressa, sem ordem.
+A gente montou com eles uma rotina de 20 minutos na segunda de manhã.</span> <button type="button" class="mais" data-mais>…mais</button><span class="resto"><span class="tesoura">↑ até aqui aparece antes do "mais"</span>A linha parou de parar na sexta.
+O que mudou foi só o dia e a ordem da limpeza.
+Na tua fábrica, quando a envasadora para?</span></div></div><div class="midia"><b>imagem</b>foto da linha de envase limpa</div><div class="post-barra"><span>Curtir</span><span>Comentar</span><span>Compartilhar</span><span>Enviar</span></div></div><div class="chips"><span class="chip ok">abertura 70/210</span><span class="chip ">330 de 2.000 caracteres</span></div><button type="button" class="copiar" data-copiar="B">Copiar B</button></article><article class="v" id="v-C" data-rede="linkedin"><div class="col-rot"><span class="letra">C</span><b>Bastidor</b><span class="porque">Bastidor de quem faz assistência, na linguagem de operador.</span></div><div class="post"><div class="post-cab"><div class="av">EM</div><div><div class="nm">Envase Modelo</div><div class="sub">Envasadoras para cosmético e alimentos · agora</div></div></div><div class="post-txt"><div class="ft"><span class="visivel">Três coisas que eu olho em toda envasadora antes de ela dar problema:
+1. O anel de vedação do bico: ressecado, troca.
+2. O peso de 10 frascos seguidos: variou mais que 1%, regula.</span> <button type="button" class="mais" data-mais>…mais</button><span class="resto"><span class="tesoura">↑ até aqui aparece antes do "mais"</span>3. O barulho do pistão: mudou, para e chama.
+Leva 10 minutos por semana.
+Salva este post e cola na parede da linha.</span></div></div><div class="post-barra"><span>Curtir</span><span>Comentar</span><span>Compartilhar</span><span>Enviar</span></div></div><div class="chips"><span class="chip ok">abertura 69/210</span><span class="chip ">295 de 2.000 caracteres</span></div><button type="button" class="copiar" data-copiar="C">Copiar C</button></article></div><aside class="lado"><h3>Comparação</h3><table class="tab"><thead><tr><th scope="col"></th><th scope="col">Ângulo e abertura</th><th scope="col">Antes do "mais"</th><th scope="col">Tamanho</th><th scope="col">Fecho</th></tr></thead><tbody><tr class=""><th scope="row"><a class="letra" href="#v-A">A</a></th><td>Contra a corrente<span class="sub">Afirmação ousada (intelectual)</span></td><td class="num"><span class="ok">30/210</span><span class="sub">cabe</span></td><td class="num"><span class="">323</span><span class="sub">teto 2.000</span></td><td>Faz uma pergunta</td></tr><tr class=""><th scope="row"><a class="letra" href="#v-B">B</a></th><td>História de cliente<span class="sub">Identificação (de cena)</span></td><td class="num"><span class="ok">70/210</span><span class="sub">cabe</span></td><td class="num"><span class="">330</span><span class="sub">teto 2.000</span></td><td>Faz uma pergunta</td></tr><tr class=""><th scope="row"><a class="letra" href="#v-C">C</a></th><td>Bastidor<span class="sub">Prova primeiro (direto ao leitor)</span></td><td class="num"><span class="ok">69/210</span><span class="sub">cabe</span></td><td class="num"><span class="">295</span><span class="sub">teto 2.000</span></td><td>Pede para salvar</td></tr></tbody></table></aside></div></section></main>
+</div>
+<script type="application/json" id="textos">{"A":{"texto":"Envasadora não quebra do nada.\nEla avisa uns 15 dias antes.\nO bico começa a pingar, o peso oscila, o operador ajusta \"no olho\".\nQuem espera parar para chamar a assistência paga a peça e o pedido perdido.\nA preventiva é olhar esses avisos toda semana, com uma lista de 5 itens.\nQuer a lista? Comenta \"lista\" que eu te mando.","rede":"LinkedIn"},"B":{"texto":"Uma fábrica de cosmético em Diadema parava a linha toda sexta à tarde.\nNão era defeito. Era a limpeza do bico, feita na pressa, sem ordem.\nA gente montou com eles uma rotina de 20 minutos na segunda de manhã.\nA linha parou de parar na sexta.\nO que mudou foi só o dia e a ordem da limpeza.\nNa tua fábrica, quando a envasadora para?","rede":"LinkedIn"},"C":{"texto":"Três coisas que eu olho em toda envasadora antes de ela dar problema:\n1. O anel de vedação do bico: ressecado, troca.\n2. O peso de 10 frascos seguidos: variou mais que 1%, regula.\n3. O barulho do pistão: mudou, para e chama.\nLeva 10 minutos por semana.\nSalva este post e cola na parede da linha.","rede":"LinkedIn"}}</script>
+<script>(function navegador() {
+  const textos = JSON.parse(document.getElementById('textos').textContent);
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
+  document.body.appendChild(toast);
+  let espera;
+  const avisar = (msg) => { toast.textContent = msg; toast.classList.add('on'); clearTimeout(espera); espera = setTimeout(() => toast.classList.remove('on'), 3200); };
+
+  function copiar(btn) {
+    const letra = btn.dataset.copiar;
+    const { texto, rede } = textos[letra];
+    const feito = () => {
+      btn.classList.add('feito');
+      btn.textContent = 'Copiado';
+      setTimeout(() => { btn.classList.remove('feito'); btn.textContent = 'Copiar ' + letra; }, 2000);
+      avisar('Copiei a ' + letra + '. Cole no ' + rede + ' e diga "' + letra + '" no chat.');
+    };
+    const planoB = () => {
+      let caixa = btn.parentElement.querySelector('.fallback');
+      if (!caixa) { caixa = document.createElement('div'); caixa.className = 'fallback'; btn.insertAdjacentElement('afterend', caixa); }
+      caixa.innerHTML = 'Não consegui copiar sozinho. O texto está selecionado abaixo: aperte Ctrl+C (no Mac, Cmd+C).<textarea readonly></textarea>';
+      const area = caixa.querySelector('textarea');
+      area.value = texto;
+      area.focus();
+      area.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      if (ok) { caixa.remove(); feito(); }
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(feito, planoB);
+      else planoB();
+    } catch (e) { planoB(); }
+  }
+
+  document.addEventListener('click', (e) => {
+    const cp = e.target.closest('[data-copiar]');
+    if (cp) { copiar(cp); return; }
+    const mais = e.target.closest('[data-mais]');
+    if (mais) { mais.closest('.ft').classList.add('aberto'); return; }
+    const sl = e.target.closest('[data-slide]');
+    if (sl) { const tr = sl.parentElement.querySelector('.ig-trilha'); tr.scrollBy({ left: +sl.dataset.slide * tr.clientWidth, behavior: 'smooth' }); }
+  });
+})();</script>
+</body>
+</html>

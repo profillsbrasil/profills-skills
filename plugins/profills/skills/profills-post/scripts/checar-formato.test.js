@@ -23,10 +23,35 @@ function voz({ banidas = [], permitidos = null }) {
   return linhas.join('\n');
 }
 
-function checar(texto, vozMd) {
+function rodar(conteudoDoArquivo, extras = []) {
   const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'checar-formato-test-'));
   const rascunho = path.join(pasta, 'rascunho.md');
-  fs.writeFileSync(rascunho, `tema: teste\n---\n${texto}\n`);
+  fs.writeFileSync(rascunho, conteudoDoArquivo);
+  const r = spawnSync(process.execPath, [SCRIPT, rascunho, ...extras], { encoding: 'utf8' });
+  let json = null;
+  try {
+    json = JSON.parse(r.stdout);
+  } catch (e) {
+    json = null;
+  }
+  return { status: r.status, json, stderr: r.stderr };
+}
+
+// Texto de n caracteres em parágrafos curtos, com a primeira linha curta como hook.
+function post(n) {
+  const linhas = [frase(80)];
+  while (linhas.join('\n\n').length + 2 + 120 < n) linhas.push(frase(120));
+  const falta = n - linhas.join('\n\n').length - 2;
+  if (falta > 0) linhas.push(frase(falta));
+  const texto = linhas.join('\n\n');
+  assert.strictEqual(texto.length, n, `o post de teste tem ${n} chars`);
+  return texto;
+}
+
+function checar(texto, vozMd, cabecalho = 'tema: teste') {
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'checar-formato-test-'));
+  const rascunho = path.join(pasta, 'rascunho.md');
+  fs.writeFileSync(rascunho, `${cabecalho}\n---\n${texto}\n`);
   const args = [SCRIPT, rascunho];
   if (vozMd !== undefined) {
     fs.writeFileSync(path.join(pasta, 'voz.md'), vozMd);
@@ -88,7 +113,7 @@ const casos = [
     const { status, json } = checar(postSemLinhaEmBranco(230));
     assert.strictEqual(json.hook_chars, 230);
     assert.strictEqual(json.hook_cabe, false);
-    assert.deepStrictEqual(json.falhas, ['hook com 230 chars, acima do corte de 210']);
+    assert.deepStrictEqual(json.falhas, ['hook com 230 chars, acima do corte de 210 no LinkedIn']);
     assert.strictEqual(status, 1, 'exit 1');
   }],
   ['hook: com linha em branco, o hook continua sendo o primeiro parágrafo inteiro', () => {
@@ -137,6 +162,65 @@ const casos = [
   }],
   ['links: um link só aparece uma vez', () => {
     assert.deepStrictEqual(checar('Veja https://profills.com.br/x hoje.').json.links, ['https://profills.com.br/x']);
+  }],
+  ['tamanho: post curto passa sem aviso nem campo de mínimo', () => {
+    const { status, json } = checar('Troquei o bico e a perda caiu.\n\nFoi só isso.');
+    assert.strictEqual(json.ok, true);
+    assert.deepStrictEqual(json.avisos, []);
+    assert.ok(!('corpo_curto' in json) && !('corpo_min' in json.limites), 'sem mínimo na saída');
+    assert.strictEqual(status, 0, 'exit 0');
+  }],
+  ['tamanho: LinkedIn de 1.900 chars passa, porque só o teto reprova', () => {
+    const { json } = checar(post(1900));
+    assert.strictEqual(json.acima_do_teto, false);
+    assert.deepStrictEqual(json.falhas, []);
+  }],
+  ['tamanho: LinkedIn acima do teto reprova com o número e o teto', () => {
+    const { status, json } = checar(post(2050));
+    assert.strictEqual(json.acima_do_teto, true);
+    assert.deepStrictEqual(json.falhas, ['corpo_chars 2050 passa do teto de 2000 no LinkedIn']);
+    assert.strictEqual(status, 1, 'exit 1');
+  }],
+  ['rede: draft sem o campo é LinkedIn', () => {
+    const { json } = checar('Texto curto.');
+    assert.strictEqual(json.rede, 'linkedin');
+    assert.strictEqual(json.limites.hook_max, 210);
+  }],
+  ['rede: "Rede: Instagram" no contexto troca os limites, também no meio de uma linha com ·', () => {
+    assert.strictEqual(checar('Legenda curta.', undefined, 'Rede: Instagram').json.limites.hook_max, 125);
+    assert.strictEqual(checar('Legenda curta.', undefined, 'Tema: x · rede: instagram · 2026-11-30').json.rede, 'instagram');
+  }],
+  ['rede: --rede vale para o .txt sem contexto', () => {
+    const { json } = rodar('Legenda curta.\n', ['--rede', 'instagram']);
+    assert.strictEqual(json.rede, 'instagram');
+  }],
+  ['rede: contexto e --rede diferentes, ou rede desconhecida, são erro de uso (exit 2)', () => {
+    assert.strictEqual(rodar('Rede: linkedin\n---\nTexto.\n', ['--rede', 'instagram']).status, 2);
+    assert.strictEqual(rodar('Rede: tiktok\n---\nTexto.\n').status, 2);
+    assert.strictEqual(rodar('Texto.\n', ['--rede', 'tiktok']).status, 2);
+  }],
+  ['instagram: hook acima de 125 reprova, e o mesmo hook passa no LinkedIn', () => {
+    const texto = [frase(150), '', frase(100)].join('\n');
+    const ig = checar(texto, undefined, 'Rede: instagram').json;
+    assert.deepStrictEqual(ig.falhas, ['hook com 150 chars, acima do corte de 125 no Instagram']);
+    assert.strictEqual(checar(texto).json.ok, true);
+  }],
+  ['instagram: legenda de 2.150 chars passa e de 2.250 reprova no teto de 2.200', () => {
+    assert.strictEqual(checar(post(2150), undefined, 'Rede: instagram').json.ok, true);
+    assert.deepStrictEqual(checar(post(2250), undefined, 'Rede: instagram').json.falhas, ['corpo_chars 2250 passa do teto de 2200 no Instagram']);
+  }],
+  ['instagram: 6 hashtags reprovam, 5 passam; no LinkedIn hashtag não tem limite', () => {
+    const cinco = 'Legenda curta.\n\n#embalagem #industria #cafe #qualidade #manutencao';
+    assert.strictEqual(checar(cinco, undefined, 'Rede: instagram').json.ok, true);
+    const seis = cinco + ' #alimentos';
+    const ig = checar(seis, undefined, 'Rede: instagram').json;
+    assert.strictEqual(ig.hashtags, 6);
+    assert.deepStrictEqual(ig.falhas, ['6 hashtags, acima do máximo de 5 no Instagram']);
+    assert.strictEqual(checar(seis).json.ok, true);
+  }],
+  ['instagram: link na legenda reprova com o motivo da rede', () => {
+    const { json } = checar('Veja https://exemplo.com.br/x hoje.', undefined, 'Rede: instagram');
+    assert.deepStrictEqual(json.falhas, ['link no corpo (https://exemplo.com.br/x) — link na legenda não é clicável: vai na bio ou no story']);
   }],
 ];
 

@@ -57,7 +57,7 @@ A `profills-setup` confere o que falta, instala a `humanize-pt-br`, cria a pasta
 | `profills-navegador` | Deixa o seu navegador, com a extensão do assistente, pronto antes de abrir qualquer página (a coleta da garimpo e as páginas que a radar lê), e guia a instalação da extensão quando falta. |
 | `profills-garimpo` | Lê os posts recentes de cada empresa da rodada no seu navegador, no LinkedIn e no Instagram, e mostra os números de cada rede separados. Post em outro idioma ganha um resumo em português. |
 | `profills-boletim` | Responde "o que os concorrentes fizeram?": o que cada empresa postou de novo, quem ficou sem leitura e por quê, e 3 pautas de post. |
-| `profills-post` | Escreve de 3 a 5 versões de post na sua voz e mostra lado a lado para você escolher e copiar. |
+| `profills-post` | Escreve de 3 a 5 versões de post na sua voz, para o LinkedIn, para o Instagram ou para os dois, e abre no seu navegador uma página com cada versão do jeito que ela aparece no feed. Você copia a que quiser e diz a letra no chat. Post curto vale: só o limite da rede conta. |
 
 ### O caminho comum
 

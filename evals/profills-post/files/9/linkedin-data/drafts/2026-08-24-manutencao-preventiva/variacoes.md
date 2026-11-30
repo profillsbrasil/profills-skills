@@ -1,6 +1,12 @@
-# Variações: manutenção preventiva de envasadora
+# Variações: Manutenção preventiva de envasadora
 
-## A · contrarian · hook bold-claim · família intelectual
+Redes: linkedin
+Gerado pelo variacoes.js a partir do variacoes.json desta pasta; a página é o variacoes.html.
+
+## A · linkedin · contrarian · hook bold-claim · família intelectual
+
+CTA: pergunta · mídia: imagem · por quê: Opinião de frente sobre um costume do setor.
+Mídia: foto do bico dosador pingando
 
 Envasadora não quebra do nada.
 Ela avisa uns 15 dias antes.
@@ -9,7 +15,10 @@ Quem espera parar para chamar a assistência paga a peça e o pedido perdido.
 A preventiva é olhar esses avisos toda semana, com uma lista de 5 itens.
 Quer a lista? Comenta "lista" que eu te mando.
 
-## B · historia-cliente · hook relatability · família de cena
+## B · linkedin · historia-cliente · hook relatability · família de cena
+
+CTA: pergunta · mídia: imagem · por quê: Caso real com cidade e produto, sem nome do cliente.
+Mídia: foto da linha de envase limpa
 
 Uma fábrica de cosmético em Diadema parava a linha toda sexta à tarde.
 Não era defeito. Era a limpeza do bico, feita na pressa, sem ordem.
@@ -18,7 +27,9 @@ A linha parou de parar na sexta.
 O que mudou foi só o dia e a ordem da limpeza.
 Na tua fábrica, quando a envasadora para?
 
-## C · insider · hook proof-first · família direto ao leitor
+## C · linkedin · insider · hook proof-first · família direto ao leitor
+
+CTA: salvamento · mídia: só texto · por quê: Bastidor de quem faz assistência, na linguagem de operador.
 
 Três coisas que eu olho em toda envasadora antes de ela dar problema:
 1. O anel de vedação do bico: ressecado, troca.

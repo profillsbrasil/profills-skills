@@ -9,17 +9,18 @@ Os nomes daqui (quality gate, Push/Shine, Expert Panel, ICP) são vocabulário i
 O resto deste arquivo é julgamento. Isto aqui é contagem, e contagem quem faz é o script:
 
 ```
-node "<pasta desta skill>/scripts/checar-formato.js" "<arquivo>" --voz "<DADOS>/voz.md"
+node "<pasta desta skill>/scripts/checar-formato.js" "<arquivo>" --voz "<DADOS>/voz.md" [--rede linkedin|instagram]
 ```
 
-Ele aceita o `.md` salvo em `drafts/` (o texto do post é tudo que vem depois da primeira linha `---`) ou um `.txt` com o texto da variação, e devolve JSON. Os limites de cada checagem vêm no campo `limites` da própria saída — este arquivo não os repete, e você não os recita de cabeça.
+Ele aceita o `.md` salvo em `drafts/` (o texto do post é tudo que vem depois da primeira linha `---`, e a rede vem da linha de contexto `Rede:`) ou um `.txt` com o texto da variação, que leva a rede no `--rede`. Sem rede nenhuma, mede como LinkedIn, que é o caso do draft antigo. Devolve JSON, com a rede no campo `rede`. Os limites de cada checagem, que mudam com a rede, vêm no campo `limites` da própria saída — este arquivo não os repete, e você não os recita de cabeça.
 
 | Campo da saída | O que reprova |
 |---|---|
-| `hook_cabe` | hook estourou o corte "ver mais" |
-| `acima_de_2000` / corpo acima de `corpo_max` | corpo maior do que a faixa que performa |
+| `hook_cabe` | hook estourou o corte "ver mais" da rede |
+| `acima_do_teto` | texto acima do teto da rede (`limites.corpo_teto`). É a única régua de tamanho: não há mínimo |
 | `tem_markdown` | `**`, `#`, `- `, `[texto](url)` — o feed mostra literal |
-| `link_no_corpo` | link no texto em vez do comentário |
+| `link_no_corpo` | link no texto: no LinkedIn vai no comentário; no Instagram não é clicável e vai na bio |
+| `hashtags_demais` | mais hashtags que o máximo da rede (`limites.hashtags_max`; no LinkedIn não há máximo) |
 | `paragrafo_longo` | bloco sem quebra, ilegível no celular. As linhas do hook não entram aqui: quem as mede é o `hook_cabe` |
 | `palavras_banidas_encontradas` | ocorrência, como palavra inteira ou no plural, de um termo da seção **Palavras banidas** do `voz.md`. Se a palavra acusada faz parte de um nome de produto ("top" em "gable top"), ofereça gravar o nome em **Termos permitidos** do `voz.md` e rode o script de novo |
 | `travessao` | travessão no corpo (marca de IA que o `humanize-pt-br` tira) |
@@ -31,7 +32,6 @@ O campo `avisos` é outra coisa: **não reprova nada**, é assunto para levar ao
 
 | Aviso | O que fazer |
 |---|---|
-| `corpo_curto` | corpo abaixo de `limites.corpo_min`. Pergunte ("ficou curto — quer engordar ou vai assim?") e siga a resposta dele. Molde de Enquete é curto por desenho. |
 | `voz_sem_palavras_banidas` | o `voz.md` passado não tem a seção **Palavras banidas**: nenhum termo foi lido, então o gate de banidas está **não medido**, não aprovado. Diga isso e ofereça a `profills-voz` para preencher a seção. |
 
 Duas coisas o script **não** faz e você faz na mão: o passe de **Isso não sou eu** do `voz.md` (é construção e tom, não palavra) e todo o julgamento das seções abaixo.
@@ -71,7 +71,7 @@ Qualquer "não" → reformular com o usuário antes do painel.
 
 Monte 3-5 personas relevantes ao contexto e faça cada uma pontuar o rascunho de 1 a 10 **com crítica específica**, não só nota. **O corte é: todas ≥7 e a média ≥8.** Reprocesse até bater os dois.
 
-Personas sugeridas para post de LinkedIn:
+Personas sugeridas (no Instagram, o leitor-alvo rola o feed no celular e decide pela mídia antes da legenda):
 - **O leitor-alvo (ICP)** — isto para o meu scroll? eu comentaria?
 - **Ghostwriter B2B** — o hook prende? a estrutura sustenta?
 - **Checagem de marcas de IA** — soa humano ou tem cara de gerado? (antecipa o `humanize-pt-br`)

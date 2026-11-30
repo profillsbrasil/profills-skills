@@ -1,16 +1,19 @@
 #!/usr/bin/env node
 /*
- * checar-formato.js — o crivo mensurável do rascunho de LinkedIn.
- * Fonte única das contagens da profills-post: hook, tamanho do corpo, markdown,
- * link no corpo, parágrafo longo, palavras banidas, travessão e campos pendentes.
- * Uso: node scripts/checar-formato.js <arquivo-do-rascunho> [--voz <DADOS/voz.md>]
- * Aceita o .md salvo em drafts/ (o texto é tudo que vem depois da primeira linha
- * "---") ou um .txt solto (o arquivo inteiro é o texto).
- * Saída: JSON em stdout, com "falhas" (reprovam) e "avisos" (conversa com o usuário,
- * não reprovam). Exit 0 = ok:true · 1 = alguma checagem reprovou · 2 = erro de uso/arquivo.
- * Exemplo: {"ok":true,"falhas":[],"avisos":["corpo_curto: corpo com 1074 chars ..."],
- *           "hook_chars":68,"hook_cabe":true,"corpo_chars":1074, ...}
+ * checar-formato.js — o crivo mensurável do rascunho de post, por rede (LinkedIn ou Instagram).
+ * Fonte única das contagens e dos limites da profills-post: hook antes do corte do "ver mais",
+ * teto do texto, markdown, link, parágrafo longo, hashtags, palavras banidas, travessão e campos
+ * pendentes. O variacoes.js lê os limites daqui (REDES), para a página e o crivo medirem igual.
+ * Uso: node scripts/checar-formato.js <arquivo-do-rascunho> [--voz <DADOS/voz.md>] [--rede linkedin|instagram]
+ * Aceita o .md salvo em drafts/ (o texto é tudo que vem depois da primeira linha "---") ou um
+ * .txt solto (o arquivo inteiro é o texto). A rede vem da linha "Rede: <rede>" do contexto do .md;
+ * sem ela, do --rede; sem os dois, é linkedin (draft antigo não tem o campo).
+ * Saída: JSON em stdout, com "falhas" (reprovam) e "avisos" (conversa com o usuário, não
+ * reprovam). Exit 0 = ok:true · 1 = alguma checagem reprovou · 2 = erro de uso/arquivo.
+ * Exemplo: {"ok":true,"rede":"linkedin","falhas":[],"avisos":[],"hook_chars":68,"hook_cabe":true,
+ *           "corpo_chars":640, ...}
  * Os limites usados na conta voltam no campo "limites" — não os recopie em prosa.
+ * Não há tamanho mínimo: post curto é escolha legítima. Só o teto da rede e o corte reprovam.
  */
 
 'use strict';
@@ -18,12 +21,17 @@
 const fs = require('fs');
 const path = require('path');
 
-const LIMITES = {
-  hook_max: 210,
-  corpo_min: 1200,
-  corpo_max: 1600,
-  corpo_teto: 2000,
-  linha_max: 180,
+// Limites por rede. A evidência de cada número (medido ou inferido) está em
+// references/formato-visual.md, seção "Limites por rede".
+//   hook_max      o corte do "ver mais": o primeiro parágrafo tem de caber nele.
+//   corte_linhas  linhas que o feed mostra antes do "ver mais" (só a página de variações usa).
+//   corpo_teto    acima disto reprova.
+//   linha_max     parágrafo sem quebra acima disto é ilegível no celular.
+//   hashtags_max  mais que isto a rede não aceita (null: a rede não limita).
+//   slides_max    itens de um carrossel (null: a rede não tem carrossel de imagens no post).
+const REDES = {
+  linkedin: { rotulo: 'LinkedIn', hook_max: 210, corte_linhas: 3, corpo_teto: 2000, linha_max: 180, hashtags_max: null, slides_max: null },
+  instagram: { rotulo: 'Instagram', hook_max: 125, corte_linhas: 2, corpo_teto: 2200, linha_max: 180, hashtags_max: 5, slides_max: 20 },
 };
 
 function morrer(mensagem) {
@@ -31,26 +39,32 @@ function morrer(mensagem) {
   process.exit(2);
 }
 
+const USO = 'Uso: node scripts/checar-formato.js <arquivo-do-rascunho> [--voz <DADOS/voz.md>] [--rede linkedin|instagram]';
+
 function lerArgumentos(argv) {
   const args = argv.slice(2);
   let arquivo = null;
   let voz = null;
+  let rede = null;
   for (let i = 0; i < args.length; i += 1) {
     const a = args[i];
-    if (a === '--voz') {
-      voz = args[i + 1];
-      if (!voz) morrer('Faltou o caminho depois de --voz.');
+    if (a === '--voz' || a === '--rede') {
+      const valor = args[i + 1];
+      if (!valor) morrer(`Faltou o valor depois de ${a}. ${USO}`);
+      if (a === '--voz') voz = valor;
+      else rede = valor;
       i += 1;
     } else if (a.startsWith('--')) {
-      morrer(`Opção desconhecida: ${a}. Uso: node scripts/checar-formato.js <arquivo> [--voz <voz.md>]`);
+      morrer(`Opção desconhecida: ${a}. ${USO}`);
     } else if (arquivo === null) {
       arquivo = a;
     } else {
-      morrer('Passe um arquivo de rascunho só. Uso: node scripts/checar-formato.js <arquivo> [--voz <voz.md>]');
+      morrer(`Passe um arquivo de rascunho só. ${USO}`);
     }
   }
-  if (!arquivo) morrer('Uso: node scripts/checar-formato.js <arquivo-do-rascunho> [--voz <DADOS/voz.md>]');
-  return { arquivo, voz };
+  if (!arquivo) morrer(USO);
+  if (rede !== null && !REDES[rede]) morrer(`--rede ${rede} não existe: use ${Object.keys(REDES).join(' ou ')}.`);
+  return { arquivo, voz, rede };
 }
 
 function lerArquivo(caminho, rotulo) {
@@ -76,6 +90,22 @@ function extrairTexto(conteudo) {
   while (corpo.length && corpo[corpo.length - 1].trim() === '') corpo.pop();
   if (corpo.length && corpo[corpo.length - 1].trim() === '---') corpo.pop();
   return corpo.join('\n').trim();
+}
+
+/*
+ * A rede do rascunho: a linha de contexto "Rede: <rede>" (antes da cerca "---"), em qualquer caixa
+ * e também no meio de uma linha com " · ". Draft antigo não tem o campo e é LinkedIn.
+ * Devolve null quando o contexto não diz; um valor que não é rede conhecida é erro de arquivo.
+ */
+function lerRedeDoContexto(conteudo) {
+  const linhas = conteudo.split('\n');
+  const cerca = linhas.findIndex((linha) => linha.trim() === '---');
+  if (cerca === -1) return null;
+  const m = linhas.slice(0, cerca).join('\n').match(/(?<![\p{L}])rede\s*:\s*([\p{L}]+)/iu);
+  if (!m) return null;
+  const rede = m[1].toLowerCase();
+  if (!REDES[rede]) morrer(`A linha de contexto diz "Rede: ${m[1]}", que não é ${Object.keys(REDES).join(' nem ')}.`);
+  return rede;
 }
 
 // Hook = o primeiro parágrafo, ou seja, o texto até a primeira quebra dupla.
@@ -120,11 +150,11 @@ function acharLinks(texto) {
   return [...new Set(soltos.map((a) => a.texto))];
 }
 
-// As linhas do hook ficam fora desta régua: quem as limita é o hook_max, que é maior.
-function acharLinhasLongas(texto, linhasDoHook) {
+// As linhas do hook ficam fora desta régua: quem as limita é o hook_max.
+function acharLinhasLongas(texto, linhasDoHook, linhaMax) {
   const longas = [];
   texto.split('\n').forEach((linha, i) => {
-    if (i >= linhasDoHook && linha.trim().length > LIMITES.linha_max) {
+    if (i >= linhasDoHook && linha.trim().length > linhaMax) {
       longas.push({ linha: i + 1, chars: linha.trim().length });
     }
   });
@@ -217,16 +247,25 @@ function acharBanidas(texto, banidos, permitidos) {
   return banidos.filter((termo) => termo.length >= 3 && ocorrencias(texto, termo).some(livre));
 }
 
+const acharHashtags = (texto) => (texto.match(/(?<![\p{L}\p{N}_&])#[\p{L}\p{N}_]+/gu) || []);
+
 function acharCamposPendentes(texto) {
   const brutos = texto.match(/\[[^\]\n]{0,80}\]/g) || [];
   return brutos.filter((campo) => !/^\[\s*\]$/.test(campo));
 }
 
 function main() {
-  const { arquivo, voz } = lerArgumentos(process.argv);
-  const conteudo = lerArquivo(arquivo, 'o rascunho');
+  const args = lerArgumentos(process.argv);
+  const conteudo = lerArquivo(args.arquivo, 'o rascunho');
   const texto = extrairTexto(conteudo);
-  if (!texto) morrer(`O arquivo ${arquivo} não tem texto de post — só cabeçalho ou está vazio.`);
+  if (!texto) morrer(`O arquivo ${args.arquivo} não tem texto de post — só cabeçalho ou está vazio.`);
+  const redeDoArquivo = lerRedeDoContexto(conteudo);
+  if (redeDoArquivo && args.rede && redeDoArquivo !== args.rede) {
+    morrer(`O arquivo diz "Rede: ${redeDoArquivo}" e o comando pediu --rede ${args.rede}. Tire um dos dois.`);
+  }
+  const rede = redeDoArquivo || args.rede || 'linkedin';
+  const limites = REDES[rede];
+  const { voz } = args;
 
   const avisos = [];
   let termosBanidos = [];
@@ -253,58 +292,56 @@ function main() {
   const corpoChars = texto.length;
   const marcasMarkdown = acharMarkdown(texto);
   const links = acharLinks(texto);
-  const linhasLongas = acharLinhasLongas(texto, hook.split('\n').length);
+  const linhasLongas = acharLinhasLongas(texto, hook.split('\n').length, limites.linha_max);
+  const hashtags = acharHashtags(texto);
   const banidas = acharBanidas(texto, termosBanidos, termosPermitidos);
   const travessoes = (texto.match(/[—–]/g) || []).length;
   const campos = acharCamposPendentes(texto);
 
   const resultado = {
-    arquivo: path.resolve(arquivo),
+    arquivo: path.resolve(args.arquivo),
     voz: voz ? path.resolve(voz) : null,
+    rede,
     ok: false,
     falhas: [],
     avisos: [],
     hook_chars: hookChars,
-    hook_cabe: hookChars <= LIMITES.hook_max,
+    hook_cabe: hookChars <= limites.hook_max,
     corpo_chars: corpoChars,
-    corpo_na_faixa: corpoChars >= LIMITES.corpo_min && corpoChars <= LIMITES.corpo_max,
-    corpo_curto: corpoChars < LIMITES.corpo_min,
-    acima_de_2000: corpoChars > LIMITES.corpo_teto,
+    acima_do_teto: corpoChars > limites.corpo_teto,
     tem_markdown: marcasMarkdown.length > 0,
     markdown_marcas: marcasMarkdown,
     link_no_corpo: links.length > 0,
     links: links,
     paragrafo_longo: linhasLongas.length > 0,
     linhas_longas: linhasLongas,
+    hashtags: hashtags.length,
+    hashtags_demais: limites.hashtags_max !== null && hashtags.length > limites.hashtags_max,
     palavras_banidas_encontradas: banidas,
     termos_banidos_lidos: termosBanidos.length,
     travessao: travessoes > 0,
     travessoes: travessoes,
     campos_pendentes: campos,
-    limites: LIMITES,
+    limites: { rede, ...limites },
   };
 
+  const no = `no ${limites.rotulo}`;
   const falhas = [];
-  if (!resultado.hook_cabe) falhas.push(`hook com ${hookChars} chars, acima do corte de ${LIMITES.hook_max}`);
-  // Corpo curto é aviso, não falha: molde curto (Enquete) é curto por desenho.
-  if (resultado.corpo_curto) {
-    avisos.push(
-      `corpo_curto: corpo com ${corpoChars} chars, abaixo dos ${LIMITES.corpo_min} da faixa que costuma performar — ` +
-        'não reprova; pergunte ao usuário se quer engordar ou se vai assim.'
-    );
-  } else if (corpoChars > LIMITES.corpo_max) {
-    falhas.push(`corpo_chars ${corpoChars} acima do máximo de ${LIMITES.corpo_max}`);
+  if (!resultado.hook_cabe) falhas.push(`hook com ${hookChars} chars, acima do corte de ${limites.hook_max} ${no}`);
+  if (resultado.acima_do_teto) falhas.push(`corpo_chars ${corpoChars} passa do teto de ${limites.corpo_teto} ${no}`);
+  if (resultado.tem_markdown) falhas.push(`markdown no texto (${marcasMarkdown.join(', ')}) — o ${limites.rotulo} não renderiza`);
+  if (resultado.link_no_corpo) {
+    const onde = rede === 'instagram' ? 'link na legenda não é clicável: vai na bio ou no story' : 'vai para o comentário';
+    falhas.push(`link no corpo (${links.join(', ')}) — ${onde}`);
   }
-  if (resultado.acima_de_2000) falhas.push(`corpo_chars ${corpoChars} passa de ${LIMITES.corpo_teto}, onde o engajamento cai`);
-  if (resultado.tem_markdown) falhas.push(`markdown no texto (${marcasMarkdown.join(', ')}) — o LinkedIn não renderiza`);
-  if (resultado.link_no_corpo) falhas.push(`link no corpo (${links.join(', ')}) — vai para o comentário`);
   if (resultado.paragrafo_longo) {
     falhas.push(
-      `${linhasLongas.length} parágrafo(s) acima de ${LIMITES.linha_max} chars sem quebra: linha(s) ${linhasLongas
+      `${linhasLongas.length} parágrafo(s) acima de ${limites.linha_max} chars sem quebra: linha(s) ${linhasLongas
         .map((l) => l.linha)
         .join(', ')}`
     );
   }
+  if (resultado.hashtags_demais) falhas.push(`${hashtags.length} hashtags, acima do máximo de ${limites.hashtags_max} ${no}`);
   if (banidas.length) falhas.push(`palavra banida do voz.md no texto: ${banidas.join(', ')}`);
   if (resultado.travessao) falhas.push(`${travessoes} travessão(ões) no corpo`);
   if (campos.length) falhas.push(`campo pendente: ${campos.join(', ')}`);
@@ -317,4 +354,6 @@ function main() {
   process.exit(resultado.ok ? 0 : 1);
 }
 
-main();
+if (require.main === module) main();
+
+module.exports = { REDES, extrairHook };
