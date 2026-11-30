@@ -19,7 +19,7 @@ metadata:
 
 Garante que a navegação aconteça no **navegador certo, pronto**, antes de qualquer aba. O usuário final é o comercial: conduza pela mão, sem jargão.
 
-**O princípio**: toda página abre pela extensão no navegador do próprio comercial, o mesmo em que o LinkedIn e o Instagram dele estão logados, para usar os logins, os cookies e o cache que já existem ali. Busca por fetch, scraper, API ou navegador sem tela fica fora. No Claude Code a extensão é a **Claude in Chrome**; no Codex Desktop, a **extensão ChatGPT**. A escolha entre vários computadores e o cache em `~/.config/navegador/browser` são do Claude in Chrome e estão no adaptador dele.
+**O princípio**: toda página abre pela extensão no navegador do próprio comercial, o mesmo em que o LinkedIn e o Instagram dele estão logados, para usar os logins, os cookies e o cache que já existem ali. Busca por fetch, scraper, API ou navegador sem tela fica fora. No Claude Code a extensão é a **Claude in Chrome**; no Codex Desktop, a **extensão ChatGPT**. A escolha entre vários computadores e o cache em `~/.config/profills-navegador/browser` são do Claude in Chrome e estão no adaptador dele.
 
 ## Fluxo
 
