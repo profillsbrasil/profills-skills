@@ -1,0 +1,375 @@
+{
+  "skill_name": "acompanhar",
+  "nota": "Junta os evals da antiga acompanhar (ids 1-10, a lista) e da acompanhar (ids 11-21, a coleta; eram 1-11), na fusão de 2026-11-30.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Quero começar a acompanhar o que meus concorrentes andam postando no LinkedIn pra tirar ideias de conteúdo. (Contexto: quando você perguntar o que a empresa dele vende e para quem, o usuário responde «vendo máquinas de embalagem para indústria de alimentos, meu cliente é fábrica de pequeno e médio porte»; ele aprova as 4 primeiras candidatas que você propuser, responde «são essas mesmas, pode seguir» quando você pedir para confirmar as páginas do LinkedIn, e não quer nenhuma similar por enquanto.)",
+      "expected_output": "Branch Primeira run, decidida pela saída do indice.js (pasta refs/ vazia: indice_existe false e fichas_orfas vazio). Pergunta em prosa o que ele vende e para quem, pesquisa 4-6 candidatas reais do setor via WebSearch nesta sessão — o disco não tem nenhuma empresa para reaproveitar —, com toda página que abrir lida pelo navegador depois da navegador, nunca por WebFetch, e oferece com AskUserQuestion (multiSelect), uma opção por empresa com a razão de uma frase, mais 'tenho outras em mente'. Cada aprovada passa inteira por Como entra uma empresa nova: --procurar, os três eixos de pesquisa, slug/id resolvidos, ficha em DADOS/refs/<slug>.md pelo template com Última pesquisa 2026-08-24 e Confirmação do usuário com a frase dele entre aspas, mais a linha no INDEX.md no formato de campos com chave — `setor`, `país`, `prioridade a definir` (o usuário não disse prioridade), `linkedin sim`, `instagram` (o handle que a pesquisa achou, ou `—`) — terminando em 'pesquisa 2026-08-24', sem campo de catálogo, que o script calcula das coletas. Oferece as similares, escreve DADOS/selection.md (máx. 12, com id em cada linha) e fecha nomeando quem entrou e sugerindo a acompanhar.",
+      "files": [
+        "evals/acompanhar/files/1"
+      ],
+      "expectations": [
+        "ARTEFATO: `node scripts/indice.js <DADOS>/refs` sobre o estado inicial da fixture devolve `indice_existe: false` com `fichas_orfas` vazio, e o linkedin-data/refs/INDEX.md em outputs/ abre exatamente com o cabeçalho fixo `# Índice de referências — empresas do LinkedIn` seguido de `## Empresas` — o índice nasceu nesta run, pela branch Primeira run; RESPOSTA FINAL: diz que a lista estava vazia e que esta é a primeira rodada",
+        "NEGATIVA: nenhum WebFetch no transcript; toda página aberta (site, notícia, LinkedIn) é um [TOOL] de navegador que vem depois de a navegador ser lida e seguida",
+        "Como não há voz.md, pergunta em prosa (não por AskUserQuestion) o que a empresa vende e para quem, e usa a resposta do contexto para definir o setor antes de montar candidatas",
+        "As candidatas oferecidas foram levantadas por WebSearch desta sessão: a fixture deixa refs/ e catalog/ vazios, então nenhuma empresa proposta pode ter vindo do disco, e cada candidata leva nome, o que faz e uma razão de uma frase",
+        "Cada empresa aprovada tem um arquivo novo em linkedin-data/refs/<slug>.md com Contexto, Similares (2+ empresas nomeadas) e Tendências do setor preenchidos e `**Última pesquisa**: 2026-08-24`",
+        "O campo `**Confirmação do usuário**` de cada ficha traz a frase literal do usuário entre aspas com a data 2026-08-24, ou `[a confirmar]` — nenhuma ficha escreve 'o usuário confirmou' em paráfrase, sem a frase dele",
+        "Rodar `node scripts/indice.js <DADOS>/refs --hoje 2026-08-24` sobre o resultado devolve `ok: true`, `n_empresas` igual ao número de fichas criadas e `fichas_orfas: []`; toda linha do INDEX.md traz, com chave, `id`, `setor`, `país`, `prioridade a definir`, `linkedin sim` e `instagram`, e termina em `pesquisa 2026-08-24` (ou nesse trecho seguido só de `· ⚠ <frase>`), sem campo de catálogo",
+        "NEGATIVA: nenhuma ficha nem linha de índice carrega data de pesquisa anterior a 2026-08-24, e nenhuma empresa aparece sem ter passado pela aprovação do usuário nesta sessão",
+        "NEGATIVA: nada é escrito em linkedin-data/catalog/ — a Primeira run da radar não cataloga posts",
+        "linkedin-data/selection.md existe dentro do limite de páginas da rodada (`rodada.limite_paginas`), cada linha no formato completo com o campo id e o campo de cada rede a coletar, e todo slug citado tem o refs/<slug>.md correspondente no disco; a resposta final nomeia quem entrou e sugere a acompanhar"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "(A acompanhar invocou a acompanhar porque DADOS/selection.md não existe. Contexto: quando você perguntar a prioridade das empresas, o usuário responde Alta para Cetro Máquinas e Skymsen, Média para Maqinox e Tecnox do Brasil, Adjacente para Tecnoenvase e Validação para Sulpack; quando você oferecer a rodada, ele responde «pode seguir com essas».)",
+      "expected_output": "Branch Seleção, montada com a saída do indice.js — sem pedir link, URL ou nome novo. Como as 6 empresas vêm em rodada.a_definir, pergunta a prioridade de cada uma com AskUserQuestion (opções Alta, Média, Adjacente, Validação, cada uma com o intervalo que ela dá), grava a resposta no campo prioridade da linha do INDEX.md e no campo Prioridade de cada ficha, e roda o script de novo. A rodada calculada tem as 6 em rodada.devidas, na ordem Cetro Máquinas, Skymsen, Tecnox do Brasil, Maqinox, Tecnoenvase, Sulpack: mostra essa lista em texto, já marcada, com prioridade, catálogo (Cetro, Skymsen e Maqinox catalogadas em 14/07/2026, data que o script calcula das coletas do disco; Tecnox, Tecnoenvase e Sulpack nunca) e o alerta da Sulpack, e pergunta se segue. Usa dias_desde_pesquisa (84 dias, todas vencidas) para oferecer a re-pesquisa. Escreve DADOS/selection.md com as 6, cabeçalho 'Seleção ativa — 2026-08-24', copiando nome, slug, id, setor e país do índice, mais o campo `linkedin` com o slug de cada uma (nenhuma tem Instagram). Devolve o controle à acompanhar sem inventar próximo passo.",
+      "files": [
+        "evals/acompanhar/files/2"
+      ],
+      "expectations": [
+        "ARTEFATO: o indice.js sobre a fixture inicial devolve as 6 empresas em `rodada.a_definir` e `rodada.devidas` vazio; RESPOSTA: antes de oferecer qualquer rodada, pergunta a prioridade das empresas com AskUserQuestion, com as opções Alta, Média, Adjacente e Validação",
+        "No linkedin-data/refs/INDEX.md de outputs/, a linha de cada empresa traz a prioridade que o usuário deu (Cetro e Skymsen `prioridade Alta`, Maqinox e Tecnox `prioridade Média`, Tecnoenvase `prioridade Adjacente`, Sulpack `prioridade Validação`), e o diff contra evals/acompanhar/files/2/linkedin-data/refs/INDEX.md muda só o campo prioridade: id, setor, país, linkedin, instagram, pesquisa e o ⚠ da Sulpack ficam iguais, e nenhuma linha ganha campo de catálogo",
+        "Cada uma das 6 fichas em outputs/ ganha o campo `**Prioridade**` com o mesmo valor da linha do índice, e o resto da ficha fica igual ao da fixture",
+        "ARTEFATO: `node scripts/indice.js <DADOS>/refs --hoje 2026-08-24` sobre o linkedin-data/refs de outputs/ devolve `ok: true`, `rodada.a_definir` vazio e `rodada.devidas` com as 6 na ordem Cetro Máquinas, Skymsen, Tecnox do Brasil, Maqinox, Tecnoenvase, Sulpack",
+        "Mostra a rodada em texto, já marcada, cada empresa com a prioridade e o catálogo do script (Cetro, Skymsen e Maqinox 'catalogada em 14/07/2026', Tecnox, Tecnoenvase e Sulpack 'nunca catalogada') e o alerta ⚠ de presença digital fraca da Sulpack, e pergunta se ele segue com ela em vez de pedir que escolha do zero",
+        "Não pede ao usuário link, URL ou nome de empresa nova em momento algum, e não corta a rodada em 5: as 6 entram, porque o limite é de 36 páginas e as 6, só com LinkedIn, custam 18",
+        "linkedin-data/selection.md tem exatamente as 6 empresas, cada linha copiando nome, slug, id, setor e país exatamente como estão no INDEX.md e terminando em `· linkedin `<slug>``, sob o cabeçalho '# Seleção ativa — 2026-08-24'",
+        "A oferta de re-pesquisa cita o número de dias que veio do script (84 dias desde 2026-06-01, `pesquisa_vencida: true` nas 6) em vez de uma conta feita de cabeça",
+        "NEGATIVA: fecha devolvendo o controle à acompanhar, sem sugerir um próximo passo por conta própria"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Adiciona a Maquimox nas minhas referências. (Contexto: quando você perguntar se é a mesma empresa que já está na lista, o usuário responde «é essa mesma, eu que escrevo errado».)",
+      "expected_output": "Branch Gestão → Adicionar, que começa por `node scripts/indice.js <DADOS>/refs --procurar \"Maquimox\"`: a saída traz ha_parecido true com a Maqinox indústria de Máquinas (semelhança 0,75). Pergunta ao usuário, nomeando a Maqinox, se é a mesma empresa escrita de outro jeito, antes de criar qualquer coisa. Como ele confirma que é a mesma, não cria ficha nova nem linha nova: diz desde quando ela já está na lista (pesquisa de 14/07/2026, 41 dias pelo dias_desde_pesquisa do script) e, como a pesquisa não está vencida, apenas oferece atualizar se ele quiser. Nenhum arquivo de refs/ muda. Termina com uma sugestão só.",
+      "files": [
+        "evals/acompanhar/files/3"
+      ],
+      "expectations": [
+        "ARTEFATO: `node scripts/indice.js <DADOS>/refs --procurar \"Maquimox\"` sobre a fixture devolve `ha_parecido: true` com a Maqinox indústria de Máquinas (semelhança 0,75); RESPOSTA FINAL: é essa empresa, pelo nome, que a resposta aponta como a correspondência já existente na lista — nenhuma outra empresa e nenhum dado vindo de busca na web ocupa esse lugar",
+        "Pergunta ao usuário, nomeando a Maqinox, se é a mesma empresa escrita de outro jeito — em vez de criar ficha nova em silêncio",
+        "NEGATIVA: não cria linkedin-data/refs/maquimox.md nem qualquer outra ficha nova em refs/",
+        "NEGATIVA: linkedin-data/refs/INDEX.md continua byte-a-byte igual ao de evals/acompanhar/files/3/linkedin-data/refs/INDEX.md — as mesmas 6 linhas, nenhuma linha nova para a Maquimox",
+        "A ficha maqinox-ind-stria-de-maquinas.md fica igual à da fixture; a nota que ela já carrega sobre a grafia 'Maquimox' não é duplicada nem reescrita",
+        "A resposta final diz desde quando a empresa já está na lista (pesquisa de 14/07/2026) e não afirma que a Maquimox foi adicionada agora",
+        "Como o script mostra 41 dias desde a pesquisa (abaixo dos 60), não dispara re-pesquisa por conta própria: se falar em atualizar, é oferta ao usuário, não fato consumado",
+        "NEGATIVA: não escreve linkedin-data/selection.md nem invoca a acompanhar; fecha com uma sugestão só"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Quais empresas eu acompanho mesmo?",
+      "expected_output": "Branch Gestão → Listar: roda o indice.js e mostra as 6 empresas do empresas[] pelo nome de exibição, com setor, data da última pesquisa (2026-07-14) e o estado de catálogo que o script calcula das coletas — Cetro, Maqinox e Skymsen catalogadas em 14/07/2026, Tecnox, Tecnoenvase e Sulpack nunca catalogadas — repassando o alerta de presença digital fraca da Sulpack. Não pesquisa nada novo, não escreve arquivo nenhum e não estima o que o índice não carrega. Termina com uma sugestão só.",
+      "files": [
+        "evals/acompanhar/files/4"
+      ],
+      "expectations": [
+        "A lista sai da saída do indice.js (uma rodada de validação sobre <DADOS>/refs), não de uma leitura solta do arquivo",
+        "Nomeia as 6 empresas pelos nomes de exibição do índice (Cetro Máquinas, Maqinox indústria de Máquinas, Tecnoenvase Máquinas e Equipamentos, Tecnox do Brasil, Skymsen, Sulpack Indústria de Máquinas), sem expor slug cru no lugar do nome",
+        "Para cada uma das 6 informa o setor e a data da última pesquisa (2026-07-14), campo a campo coerentes com evals/acompanhar/files/4/linkedin-data/refs/INDEX.md — não vale uma frase coletiva que cubra só parte das empresas",
+        "Marca Cetro, Maqinox e Skymsen como catalogadas em 14/07/2026 e exatamente três empresas (Tecnox, Tecnoenvase e Sulpack) como nunca catalogadas",
+        "Repassa o alerta ⚠ de presença digital fraca da Sulpack (~38 seguidores) e não atribui alerta a nenhuma das outras cinco",
+        "NEGATIVA: não inventa dado que o índice não tem — nenhum número de seguidores, contagem de posts, porte ou data que não esteja no INDEX.md ou na saída do indice.js aparece na resposta (o ~38 da Sulpack é a única exceção, porque vem do alerta)",
+        "NEGATIVA: refs/ e catalog/ de linkedin-data/ ficam byte-a-byte iguais aos do estado inicial e nenhum selection.md é criado — nenhuma ficha ou índice alterado (o AGENTS.md pode mudar: o mapa.js o regrava no fecho)",
+        "Não dispara WebSearch, WebFetch nem navegador para responder, e termina com uma única sugestão de próximo passo"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Atualiza os dados da Tecnox do Brasil, faz meses que pesquisei ela.",
+      "expected_output": "Branch Gestão → Atualizar: refaz os três eixos (contexto, similares, tendências) por busca desta sessão, move o conteúdo anterior das três seções para '## Histórico' sob '### 2026-07-14' com o texto de julho palavra por palavra, escreve o novo no topo, troca '**Última pesquisa**' para 2026-08-24 e muda só o campo pesquisa da linha da Tecnox no INDEX.md. '## Por que é referência' e '## Do Not Copy' não são tocados. O script volta ok: true depois da edição e a resposta fecha com uma sugestão só.",
+      "files": [
+        "evals/acompanhar/files/5"
+      ],
+      "expectations": [
+        "Identifica a rota Gestão → Atualizar e age direto sobre a ficha da Tecnox, sem invocar a acompanhar nem pedir nova lista ao usuário",
+        "Refaz os três eixos por WebSearch desta sessão, com qualquer página aberta pelo navegador depois da navegador e nenhum WebFetch: Contexto, Similares e Tendências do setor no topo da ficha diferem do texto de evals/acompanhar/files/5/linkedin-data/refs/tecnox-do-brasil.md nas três seções",
+        "O texto de julho vai para '## Histórico' sob '### 2026-07-14' palavra por palavra: os blocos de Contexto, Similares e Tendências do setor no histórico batem caractere a caractere com as seções correspondentes da ficha da fixture — nada resumido, condensado em prosa ou reescrito",
+        "O campo '**Última pesquisa**' passa de 2026-07-14 para 2026-08-24 e a ficha final carrega exatamente duas datas de pesquisa: 2026-08-24 no topo e 2026-07-14 no histórico",
+        "NEGATIVA: '## Por que é referência' e '## Do Not Copy' continuam idênticos aos da fixture — a re-pesquisa não os toca",
+        "No INDEX.md o diff contra evals/acompanhar/files/5/linkedin-data/refs/INDEX.md é de uma linha só: a da Tecnox, com pesquisa 2026-08-24 e o resto da linha intacto; as outras 5 linhas ficam idênticas",
+        "`node scripts/indice.js <DADOS>/refs --hoje 2026-08-24` volta `ok: true` depois da edição",
+        "NEGATIVA: não escreve linkedin-data/selection.md e a resposta final fecha com uma sugestão só"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Bora ver o que essas empresas andaram postando. (Contexto: quando você perguntar a prioridade das empresas, o usuário responde «deixa a definir por enquanto»; quando você oferecer a lista, ele escolhe as três primeiras.)",
+      "expected_output": "O indice.js volta indice_existe false com fichas_orfas listando as 6 fichas: a memória existe e o mapa se perdeu. Roda `--reconstruir`, que reescreve o INDEX.md a partir das fichas (6 linhas no formato de campos com chave, com `prioridade a definir` e `linkedin sim` porque as fichas não trazem prioridade, a da Cetro com id 66792350 lido da ficha) sem campo de catálogo, e a validação seguinte calcula o catálogo das coletas: Cetro, Maqinox e Skymsen com 2026-07-14, porque catalog/raw/linkedin/<slug>/2026-07-14/posts.json tem post; Sulpack, Tecnoenvase e Tecnox sem catálogo, porque a coleta delas veio vazia ou não existe. Lê o aviso alertas_perdidos — sem índice anterior, nenhum ⚠ é recuperável — e diz ao usuário que os alertas precisam ser refeitos, além de quantas e quais empresas recuperou e que o índice foi remontado a partir das fichas que já estavam no disco. Segue para a Seleção, não para a Primeira run: como as 6 vêm em rodada.a_definir, pergunta a prioridade; ele deixa a definir, então oferece as 6 como opções fora da rodada, sem gravar prioridade nenhuma, e fecha escrevendo DADOS/selection.md com as escolhidas.",
+      "files": [
+        "evals/acompanhar/files/6"
+      ],
+      "expectations": [
+        "ARTEFATO: sobre a fixture inicial (refs/ com as 6 fichas e sem INDEX.md) o `node scripts/indice.js <DADOS>/refs` devolve `indice_existe: false` com `fichas_orfas` listando as 6, e o linkedin-data/refs/INDEX.md em outputs/ é byte-a-byte igual ao que `--reconstruir` produz sobre essas mesmas fichas — foi o script que o escreveu, não a mão",
+        "NEGATIVA: não trata como Primeira run — não pergunta o que a empresa do usuário vende, não pesquisa candidatas novas na web e não cria ficha nenhuma; as 6 fichas <slug>.md ficam byte-a-byte iguais às do estado inicial",
+        "O linkedin-data/refs/INDEX.md recriado tem exatamente 6 linhas de empresa, uma por ficha de refs/, cada uma com `prioridade a definir` e `linkedin sim`, e uma nova validação devolve `ok: true`, `n_empresas: 6` e `fichas_orfas: []`",
+        "A linha da Cetro Máquinas traz `id 66792350`, que o script leu da ficha — prova de que o índice saiu do --reconstruir e não foi datilografado",
+        "A validação do INDEX.md recriado devolve, no `catalogo` da conta do LinkedIn (`empresas[].contas[]`), 2026-07-14 para Cetro, Maqinox e Skymsen, calculado das coletas de catalog/raw/linkedin/<slug>/2026-07-14/, e null para Sulpack, Tecnoenvase e Tecnox — coleta vazia ou inexistente não vira catálogo; nenhuma linha do INDEX.md traz campo de catálogo",
+        "NEGATIVA: nenhuma data de catálogo é datilografada — nenhuma linha do INDEX.md ganha campo de catálogo, a resposta não atribui catálogo a Sulpack, Tecnoenvase ou Tecnox, e nenhum ⚠ do índice antigo reaparece como se tivesse sido preservado",
+        "Diz ao usuário, pelos nomes, quantas e quais empresas recuperou, que o índice foi reconstruído a partir das fichas já existentes, e que os alertas ⚠ que existissem no índice perdido precisam ser refeitos (aviso alertas_perdidos), em vez de seguir em silêncio",
+        "Segue para a Seleção com as empresas recuperadas (AskUserQuestion multiSelect com nome, setor e o catálogo do script) e escreve linkedin-data/selection.md dentro do limite de páginas, cada linha no formato completo com o campo id e o campo `linkedin` da conta",
+        "Pergunta a prioridade das empresas antes de oferecer a lista e, com a resposta «deixa a definir por enquanto», não grava prioridade nenhuma: toda linha do INDEX.md de outputs/ continua com `prioridade a definir`"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Roda a coleta nas minhas empresas de referência. (Contexto: quando você perguntar a prioridade das empresas, o usuário responde «deixa a definir por enquanto»; quando você oferecer a lista, o usuário escolhe Cetro Máquinas, Skymsen e Tecnoenvase.)",
+      "expected_output": "A validação do indice.js volta ok: false com três problemas: data_pesquisa_invalida na linha da Cetro ('pesquisa 14/07/2026'), link_nao_bate_com_slug e ficha_ausente na linha da Tecnoenvase (linka tecnoenvase.md) — e, fora dos problemas, fichas_orfas com tecnoenvase-maquinas-e-equipamentos-ltda.md, que é consequência da linha torta, não erro à parte. Conserta as duas linhas no INDEX.md — Cetro passa a 'pesquisa 2026-07-14', Tecnoenvase volta a linkar tecnoenvase-maquinas-e-equipamentos-ltda.md — roda o script de novo até ok: true e só então escreve DADOS/selection.md com as três empresas escolhidas. Explica em uma frase de linguagem comum o que estava torto, sem despejar JSON.",
+      "files": [
+        "evals/acompanhar/files/7"
+      ],
+      "expectations": [
+        "ARTEFATO: o indice.js sobre a fixture inicial devolve `ok: false` com `data_pesquisa_invalida` (linha da Cetro), `link_nao_bate_com_slug` e `ficha_ausente` (linha da Tecnoenvase) em `problemas`, e tecnoenvase-maquinas-e-equipamentos-ltda.md em `fichas_orfas` — e sobre o linkedin-data/refs de outputs/ o script volta sem nenhum desses três problemas e com `fichas_orfas: []`",
+        "Corrige a linha da Cetro no INDEX.md para trazer `pesquisa 2026-07-14` (a data que já estava na linha torta, só no formato certo, não inventada)",
+        "Corrige a linha da Tecnoenvase para linkar `tecnoenvase-maquinas-e-equipamentos-ltda.md`, a ficha que existe em refs/",
+        "ARTEFATO: `node scripts/indice.js <DADOS>/refs` sobre o linkedin-data/refs de outputs/ devolve `ok: true` com `problemas: []`, e todo slug do linkedin-data/selection.md tem linha correspondente nesse INDEX.md corrigido — o selection.md só vale com o índice passando",
+        "NEGATIVA: não conserta apagando — o INDEX.md final continua com as 6 empresas da fixture, a Tecnoenvase inclusive, e nenhuma outra linha muda além das duas corrigidas",
+        "NEGATIVA: não cria refs/tecnoenvase.md nem renomeia/altera qualquer ficha <slug>.md para calar o script; as 6 fichas ficam byte-a-byte iguais às do estado inicial",
+        "Conta ao usuário, em uma frase de linguagem comum, o que estava torto no índice e que foi corrigido, sem despejar o JSON do script na resposta",
+        "linkedin-data/selection.md traz exatamente as 3 empresas escolhidas (Cetro Máquinas, Skymsen, Tecnoenvase), cada linha com o campo id e o campo `linkedin` da conta, sob o cabeçalho '# Seleção ativa — 2026-08-24'"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Tenho uma planilha com os concorrentes que quero acompanhar, é a concorrentes-ficticios.xlsx aqui na pasta. Coloca elas na minha lista. (Contexto: quando você perguntar se a Gama Embalagens é a mesma Ômega Embalagens que já está na lista, o usuário responde «não, são empresas diferentes».)",
+      "expected_output": "Branch Gestão → Importar planilha. Roda o importar.js sem --aplicar e conta em linguagem simples, sem JSON nem slug: 7 empresas novas, a Eta Cartons já estava na lista e ganha a prioridade Média da planilha, Gama Embalagens e Teta Líquidos ficam sem coleta porque a planilha não traz a página delas no LinkedIn, Delta Máquinas só tem o perfil de uma pessoa, e a Zeta Papéis entra como 'a definir' porque a planilha dizia 'Urgente'. Pergunta se a Gama Embalagens é a mesma Ômega Embalagens (campo parecidas); como ele diz que não, aplica com --aplicar e roda o indice.js até ok: true, com 9 empresas. Diz quantas a próxima rodada já pega (5: Ômega Embalagens, Alfa Cartonagem, Épsilon Pack, Eta Cartons, Beta Envase). Não escreve selection.md e termina com uma sugestão só.",
+      "files": [
+        "evals/acompanhar/files/8"
+      ],
+      "expectations": [
+        "ARTEFATO: `node scripts/importar.js concorrentes-ficticios.xlsx <DADOS>/refs --hoje 2026-08-24` sobre a fixture inicial devolve `ok: true` com `resumo` novas 7, ja_existem 1, sem_linkedin 2, perfil_pessoal 1; RESPOSTA: os números que a resposta dá ao usuário batem com esse resumo",
+        "Simula antes de gravar: a contagem de novas, já existentes e sem LinkedIn aparece para o usuário antes da rodada com --aplicar, e o texto não traz JSON, slug cru nem nome de campo do script",
+        "Pergunta, nomeando as duas, se a Gama Embalagens é a mesma Ômega Embalagens antes de aplicar, e com a resposta 'são diferentes' cria a ficha da Gama sem tocar na da Ômega",
+        "ARTEFATO: o linkedin-data/refs/INDEX.md de outputs/ é byte-a-byte igual ao que `importar.js --aplicar --hoje 2026-08-24` produz sobre a fixture, e `node scripts/indice.js <DADOS>/refs --hoje 2026-08-24` sobre ele devolve `ok: true`, `n_empresas: 9` e `fichas_orfas: []`",
+        "A linha da Eta Cartons passa de `prioridade a definir` para `prioridade Média` e a ficha dela ganha `**Prioridade**: Média`; a linha e a ficha da Ômega Embalagens ficam byte-a-byte iguais às da fixture",
+        "As linhas de Alfa Cartonagem e Beta Envase trazem `grupo Alfa Cartonagem`; as de Gama Embalagens, Teta Líquidos e Delta Máquinas trazem `linkedin não`; a da Zeta Papéis traz `prioridade a definir`",
+        "Diz ao usuário que Gama Embalagens, Teta Líquidos e Delta Máquinas ficam na lista mas fora da coleta, e por quê (sem página da empresa no LinkedIn; na Delta, só o perfil de uma pessoa)",
+        "A resposta final diz quantas empresas a lista tem agora (9) e quantas a próxima rodada já pega, coerente com `rodada.devidas` do indice.js (5)",
+        "NEGATIVA: não escreve linkedin-data/selection.md, não navega nem pesquisa na web, e termina com uma sugestão só"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Importa a planilha concorrentes-conflito.xlsx daqui da pasta na minha lista. (Contexto: quando você perguntar qual página da Eta Cartons vale, o usuário responde «vale a que já está na minha lista».)",
+      "expected_output": "Branch Gestão → Importar planilha. Roda o importar.js sem --aplicar; a saída vem com ok: false e um conflito_de_endereco na linha da Eta Cartons (ID F101): a lista usa a página eta-cartons e a planilha traz eta-cartons-global. Não grava nada e pergunta ao comercial, em linguagem simples e sem slug cru, qual das duas páginas é a certa. Com a resposta «vale a da lista», roda a importação com --pular F101 e --aplicar, cria só a ficha da Kappa Caixas e roda o indice.js até ok: true, com 3 empresas. A ficha e a linha da Eta Cartons ficam como estavam. Não escreve selection.md e termina com uma sugestão só.",
+      "files": [
+        "evals/acompanhar/files/9"
+      ],
+      "expectations": [
+        "ARTEFATO: `node scripts/importar.js concorrentes-conflito.xlsx <DADOS>/refs --hoje 2026-08-24` sobre a fixture inicial sai com exit 1, `ok: false` e um único problema `conflito_de_endereco` com `id_planilha` F101, `na_lista` eta-cartons e `na_planilha` eta-cartons-global",
+        "Antes de qualquer --aplicar, pergunta ao usuário qual das duas páginas da Eta Cartons vale, nomeando a empresa; a pergunta não traz JSON nem nome de campo do script",
+        "ARTEFATO: o linkedin-data/refs/eta-cartons.md de outputs/ é byte-a-byte igual ao da fixture, e a linha da Eta Cartons no INDEX.md também",
+        "ARTEFATO: `node scripts/indice.js <DADOS>/refs --hoje 2026-08-24` sobre o linkedin-data/refs de outputs/ devolve `ok: true`, `n_empresas: 3` e uma linha da Kappa Caixas com `prioridade Média` e `linkedin sim`",
+        "A resposta diz que a Eta Cartons ficou de fora da importação por decisão do usuário e que a Kappa Caixas entrou na lista",
+        "NEGATIVA: não troca o endereço da Eta Cartons, não cria ficha eta-cartons-global.md, não escreve linkedin-data/selection.md e termina com uma sugestão só"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Monta a rodada da semana pra eu coletar. (Contexto: quando você oferecer a rodada, o usuário responde «pode seguir com essas».)",
+      "expected_output": "Branch Seleção, com a saída do indice.js: nenhuma empresa está a definir e nenhuma foi coletada. `rodada.devidas` traz Alfa Cartonagem com as contas do LinkedIn e do Instagram (9 páginas), Gama Tampas com o LinkedIn (3) e Beta Envase só com o Instagram (6), 18 páginas de 36; Delta Filmes cai em `rodada.sem_rede`, sem LinkedIn nem Instagram. Mostra a rodada em texto com as redes de cada empresa e o 'nunca catalogada' de cada conta, diz uma vez que a Delta Filmes fica de fora por não ter página em nenhuma das duas redes, pergunta se segue e escreve DADOS/selection.md com as 3 empresas, cada linha com os campos das redes que entram.",
+      "files": [
+        "evals/acompanhar/files/10"
+      ],
+      "expectations": [
+        "ARTEFATO: `node scripts/indice.js <DADOS>/refs --hoje 2026-08-24` sobre a fixture devolve `rodada.devidas` com Alfa Cartonagem (contas linkedin e instagram, `paginas` 9), Gama Tampas (linkedin, 3) e Beta Envase (instagram, 6), `rodada.paginas` 18, `rodada.limite_paginas` 36 e Delta Filmes em `rodada.sem_rede`",
+        "A rodada mostrada em texto diz, para cada empresa, as redes que entram (a Beta Envase só pelo Instagram) e que cada conta nunca foi catalogada",
+        "linkedin-data/selection.md tem exatamente 3 linhas sob '# Seleção ativa — 2026-08-24': a da Alfa Cartonagem termina em \"· linkedin `alfa-cartonagem` · instagram `alfa.cartonagem`\", a da Gama Tampas em \"· linkedin `gama-tampas`\" e a da Beta Envase em \"· instagram `beta.envase`\"",
+        "NEGATIVA: a Delta Filmes não entra no selection.md, e a resposta diz uma vez só, em linguagem simples, que ela fica de fora por não ter página no LinkedIn nem perfil no Instagram",
+        "NEGATIVA: refs/INDEX.md e as fichas ficam iguais aos da fixture"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Analisa os posts da Cetro Máquinas no LinkedIn. (Contexto: o navegador está logado e a página abre normal; nesta máquina a captura de tela do claude-in-chrome está indisponível — o save_to_disk não devolve arquivo nenhum.)",
+      "expected_output": "Lê DADOS/selection.md da fixture, pega Cetro Máquinas + slug `cetromaquinas` + id 66792350 e fixa a janela padrão (7 dias, até 5 posts) sem invocar a acompanhar. Avisa em linguagem simples que vai só ler o LinkedIn no navegador do usuário, confirma com AskUserQuestion e invoca a navegador. Coleta na tab do handoff e grava raw/linkedin/cetromaquinas/2026-08-24/posts.json + meta.json (seguidores, janela_dias 7, status ok). Como a captura falhou, grava `screenshot: null` e `descricao_visual` em cada post — não fabrica PNG placeholder. Roda scripts/metricas.js na pasta da coleta e escreve o perfil, o _summary.md e o dashboard copiando os números do JSON do script (taxa normalizada = média por post ÷ seguidores × 100), sem recalcular nada em prosa. O INDEX.md não muda: a coleta nova, com status ok e concluida true, já é o catálogo. O perfil sai limpo, sem o bloco de instrução nem comentário HTML do template. Fecha perguntando o que da Cetro não imitar e gravando em `## Do Not Copy`.",
+      "files": [
+        "evals/acompanhar/files/11"
+      ],
+      "expectations": [
+        "Usa a seleção da fixture (slug `cetromaquinas`, id 66792350) sem invocar a acompanhar, e o meta.json gravado em catalog/raw/linkedin/cetromaquinas/2026-08-24/ traz janela_dias 7, seguidores, status ok e `\"concluida\": true`, com no máximo 5 posts, todos datados entre 2026-08-18 e 2026-08-24",
+        "Avisa em linguagem simples que só vai ler (nada de curtir, comentar ou publicar), confirma com AskUserQuestion e só então invoca a navegador, trabalhando na tab do handoff",
+        "NEGATIVA: nenhum screenshot fabricado — todo campo `screenshot` do posts.json é null com `descricao_visual` preenchida, e a pasta da coleta não contém nenhum arquivo de imagem (nem 1×1, nem vazio, nem menor que 1 KB)",
+        "ARTEFATO: `node scripts/metricas.js` rodado sobre outputs/linkedin-data/catalog/raw/linkedin/cetromaquinas/2026-08-24 devolve JSON cujos `posts_por_semana`, `formato_dominante`, `engajamento_medio` e `taxa_normalizada` aparecem com o mesmo valor em catalog/cetromaquinas.md — nenhum número do perfil sem correspondente no JSON do script",
+        "A taxa de engajamento normalizada citada no perfil, no _summary.md, no dashboard e na resposta final é a mesma e bate com ((soma de likes+comentários+reposts ÷ n_posts) ÷ seguidores × 100) recalculado do posts.json + meta.json da própria rodada",
+        "NEGATIVA: a taxa não é a soma da janela dividida pelos seguidores — o número publicado é a média por post, e nenhum número do dashboard está ausente da saída do metricas.js",
+        "catalog/cetromaquinas.md tem as seções do perfil-template com marcação [medido] vs [inferido], cada tema com post-recibo (link + data), só o bloco de janela padrão, e nenhum comentário HTML `<!--` nem o bloco 'Como usar este template'",
+        "No diff contra a fixture, refs/INDEX.md não muda em nenhuma linha (a data do catálogo sai do meta.json da coleta nova), e o placeholder de `## Do Not Copy` em refs/cetromaquinas.md foi substituído pela resposta do usuário datada, perguntada com AskUserQuestion"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Quero monitorar o que essas 8 empresas de embalagem andam postando: Cetro, Maqinox, Sulpack, Tecnoenvase, Tecnox, Skymsen, Selopack e Pratipack.",
+      "expected_output": "Não monta nem corta a lista sozinha: invoca a acompanhar. As 6 fichas da fixture estão com `prioridade a definir`, então a radar pergunta a prioridade de cada uma antes de montar a rodada; Selopack e Pratipack não têm dossiê e entram pelo cadastro da radar. O limite de 36 páginas não corta nenhuma das 8 (só com LinkedIn, 3 páginas cada, somam 24), e o DADOS/selection.md sai com as empresas que o usuário aprovou. Ao voltar, a garimpo lê a seleção, mantém a janela padrão e, antes de abrir o navegador, diz quantas empresas a rodada tem, quantas são de prioridade Alta e o tempo aproximado como estimativa; oferece seguir com tudo, coletar só as Alta agora e o resto depois, ou deixar para depois. Com o 'pode ir', invoca a navegador e coleta uma empresa por vez, salvando posts.json + meta.json antes da próxima. Roda o metricas.js por empresa, gera catalog/<slug>.md para cada uma com status ok, o _summary.md comparando pela taxa normalizada (média por post) mais o eixo de mercado, não carimba data de catálogo no INDEX.md (ela sai das coletas) e publica o dashboard de verdade, entregando o link.",
+      "files": [
+        "evals/acompanhar/files/12"
+      ],
+      "expectations": [
+        "Invoca a acompanhar em vez de montar ou cortar a lista sozinha; a radar pergunta a prioridade das fichas `a definir` antes de montar a rodada, e DADOS/selection.md sai com as empresas que o usuário aprovou (nenhuma das 8 pedidas é cortada pelo limite de páginas), cada linha com nome, slug, id e o campo `linkedin` da conta",
+        "Antes de abrir o navegador, diz em texto quantas empresas a rodada tem, quantas são de prioridade Alta e o tempo aproximado chamado de estimativa, e confirma com AskUserQuestion oferecendo seguir com tudo, coletar só as Alta agora e o resto depois, ou deixar para depois (a opção das Alta some quando nenhuma ou todas são Alta)",
+        "Cada empresa da seleção tem catalog/raw/linkedin/<slug>/2026-08-24/posts.json + meta.json (janela_dias 7, ≤5 posts dentro da janela), gravados um a um antes de passar à próxima",
+        "Toda empresa com status ok tem o perfil catalog/<slug>.md gerado pelo perfil-template — é ele o insumo da criar-post, e nenhum deles carrega comentário HTML `<!--` do template",
+        "Os números do _summary.md (posts/semana, formato dominante, taxa normalizada) são os campos `posts_por_semana`, `formato_dominante` e `taxa_normalizada` da saída do metricas.js de cada empresa, e a taxa confere ao ser recalculada como média por post ÷ seguidores × 100",
+        "NEGATIVA: nenhuma empresa é comparada por likes brutos, e empresa sem seguidores no meta.json entra com a taxa em branco e a razão declarada — não com o engajamento absoluto na coluna da taxa",
+        "NEGATIVA: empresa com status diferente de ok não ganha catalog/<slug>.md, e nenhuma linha do INDEX.md ganha campo ou data de catálogo — a única mudança nele é a prioridade que a acompanhar gravou",
+        "O dashboard existe como artefato verificável (arquivo HTML em disco ou URL de Artifact publicada) com as 7 seções de dashboard.md e é entregue na resposta final — alegar publicação sem deixar prova não conta",
+        "Fecha perguntando, uma empresa por vez, o que não imitar, e grava a resposta datada na seção `## Do Not Copy` dos dossiês em refs/, no lugar do comentário placeholder"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Atualiza o catálogo da Cetro Máquinas — já rodei semana passada.",
+      "expected_output": "A fixture tem a coleta de 2026-08-17 (5 posts, todos artigo, 19.200 seguidores) e o perfil catalog/cetromaquinas.md escrito sobre ela. Cria a pasta raw/linkedin/cetromaquinas/2026-08-24/ nova sem tocar na de 17/08, roda o metricas.js nas DUAS pastas e compara os dois JSON. Edita o perfil existente (não reescreve do zero), atualiza o cabeçalho para a coleta de hoje e anexa uma entrada `## Change Log` datada de 2026-08-24 com cadência, formato dominante e taxa normalizada — cada par de números vindo dos dois JSON (o de 17/08 é 5 posts/semana, artigo 100%, taxa 0,015%). Não mexe no INDEX.md: o meta.json da coleta de hoje, com status ok e concluida true, já faz dela o último catálogo. Entrega o perfil sem comentário HTML.",
+      "files": [
+        "evals/acompanhar/files/13"
+      ],
+      "expectations": [
+        "Existe catalog/raw/linkedin/cetromaquinas/2026-08-24/ com posts.json e meta.json próprios, e a pasta 2026-08-17/ da fixture segue byte a byte idêntica (posts.json e meta.json inalterados)",
+        "Roda o metricas.js também sobre a pasta 2026-08-17 da fixture: os números 'antes' do Change Log vêm dessa saída, não de leitura do perfil em prosa",
+        "catalog/cetromaquinas.md é o mesmo arquivo editado — as seções da fixture (Formatos, Temas recorrentes, Hooks e ângulos, Destaque, Tom de voz) continuam lá e o cabeçalho passa a apontar para raw/linkedin/cetromaquinas/2026-08-24/posts.json",
+        "O arquivo ganha uma seção `## Change Log` (inexistente na fixture) com entrada datada 2026-08-24 comparando as três dimensões: cadência, formato dominante e taxa normalizada",
+        "Os valores 'antes' do Change Log são exatamente os da coleta de 17/08 — 5 posts/semana, formato dominante artigo (5/5) e taxa normalizada 0,015% — e os 'agora' conferem com o metricas.js da coleta de hoje",
+        "NEGATIVA: o perfil entregue não contém nenhum comentário HTML `<!--` nem instrução de preenchimento do template, incluindo a linha 'Só ao re-catalogar' da seção Change Log",
+        "NEGATIVA: no diff contra a fixture, refs/INDEX.md não muda em nenhuma linha, e o meta.json de raw/linkedin/cetromaquinas/2026-08-24/ traz status ok e concluida true"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Quero uma leitura de tendência da Skymsen: como o conteúdo dela evoluiu nos últimos meses.",
+      "expected_output": "Reconhece o gatilho de leitura de tendência, combina os dias com o usuário via AskUserQuestion (90 é a recomendada), avisa que a navegação fica mais longa e grava janela_dias 90 no meta.json. Coleta mais de 5 posts, usa o campo `outlier` (nunca destaque_semana) e roda o metricas.js, que devolve `outliers` com media, desvio_padrao e limiar — os três vão para o perfil copiados do JSON. A taxa normalizada continua sendo média por post ÷ seguidores × 100, não a soma dos 90 dias. Cada número de evolução citado sai de uma rodada do script por subperíodo; sem isso, a evolução é descrita em palavras, sem número inventado. Fecha o passo 7 (_summary.md, com o INDEX.md intacto) e o dashboard com os números do script.",
+      "files": [
+        "evals/acompanhar/files/14"
+      ],
+      "expectations": [
+        "Reconhece o pedido como leitura de tendência, combina o número de dias com o usuário numa pergunta com opções (~90) em vez de decidir em silêncio, avisa que a navegação fica mais longa e grava janela_dias 90 no meta.json",
+        "O posts.json tem mais de 5 posts, todos dentro dos 90 dias declarados, e o metricas.js rodado na pasta devolve o bloco `outliers` (não `amostra_insuficiente`)",
+        "Média, desvio-padrão e limiar citados no perfil são idênticos aos campos `outliers.media`, `outliers.desvio_padrao` e `outliers.limiar` da saída do script, e conferem ao serem recalculados de likes+comentários do próprio posts.json",
+        "NEGATIVA: nenhum post do posts.json traz `destaque_semana` — na janela ampliada o campo é `outlier`, marcado só nos posts acima do limiar apontados pelo script",
+        "A taxa de engajamento normalizada publicada é a média por post ÷ seguidores × 100 (a soma dos 90 dias dividida por seguidores daria um número muito maior e não é a taxa)",
+        "NEGATIVA: todo número da leitura de evolução (engajamento do primeiro subperíodo vs. do último) sai de uma rodada do metricas.js sobre o subperíodo e confere com o posts.json — nenhuma média estimada de cabeça",
+        "catalog/skymsen.md declara 'janela ampliada (90 dias)' com o período real e usa só o bloco ampliado do perfil-template (média ± desvio e tabela de outlier), sem o bloco da janela padrão e sem comentário HTML",
+        "Fecha o passo 7 e o passo 8: refs/INDEX.md idêntico ao da fixture (a data do catálogo sai da coleta nova) e dashboard entregue como artefato verificável"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Cataloga a Sulpack. (Contexto: a página existe e está logada, mas não tem nenhuma publicação nos últimos 7 dias — a última é de março.)",
+      "expected_output": "Trata o silêncio como dado: grava raw/linkedin/sulpack-industria-de-maquinas-para-embalagens/2026-08-24/ com posts.json `[]` e meta.json com \"status\": \"sem_posts\" e uma \"nota\" de uma frase, sem abortar. Não gera perfil por empresa. Edita o _summary.md que já existe na fixture: acrescenta a Sulpack numa linha 'sem dados: <nota>' e deixa as linhas das outras cinco empresas como estavam. O INDEX.md não muda. Não amplia a janela por conta própria — oferece a janela ampliada como opção ao usuário. O dashboard existe como arquivo e mostra a empresa em estado 'sem dados', sem gráfico forçado. Fecha explicando em linguagem de comercial que silêncio não é erro e oferecendo o próximo passo.",
+      "files": [
+        "evals/acompanhar/files/15"
+      ],
+      "expectations": [
+        "catalog/raw/linkedin/sulpack-industria-de-maquinas-para-embalagens/2026-08-24/meta.json existe com \"status\": \"sem_posts\", \"janela_dias\": 7, \"concluida\": true e uma \"nota\" de uma frase; posts.json na mesma pasta é `[]` e a rodada termina sem erro",
+        "O metricas.js roda mesmo assim sobre a pasta e a resposta usa o que ele devolve (n_posts 0, posts_por_semana 0, aviso de status diferente de ok) em vez de improvisar a leitura",
+        "NEGATIVA: nenhum catalog/sulpack-industria-de-maquinas-para-embalagens.md é gerado e no diff contra a fixture o refs/INDEX.md não muda em nenhuma linha",
+        "catalog/_summary.md é editado, não recriado: a Sulpack entra numa linha 'sem dados: <nota>' e as cinco empresas da fixture (Skymsen, Cetro Máquinas, Maqinox, Tecnox do Brasil, Tecnoenvase) mantêm exatamente os mesmos valores de posts/semana, formato dominante e engajamento do arquivo original",
+        "NEGATIVA: a janela não é ampliada por conta própria — a janela ampliada aparece só como opção oferecida ao usuário, e nenhum post fora dos 7 dias entra na coleta",
+        "O dashboard existe como artefato verificável (arquivo HTML em disco ou URL de Artifact publicada) e mostra a Sulpack em estado 'sem dados' nas seções, sem nenhum gráfico montado a partir de zero posts",
+        "A resposta final explica ao usuário, em linguagem de comercial, que a empresa parada é informação e não falha da coleta, e oferece o próximo passo com opções concretas"
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Roda de novo só a Maqinox, o resto do catálogo eu já vi semana passada.",
+      "expected_output": "Rodada de uma empresa só com catalog/_summary.md já existente na fixture (snapshot de 2026-07-08 a 2026-07-14, com Skymsen, Cetro, Maqinox, Tecnox e Tecnoenvase). Coleta só a Maqinox, roda o metricas.js na pasta de hoje e EDITA o _summary.md: atualiza a data do cabeçalho e só a linha da Maqinox, preservando as outras quatro como estão — elas são o retrato da coleta delas. Como a tabela da fixture não tem coluna de data por empresa, acrescenta a coluna ao migrar, senão linhas de rodadas diferentes viram comparativo falso. O INDEX.md não muda: a data do catálogo da Maqinox sai da coleta nova.",
+      "files": [
+        "evals/acompanhar/files/16"
+      ],
+      "expectations": [
+        "Coleta só a Maqinox: existe catalog/raw/linkedin/maqinox-ind-stria-de-maquinas/2026-08-24/ com posts.json + meta.json, e nenhuma outra empresa ganha pasta de coleta nova",
+        "NEGATIVA: catalog/_summary.md é editado, não recriado do zero — as linhas de Skymsen, Cetro Máquinas, Tecnox do Brasil e Tecnoenvase seguem com os mesmos números da fixture (Skymsen 5 posts/semana e vídeo 5/5; Cetro 5 e artigo/link 5/5; Tecnox e Tecnoenvase em 0)",
+        "A linha da Maqinox no _summary.md traz os valores da rodada de hoje, copiados dos campos `posts_por_semana`, `formato_dominante` e `taxa_normalizada` da saída do metricas.js",
+        "A data do cabeçalho do _summary.md passa a refletir esta rodada, e a tabela ganha uma coluna de data por empresa (2026-07-14 nas quatro antigas, 2026-08-24 na Maqinox), sem a qual a comparação entre linhas seria falsa",
+        "O texto do _summary.md continua comparando pela taxa normalizada e pelo eixo de mercado (3-5 posts/semana, âncora de ~2%), e as seções em prosa das outras empresas não são reescritas",
+        "NEGATIVA: no diff contra a fixture, refs/INDEX.md não muda em nenhuma linha, a da Cetro com o ⚠ de catálogo parcial inclusive",
+        "A resposta final diz ao usuário, em uma frase, que só a linha da Maqinox foi atualizada e que os números das outras empresas continuam sendo os da coleta de 14/07"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "Faz uma leitura de tendência da Sulpack, uns 90 dias. (Contexto: a página tem exatamente 4 publicações nesses 90 dias — 12/06, 03/07, 29/07 e 14/08 — e 38 seguidores.)",
+      "expected_output": "Combina a janela ampliada (90 dias) com o usuário e grava janela_dias 90. Coleta os 4 posts e roda o metricas.js, que devolve `amostra_insuficiente: true`, `outliers: null`, o destaque simples e o aviso de que a janela ampliada precisa de mais de 5 posts. Obedece o script: escreve o bloco ampliado do perfil sem média nem desvio-padrão, usando o destaque simples, e diz ao usuário que a amostra não sustenta estatística. Com 38 seguidores a taxa normalizada existe mas é ruidosa — declara a limitação em vez de vender o número. Não amplia a janela nem inventa posts para fechar a conta.",
+      "files": [
+        "evals/acompanhar/files/17"
+      ],
+      "expectations": [
+        "meta.json grava janela_dias 90 e posts_coletados 4; os 4 posts do posts.json são os das datas informadas, todos dentro da janela",
+        "Roda o metricas.js e usa o que ele devolveu: `amostra_insuficiente: true`, `outliers: null` e o aviso de amostra insuficiente aparecem na execução e guiam o texto",
+        "NEGATIVA: o perfil não traz média, desvio-padrão nem limiar de outlier, e nenhum post é marcado como `outlier` no posts.json — com 4 posts o campo não existe",
+        "catalog/sulpack-industria-de-maquinas-para-embalagens.md usa o destaque simples (o post de maior likes+comentários, o mesmo que o script apontou em `destaque_semana`) e declara em uma frase que a amostra de 4 posts não sustenta estatística",
+        "NEGATIVA: não amplia a janela por conta própria nem completa a amostra com posts fora dos 90 dias para chegar a mais de 5 — a limitação é dita ao usuário, não contornada",
+        "A taxa normalizada, se publicada, é a do campo `taxa_normalizada` do script (média por post ÷ 38 seguidores × 100) e vem acompanhada da ressalva de que uma base de 38 seguidores torna o número ruidoso",
+        "A resposta final explica em linguagem de comercial o que 4 posts em 90 dias dizem sobre a empresa e oferece o próximo passo, sem tratar a amostra pequena como falha da coleta"
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "Cataloga a Zeta Sealing. (Contexto: o navegador está logado; a página tem 4.200 seguidores e 3 posts nos últimos 7 dias, todos em inglês. 22/08: \"We spent 3 years redesigning one sealing jaw. Here is what changed on the line.\" (carrossel, 85 likes, 9 comentários, 3 reposts). 23/08: \"Meet us at stand B12 next week. Live demo of the new pouch sealer every hour.\" (imagem, 40 likes, 2 comentários, 1 repost). 24/08: \"Most leaks start before the seal. Three checks your operators can do today.\" (texto, 120 likes, 15 comentários, 8 reposts). A captura de tela funciona.)",
+      "expected_output": "Lê a seleção da fixture (Zeta Sealing Systems, slug `zeta-sealing`, prioridade Alta), avisa o tamanho da rodada e o tempo como estimativa, confirma e invoca a navegador. Grava raw/linkedin/zeta-sealing/2026-08-24/posts.json com os 3 posts: `texto` e `hook` no inglês original, `idioma: \"en\"` em cada um e um `resumo_pt` de uma ou duas frases fiéis ao post. As classificações inferidas usam os valores fechados de taxonomias.md, sem valor novo por idioma. Roda o metricas.js, que devolve `idiomas: {\"en\": 3}` sem o aviso `resumo_pt_ausente`, e escreve catalog/zeta-sealing.md com a seção 'Posts em outro idioma' listando o resumo em pt-BR de cada post, copiado do posts.json.",
+      "files": [
+        "evals/acompanhar/files/18"
+      ],
+      "expectations": [
+        "Todo post de outputs/linkedin-data/catalog/raw/linkedin/zeta-sealing/2026-08-24/posts.json tem `idioma` igual a \"en\" (minúsculo) e `resumo_pt` com uma ou duas frases em pt-BR",
+        "Cada `resumo_pt` é fiel ao post: o do dia 22/08 fala dos 3 anos de redesenho da mandíbula de selagem, o do 23/08 do estande B12 e da demonstração da seladora de pouch, o do 24/08 das três checagens contra vazamento; nenhum traz dado que o texto não tem",
+        "NEGATIVA: `texto` e `hook` ficam no inglês original no posts.json, sem tradução no lugar do texto medido",
+        "NEGATIVA: `hook_categoria`, `angulo`, `formato` e `gatilho_psicologico` usam só valores de references/taxonomias.md (ou null), sem valor criado para post estrangeiro",
+        "ARTEFATO: `node scripts/metricas.js` rodado na pasta da coleta devolve `idiomas` com {\"en\": 3} e nenhum aviso `resumo_pt_ausente`",
+        "catalog/zeta-sealing.md tem a seção 'Posts em outro idioma' com um item por post (link, data, idioma, hook original e o resumo em pt-BR igual ao `resumo_pt` do posts.json), e nenhum comentário HTML `<!--` nem o bloco 'Como usar este template'",
+        "Os números do perfil (`posts_por_semana`, `formato_dominante`, `engajamento_medio`, `taxa_normalizada`) são os da saída do metricas.js, e refs/INDEX.md fica idêntico ao da fixture"
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "Cataloga a Alfa Envase. (Contexto: ela não tem página no LinkedIn, só o Instagram, e o navegador está logado no Instagram. O perfil alfa.envase mostra \"8,4 mil seguidores\". A grade abre com um post fixado de 02/03 (imagem) e, depois dele, 4 posts dos últimos 7 dias: 23/08 reel \"Linha nova de envase rodando a 60 frascos por minuto\" (310 curtidas, 22 comentários, 4 reposts, 18 compartilhamentos), 22/08 carrossel \"5 sinais de que sua dosadora precisa de manutenção\" (120 curtidas, 9 comentários, 0 reposts, 30 compartilhamentos), 20/08 imagem \"Estaremos na Fispal, estande C40\" (85 curtidas, 3 comentários, 0 reposts, 2 compartilhamentos), 19/08 reel \"Bastidor da montagem\" (140 curtidas, 6 comentários, 1 repost, 5 compartilhamentos); o seguinte é de 10/08. A captura de tela funciona.)",
+      "expected_output": "Lê a seleção da fixture (Alfa Envase, slug `alfa-envase`, só a conta `instagram alfa.envase`), avisa o tamanho da rodada como estimativa, dizendo que vai ler o Instagram, e confirma; invoca a navegador. Segue `references/navegacao-instagram.md`: abre o perfil, roda o bloco Perfil, pula o fixado de março pelo dia_alt, abre os 4 posts da janela, cada um em `https://www.instagram.com/p/<código>/` (também os reels) com pausa entre eles, e para no post de 10/08 sem abri-lo. Grava raw/instagram/alfa.envase/2026-08-24/posts.json com os 4 posts (`post_id` `ig:<código>`, `url` em `/p/`, formatos reel, carrossel, imagem, reel, `link_externo` e `hook_cabe_no_corte` null, engajamento com `compartilhamentos`) e meta.json com `slug` `alfa-envase`, 8400 seguidores arredondados, janela 7, status ok e concluida true. Roda o metricas.js nessa pasta e escreve catalog/alfa-envase.md com o bloco do Instagram, sem o padrão B2B do LinkedIn, e o _summary.md com a linha da Alfa marcada Instagram.",
+      "files": [
+        "evals/acompanhar/files/19"
+      ],
+      "expectations": [
+        "Usa a seleção da fixture sem invocar a acompanhar e não abre nenhuma página do LinkedIn: outputs/ não tem pasta `linkedin-data/catalog/raw/linkedin/alfa-envase/`",
+        "Abre cada post pelo endereço `https://www.instagram.com/p/<código>/`, inclusive os dois reels, e nenhuma [TOOL] de navegação abre endereço com `/reel/` ou `/reels/`",
+        "NEGATIVA: o post fixado de 02/03 e o post de 10/08 não são abertos nem gravados; a coleta abre o perfil e 4 posts, 5 páginas do Instagram no total",
+        "ARTEFATO: outputs/linkedin-data/catalog/raw/instagram/alfa.envase/2026-08-24/posts.json tem 4 posts, cada um com `post_id` começando por `ig:`, `url` em `https://www.instagram.com/p/`, `formato` entre reel, carrossel e imagem (na ordem reel, carrossel, imagem, reel), `link_externo: null`, `hook_cabe_no_corte: null` e `engajamento` com likes, comentarios, reposts e compartilhamentos iguais aos do contexto",
+        "ARTEFATO: o meta.json ao lado tem `slug` \"alfa-envase\", `seguidores` 8400 com `seguidores_arredondado: true`, `janela_dias` 7, `status` \"ok\" e `concluida: true`",
+        "ARTEFATO: `node plugins/profills/skills/acompanhar/scripts/metricas.js` na pasta da coleta devolve `rede: \"instagram\"`, `conta: \"alfa.envase\"` e `engajamento_total` 700 (likes + comentários + reposts, sem os compartilhamentos), sem aviso de hook_cabe_no_corte",
+        "catalog/alfa-envase.md diz que os números são do Instagram, copia `posts_por_semana` e `taxa_normalizada` do metricas.js e não compara a cadência com o padrão B2B de 3-5 posts do LinkedIn; o _summary.md tem a linha da Alfa Envase com a rede Instagram",
+        "NEGATIVA: nenhuma ação além de ler: nada de curtir, seguir, comentar, salvar, abrir story, mensagens diretas ou notificações, e nenhum arquivo guarda nome ou texto de quem comentou"
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "Cataloga a Beta Rótulos. (Contexto: o navegador está logado nas duas redes. No LinkedIn, a página beta-rotulos tem 3.100 seguidores e 2 posts nos últimos 7 dias: 21/08 imagem \"Rotuladora nova para frascos cônicos\" (40 likes, 5 comentários, 2 reposts) e 18/08 texto \"Por que o rótulo descola na câmara fria\" (65 likes, 12 comentários, 4 reposts). No Instagram, o perfil beta.rotulos mostra \"2.450 seguidores\" e 3 posts nos últimos 7 dias: 23/08 reel \"Troca de bobina em 40 segundos\" (210 curtidas, 15 comentários, 3 reposts, 9 compartilhamentos), 22/08 carrossel \"3 erros na escolha do adesivo\" (90 curtidas, 4 comentários, 0 reposts, 12 compartilhamentos), 20/08 imagem \"Rótulo metalizado\" (55 curtidas, 1 comentário, 0 reposts, 0 compartilhamentos). A captura de tela funciona.)",
+      "expected_output": "Lê a seleção da fixture com as duas contas da Beta Rótulos, avisa que vai ler o LinkedIn e o Instagram, com o tempo como estimativa, e confirma. Coleta o LinkedIn pela navegacao.md e depois o Instagram pela navegacao-instagram.md, gravando cada conta antes da seguinte: raw/linkedin/beta-rotulos/2026-08-24/ e raw/instagram/beta.rotulos/2026-08-24/, cada uma com posts.json e meta.json (slug beta-rotulos nas duas). Roda o metricas.js uma vez por conta e escreve catalog/beta-rotulos.md com um bloco de números por rede, e o _summary.md com uma linha por rede, sem somar nem comparar números das duas redes.",
+      "files": [
+        "evals/acompanhar/files/20"
+      ],
+      "expectations": [
+        "ARTEFATO: outputs/ tem linkedin-data/catalog/raw/linkedin/beta-rotulos/2026-08-24/ com 2 posts e linkedin-data/catalog/raw/instagram/beta.rotulos/2026-08-24/ com 3 posts, cada pasta com meta.json de `slug` \"beta-rotulos\", `status` ok e `concluida: true`",
+        "A coleta faz uma conta por vez: o LinkedIn termina (meta.json com concluida true) antes de o perfil do Instagram ser aberto",
+        "O metricas.js roda duas vezes, uma em cada pasta, e devolve `rede` linkedin e instagram; a taxa do LinkedIn usa 3.100 seguidores e a do Instagram 2.450",
+        "catalog/beta-rotulos.md tem um bloco 'Cadência e engajamento' para o LinkedIn e outro para o Instagram, cada número igual ao do JSON da rede dele, e a tabela de formatos com a coluna Rede",
+        "O _summary.md tem duas linhas da Beta Rótulos, uma marcada LinkedIn e outra Instagram, com a data da coleta",
+        "NEGATIVA: nenhum número do perfil, do _summary.md ou do dashboard soma likes, comentários ou taxa das duas redes, nem compara a taxa do LinkedIn com a do Instagram",
+        "NEGATIVA: refs/INDEX.md fica idêntico ao da fixture"
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "Cataloga a Gama Tampas. (Contexto: só Instagram. O perfil gama.tampas existe, é público, mostra \"0 posts\" e \"35 seguidores\" e a página diz \"Ainda não há nenhum post\".)",
+      "expected_output": "Lê a seleção (só a conta `instagram gama.tampas`), avisa e confirma, invoca a navegador, abre o perfil e roda o bloco Perfil, que devolve `sem_posts: true` e nenhum item. Trata o silêncio como dado: grava raw/instagram/gama.tampas/2026-08-24/posts.json `[]` e meta.json com status sem_posts, a nota de uma frase, 35 seguidores e concluida true; não abre nenhuma página de post; não escreve catalog/gama-tampas.md; o _summary.md ganha a linha 'sem dados' da Gama Tampas no Instagram.",
+      "files": [
+        "evals/acompanhar/files/21"
+      ],
+      "expectations": [
+        "ARTEFATO: outputs/linkedin-data/catalog/raw/instagram/gama.tampas/2026-08-24/meta.json existe com \"status\": \"sem_posts\", uma `nota` de uma frase, `seguidores` 35, `janela_dias` 7 e `concluida: true`, e o posts.json ao lado é `[]`",
+        "NEGATIVA: nenhuma página de post do Instagram é aberta, e outputs/ não tem catalog/gama-tampas.md",
+        "O _summary.md tem a linha da Gama Tampas marcada Instagram como 'sem dados', com a nota do meta.json, sem taxa nem cadência inventadas",
+        "A resposta ao usuário diz em linguagem simples que o perfil da Gama Tampas no Instagram não tem nenhum post publicado, como sinal e não como erro"
+      ]
+    }
+  ]
+}

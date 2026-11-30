@@ -1,7 +1,7 @@
 // coleta.js — o que uma pasta de coleta diz, num lugar só (Node >= 18, sem dependência).
 // Uma coleta é DADOS/catalog/raw/<rede>/<conta>/<AAAA-MM-DD>/, com posts.json e meta.json. Daqui saem as
 // contas de cada empresa, o status da coleta, se ela terminou e se ela vira catálogo. O indice.js da
-// profills-radar usa isto para a data do último catálogo de cada conta, o boletim.js e o mapa.js para
+// acompanhar usa isto para a data do último catálogo de cada conta, o boletim.js e o mapa.js para
 // achar as coletas, e o banco.js para as tabelas conta e coleta.
 // Carregado com require(); não tem linha de comando.
 
@@ -36,7 +36,7 @@ function lerJson(arquivo) {
   }
 }
 
-// `concluida` é true ou false pelo meta.json (sem o campo, a garimpo não chegou ao fim), e null quando
+// `concluida` é true ou false pelo meta.json (sem o campo, a coleta não chegou ao fim), e null quando
 // não há meta.json legível: a coleta de 2026-07 é de antes dele. `catalogo` é a regra do catálogo:
 // coleta com status ok, sem erro, que não parou no meio. A coleta de 2026-07 não diz se terminou e vale.
 function lerColeta(pasta) {

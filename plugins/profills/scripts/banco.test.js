@@ -11,7 +11,7 @@ const path = require('path');
 const { spawn, spawnSync } = require('child_process');
 
 const BANCO = path.join(__dirname, 'banco.js');
-const INDICE = path.join(__dirname, '..', 'skills', 'profills-radar', 'scripts', 'indice.js');
+const INDICE = path.join(__dirname, '..', 'skills', 'acompanhar', 'scripts', 'indice.js');
 const HOJE = '2026-11-26';
 
 const CABECALHO = ['# Índice de referências — empresas do LinkedIn', '', '## Empresas', ''];
