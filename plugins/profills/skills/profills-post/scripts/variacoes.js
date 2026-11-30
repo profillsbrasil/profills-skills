@@ -115,8 +115,10 @@ function validar(dados) {
         if (!MIDIAS[bloco.rede].includes(m.tipo)) erros.push(`${ov}.midia.tipo "${m.tipo}" não existe no ${regra.rotulo} (${MIDIAS[bloco.rede].join(', ')})`);
         if (!String(m.descricao || '').trim()) erros.push(`${ov}.midia.descricao vazia`);
         const n = Array.isArray(m.slides) ? m.slides.length : 0;
-        const max = regra.slides_max || 20;
-        if (m.tipo === 'carrossel' && (n < 2 || n > max)) erros.push(`${ov}.midia.slides tem ${n}; carrossel tem de 2 a ${max}`);
+        const max = regra.slides_max;
+        if (m.tipo === 'carrossel' && (n < 2 || (max !== null && n > max))) {
+          erros.push(`${ov}.midia.slides tem ${n}; carrossel tem ${max === null ? 'pelo menos 2' : `de 2 a ${max}`}`);
+        }
       }
     });
     if (bloco.escolhida != null && !vs.some((v) => v.letra === bloco.escolhida)) {
