@@ -122,7 +122,7 @@ Tudo o que as skills produzem fica na pasta de dados, e cada skill lê o que a a
 ```mermaid
 flowchart LR
   acompanhar["acompanhar"] --> refs["refs/<br/>lista e fichas das empresas"]
-  acompanhar --> raw["catalog/raw/&lt;rede&gt;/&lt;conta&gt;/&lt;data&gt;/<br/>posts coletados"]
+  acompanhar --> raw["catalog/raw/rede/conta/data/<br/>posts coletados"]
   acompanhar --> perfil["catalog/<br/>perfil de cada empresa"]
   raw --> banco[("indice.db<br/>banco local, refeito das coletas")]
   banco --> pautas["pautas"]
