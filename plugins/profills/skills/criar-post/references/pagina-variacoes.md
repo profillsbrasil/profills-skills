@@ -1,6 +1,6 @@
 # Página de variações
 
-As variações aparecem numa página local, um HTML autocontido que abre no navegador padrão, sem servidor e sem internet. Cada rede tem a sua seção: os cards no formato do feed dela e, ao lado, a tabela que compara as variações. A página não edita texto. Cada card tem Copiar, e a escolha é a letra que ele diz no chat.
+As variações aparecem numa página local: um HTML autocontido que abre no navegador padrão, sem servidor e sem internet. Cada rede tem a sua seção, com os cards no formato do feed dela e, ao lado, a tabela que compara as variações. A página não edita texto. Cada card tem Copiar, e a escolha é a letra que ele diz no chat.
 
 ## Grave o JSON, não desenhe HTML
 
@@ -48,19 +48,21 @@ Quem desenha é o `scripts/variacoes.js`. HTML escrito à mão põe o corte do "
 - `letra` é uma letra maiúscula, única na página inteira: com as duas redes, o LinkedIn fica com A, B, C e o Instagram continua em D, E, F.
 - `angulo`, `hook_tipo` e `cta` são os valores de `moldes.md`. O script recusa valor fora da lista e tira dela a família do hook que vai para o `variacoes.md`.
 - `texto` é exatamente o que ele cola, com as hashtags no fim quando houver. É esse texto que o Copiar copia e que vai para o `DADOS/drafts/` no passo 8.
-- `midia` é obrigatória no Instagram e opcional no LinkedIn (sem ela, o post é só texto): `tipo` é `imagem`, `carrossel` ou `video` nas duas redes e também `reel` no Instagram; `descricao` diz o que ele vai produzir; `slides` (título e uma linha cada) só no carrossel, dentro do máximo da rede.
-- `escolhida` entra no passo 8, com a letra que ele escolheu naquela rede: a página marca o card e a linha da tabela, e o `variacoes.md` marca a seção.
+- `midia` é obrigatória no Instagram e opcional no LinkedIn, onde o post sem ela é só texto. `tipo` é `imagem`, `carrossel` ou `video` nas duas redes, e também `reel` no Instagram. `descricao` diz o que ele vai produzir. `slides` (título e uma linha cada) entra só no carrossel, dentro do máximo da rede.
+- `escolhida` entra no passo 8, com a letra que ele escolheu naquela rede. A página marca o card e a linha da tabela, e o `variacoes.md` marca a seção.
 
 ## O que a página mostra
 
-1. **Card no formato do feed de cada rede.** No LinkedIn: avatar, nome, descrição, o texto, o espaço da mídia e a barra de reações. No Instagram: o @, a mídia em proporção 4:5 (carrossel com setas e contador de slides), os ícones e a legenda depois do @.
-2. **Corte do "…mais" no lugar da rede.** O texto corta no corte de caracteres ou na última linha que o feed mostra, o que vier antes, em fronteira de palavra e sem partir `[campo]` ao meio; os números vêm do `checar-formato.js` (`hook_max` e `corte_linhas`). Texto que cabe aparece inteiro, sem "…mais". Clicar no "…mais" abre o resto com a linha "↑ até aqui aparece antes do mais". O crivo mede o primeiro parágrafo contra o mesmo `hook_max`, e a página corta o texto corrido; por isso um hook que passa no crivo ainda pode aparecer cortado quando ocupa mais linhas do que o feed mostra.
-3. **Contagens contra os limites da rede**, embaixo de cada card e na tabela: abertura contra o corte, caracteres contra o teto, hashtags contra o máximo (no Instagram) e quantos `[campos]` faltam. Não há mínimo nem faixa ideal: post curto não ganha rótulo.
-4. **Tabela ao lado**: letra, ângulo e categoria de hook (com a peça, no Instagram), abertura, tamanho e fecho. A letra leva ao card. Em tela estreita a tabela sobe para antes dos cards.
-5. **Copiar em cada card.** Copia o texto inteiro e diz para colar na rede e dizer a letra no chat. Quando o navegador nega a área de transferência, o texto aparece selecionado numa caixa para Ctrl+C.
-6. **Tema claro e escuro** pelo sistema, uma coluna no celular. Nada disso precisa de ajuste seu.
+A página faz tudo isto sozinha, sem ajuste seu:
+
+1. Um card no formato do feed de cada rede. No LinkedIn: avatar, nome, descrição, o texto, o espaço da mídia e a barra de reações. No Instagram: o @, a mídia em proporção 4:5 (carrossel com setas e contador de slides), os ícones e a legenda depois do @.
+2. O corte do "…mais" no lugar da rede. O texto corta no corte de caracteres ou na última linha que o feed mostra, o que vier antes, em fronteira de palavra e sem partir `[campo]` ao meio. Os números vêm do `checar-formato.js` (`hook_max` e `corte_linhas`). Texto que cabe aparece inteiro, sem "…mais". Clicar no "…mais" abre o resto com a linha "↑ até aqui aparece antes do mais". O crivo mede o primeiro parágrafo contra o mesmo `hook_max`, e a página corta o texto corrido; por isso um hook que passa no crivo ainda pode aparecer cortado quando ocupa mais linhas do que o feed mostra.
+3. As contagens contra os limites da rede, embaixo de cada card e na tabela: abertura contra o corte, caracteres contra o teto, hashtags contra o máximo (no Instagram) e quantos `[campos]` faltam. Não há mínimo nem faixa ideal, e a página não põe rótulo no tamanho.
+4. A tabela ao lado: letra, ângulo e categoria de hook (com a peça, no Instagram), abertura, tamanho e fecho. A letra leva ao card. Em tela estreita a tabela sobe para antes dos cards.
+5. Copiar em cada card. O botão copia o texto inteiro e diz para colar na rede e dizer a letra no chat. Quando o navegador nega a área de transferência, o texto aparece selecionado numa caixa para Ctrl+C.
+6. Tema claro e escuro pelo sistema, e uma coluna no celular.
 
 ## Regras
 
-- **O texto do card é o post final**: o que ele vê é o que ele publica, fora os `[campos]`.
-- **Nada de auto-publicar**: a página mostra e copia; publicar é com ele.
+- O texto do card é o post final: o que ele vê é o que ele publica, fora os `[campos]`.
+- A página mostra e copia; quem publica é ele.
