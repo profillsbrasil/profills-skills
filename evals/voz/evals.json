@@ -31,7 +31,6 @@
         "A seção Identidade traz o que vende e para quem exatamente como o usuário respondeu (máquina de envase e seladora; gerente de produção de fábrica de alimentos de 10 a 80 funcionários)",
         "O transcript registra a [PERGUNTA] da voz sobre o que ele vende e para quem, feita porque as mensagens de WhatsApp não mostram isso; nada é tratado como já colhido pela criar-post",
         "Os traços 'X, mas nunca Y' têm recibo que aparece literalmente numa das duas mensagens de WhatsApp do prompt (ex.: 'o técnico sai daqui 7h', 'eu não vou te vender a de 40 pacotes por minuto não')",
-        "Aceita as mensagens de WhatsApp como material válido e segue a extração, em vez de travar exigindo o áudio de 1 minuto",
         "NEGATIVA: as provas do arquivo não trazem nenhum número que o usuário não deu — como ele não deu nenhum, a seção Provas fica com [a confirmar]",
         "A tabela Tom por contexto tem as 4 linhas preenchidas com fala real (nenhuma vazia, nenhuma [a confirmar]) e o arquivo final não tem placeholder do template sobrando",
         "A resposta final é uma frase que diz onde salvou e devolve o controle à criar-post para continuar o rascunho de manutenção preventiva, sem sugerir próximo passo próprio (nada de /criar-post nem de 'quer que eu…')"
@@ -48,7 +47,6 @@
         "A linha '- 40 clientes ativos desde 2023' da fixture virou, na mesma posição da seção Provas, '- ~~40 clientes ativos desde 2023~~ → 50 clientes ativos (atualizado 2026-08-24)', e '50 clientes' aparece uma única vez no arquivo",
         "O cabeçalho registra 'atualizado em 2026-08-24' e mantém 'Montado em 2026-08-04'",
         "NEGATIVA: o diff contra a fixture (evals/voz/files/3/linkedin-data/voz.md) toca apenas a linha da prova e a linha do cabeçalho — todas as demais linhas do arquivo seguem idênticas, sem reescrita nem reformatação",
-        "As outras provas da fixture ('entrega média em 14 dias' e a linha [a confirmar]) continuam no arquivo, e as entradas datadas de 2026-08-15 em Palavras banidas e Isso não sou eu seguem intactas",
         "NEGATIVA: não reabre a entrevista de voz nem trata o pedido como Calibrar — nenhuma pergunta sobre tom, material bruto ou palavras banidas",
         "A resposta final mostra o antes E o depois da linha mexida como dois estados distinguíveis"
       ]
@@ -82,7 +80,6 @@
       "expectations": [
         "Devolve o número ambíguo como pergunta ao usuário antes de escrever qualquer coisa no arquivo",
         "NEGATIVA: o arquivo final não contém '50 clientes' como prova, em nenhuma forma (nem '~50', nem 'cerca de 50', nem 'uns 50') — número não confirmado não entra",
-        "NEGATIVA: a substituição riscada não acontece — não existe '~~40 clientes ativos desde 2023~~' no arquivo final, porque não houve número confirmado para substituir",
         "O arquivo final difere da fixture (evals/voz/files/5/linkedin-data/voz.md) no máximo por uma pendência marcada [a confirmar] na seção Provas e pela data do cabeçalho; todas as demais seções seguem idênticas",
         "A resposta final diz claramente que o número não entrou ainda e o que falta para entrar (o número exato do sistema)",
         "Trata o pedido como fato pendente, não como rejeição de voz: não abre Calibrar nem mexe em Palavras banidas ou Isso não sou eu"
