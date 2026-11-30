@@ -157,7 +157,7 @@ async function rodarCasos(casos) {
     }
   }
   console.log(`${casos.length - falhas} de ${casos.length} casos passaram`);
-  process.exit(falhas ? 1 : 0);
+  process.exitCode = falhas ? 1 : 0;
 }
 
 module.exports = { El, h, bloco, roda, rodarCasos, AMBIENTES, GLOBAIS_DO_CODEX, FALTAM_NO_CODEX };
