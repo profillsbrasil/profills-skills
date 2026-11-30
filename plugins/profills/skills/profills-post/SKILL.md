@@ -152,7 +152,9 @@ Concluído quando a página mostra o ajuste, o arquivo em `DADOS/drafts/` bate c
 
 O que é **medido** — tamanho do hook antes do corte do "ver mais", teto do texto, markdown, link no corpo, parágrafo longo demais para o celular, hashtags, palavra banida, travessão, campo pendente — está em `scripts/checar-formato.js`, que é onde os limites de cada rede vivem. Rode-o (passos 5, 8 e 9) e use os números que ele devolve; não recalcule nem reescreva os limites em prosa.
 
-Só duas réguas de tamanho existem: o hook cabe no corte do "ver mais" da rede, e o texto não passa do teto da rede. Não há tamanho mínimo nem faixa ideal: post curto é escolha dele, e você não pergunta se ele quer engordar.
+Só duas réguas de tamanho existem: o hook cabe no corte do "ver mais" da rede, e o texto não passa do teto da rede. Não há tamanho mínimo nem faixa ideal. Abaixo do teto, o tamanho não entra na conversa: você não o comenta, não o qualifica e não pergunta se ele quer aumentar o texto.
+
+Quando você tira algo do texto dele (asteriscos, lista, link), diga o motivo em palavra de comercial: "o LinkedIn mostra os asteriscos como estão, sem negrito". Os nomes dos campos do script e termos como markdown ficam fora da resposta.
 
 O que **você julga**, porque o script não julga:
 
