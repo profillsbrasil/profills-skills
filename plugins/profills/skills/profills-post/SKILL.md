@@ -1,8 +1,9 @@
 ---
 name: profills-post
 description: >-
-  Gera 3-5 rascunhos de post de LinkedIn em pt-BR na voz do usuário,
-  inspirados no catálogo da profills-garimpo, com preview lado a lado.
+  Gera 3-5 rascunhos de post de LinkedIn ou Instagram em pt-BR na voz do
+  usuário, inspirados no catálogo da profills-garimpo, numa página para
+  comparar e copiar.
   Use para "gera um post sobre X", "escreve inspirado no que a Y postou",
   "ideias de post sobre [tema]", "transforma o catálogo em posts". Não use
   para catalogar (profills-garimpo) nem para criar a voz (profills-voz).
@@ -26,7 +27,7 @@ A linha que separa referência de plágio: você reusa o **padrão** (a estrutur
 
 Quem usa isto é o **comercial, não dev** — pode não saber o que escrever nem que decisões existem. Guie, um passo por vez.
 
-- **Mostre como vai ficar de verdade**, não descreva. Cada opção é um preview realista de feed no picker local (`references/comparador.md`), não card abstrato — ele bate o olho, copia no card e entende o que vai publicar.
+- **Mostre como vai ficar de verdade**, não descreva. Cada opção é um card no formato do feed da rede, numa página que abre no navegador dele (`references/pagina-variacoes.md`), não card abstrato — ele bate o olho, copia no card e entende o que vai publicar.
 - **Pergunte com opções** (intenção `perguntar`), em linguagem simples, sempre com a opção recomendada e o porquê: ofereça as escolhas prontas (qual ângulo, mais curto?, outro gancho?).
 - **Pegue o dado real dele** antes de finalizar. Os `[campos]` do rascunho (nome, número, quem fez) são de propósito: você os preenche COM ele, perguntando com jeito.
 - **Fale a língua dele**: `catalog/<slug>.md` é "o que a X anda postando", o dossiê é "a ficha da empresa", o crivo é "um crivo de qualidade". Nomes internos (slug, quality gate, Expert Panel, ICP) ficam fora da conversa.
@@ -40,15 +41,17 @@ Quem usa isto é o **comercial, não dev** — pode não saber o que escrever ne
 
 Concluído quando você tem o caminho absoluto de `DADOS` e ele existe no disco.
 
-### 1. Fixe o tema e a referência
+### 1. Fixe o tema, a rede e a referência
 
-O usuário escolhe o tema e, opcionalmente, a empresa que inspira. Quando ele pedir posts a partir do catálogo sem nomear tema ("transforma isso em posts"), leia `DADOS/catalog/<slug>.md`, tire de lá 3-4 temas que engajaram na empresa e ofereça-os numa pergunta com opções (`perguntar`), com a sua recomendação e o porquê.
+O usuário escolhe o tema e, opcionalmente, a empresa que inspira.
+
+**A rede.** O post vai para o LinkedIn, para o Instagram ou para as duas. Deduza quando o pedido diz ("post pro Instagram", "nas duas redes"), quando a pauta do boletim nomeia a rede ou quando o post-referência é de uma rede só e ele pediu "inspirado nesse"; senão, pergunte com opções (`perguntar`): LinkedIn, Instagram e as duas, com a recomendada primeiro (a rede do post-referência; sem referência, o LinkedIn) e o porquê. Diga em uma frase qual rede você deduziu. Quando ele pedir posts a partir do catálogo sem nomear tema ("transforma isso em posts"), leia `DADOS/catalog/<slug>.md`, tire de lá 3-4 temas que engajaram na empresa e ofereça-os numa pergunta com opções (`perguntar`), com a sua recomendação e o porquê.
 
 **Pauta do boletim.** Quando ele pede "a pauta N do boletim", abra o boletim mais novo de `DADOS/boletins/` (o `AAAA-MM-DD.md` de data maior) e leia a pauta N da seção `## Pautas para você`: o título dela é o tema, o ângulo dela é o ângulo da primeira variação, e o post que ela cita é o post-referência. Ache esse post pelo link no `posts.json` da conta citada, na rede que a pauta diz (a pasta de data mais recente em `DADOS/catalog/raw/<rede>/<conta>/`; no LinkedIn a conta é o slug, no Instagram é o handle da linha da empresa no `refs/INDEX.md`) e siga daqui como "inspirado no que a <empresa> postou"; nesse caso o `posts.json` basta como catálogo, e o perfil `catalog/<slug>.md` entra no passo 2 só se existir. Diga em uma frase qual pauta e qual post você pegou. Sem boletim na pasta, ou sem a pauta N nele, diga isso em uma frase, liste as pautas que existem (se houver) e pergunte o tema.
 
 Havendo empresa que inspira, **nomeie o padrão que você vai reusar** — o par ângulo + categoria de hook do post-referência, lido do `posts.json` (ex.: "vou reusar o padrão do post de gummies: ângulo `trend` com hook de pergunta"). É esse par que o passo 8 confere contra a variação que ele escolheu.
 
-Concluído quando o tema cabe numa frase, a referência está definida — o nome de uma empresa do catálogo, ou "sem referência" dito em voz alta — e, havendo post-referência, o par ângulo + hook está anunciado.
+Concluído quando o tema cabe numa frase, a rede (ou as duas) está dita, a referência está definida — o nome de uma empresa do catálogo, ou "sem referência" dito em voz alta — e, havendo post-referência, o par ângulo + hook está anunciado.
 
 ### 2. Reúna os três insumos
 
@@ -71,27 +74,31 @@ Elemento que o usuário não tem na hora: puxe de **Provas** do `voz.md` ou de u
 
 Concluído quando os quatro estão escritos, cada um com a origem anotada (usuário, `voz.md`, catálogo) ou marcado como `[a confirmar]`. (Nem todo elemento entra em toda variação — são a despensa, não a receita.)
 
-### 4. Gere 3-5 variações — uma por ângulo
+### 4. Gere 3-5 variações por rede — uma por ângulo
+
+Com as duas redes, gere um conjunto para cada uma, e cada conjunto segue as regras abaixo sozinho; o mesmo ângulo pode aparecer nas duas redes, escrito para cada uma. As letras não se repetem na página: LinkedIn A, B, C e Instagram D, E, F, por exemplo, para a letra dita no chat apontar uma variação só.
+
+**Instagram.** O texto é a legenda, e todo post leva mídia: imagem, carrossel (slide a slide, com título e uma linha por slide), vídeo ou reel, descrita para ele produzir (`references/formato-visual.md`, seção Instagram). O hook cabe no corte do "mais", que é bem menor que o do LinkedIn; as hashtags vão no fim da legenda, dentro do máximo da rede; link na legenda não é clicável, então o CTA aponta para a bio ou para a mensagem direta.
 
 Cada rascunho ataca o tema por um **ângulo diferente** da tabela de ângulos de `references/moldes.md` — ex.: um `dado`, um `contrarian`, uma `historia-cliente`. Para cada um: escolha o molde de post e a categoria de hook, preencha com o conteúdo do usuário, aplique os blocos de credibilidade quando o ângulo pede prova, e feche com um dos CTAs de `references/moldes.md`.
 
 **Diversifique o hook, não só o ângulo.** Três ângulos diferentes com o mesmo tipo de abertura não são escolha real: garanta pelo menos uma variação de cada **família de hook** — intelectual, de cena, direto ao leitor (coluna Família da tabela de hooks em `moldes.md`); da quarta variação em diante, repita família mas não categoria.
 
-Concluído quando existem 3-5 rascunhos completos, cada um com ângulo próprio, as três famílias de hook representadas e nenhuma categoria de hook repetida, nenhum deles abrindo com um hook da lista de aposentados.
+Concluído quando cada rede pedida tem 3-5 rascunhos completos, cada um com ângulo próprio, as três famílias de hook representadas e nenhuma categoria de hook repetida, nenhum deles abrindo com um hook da lista de aposentados.
 
 ### 5. Passe pelo crivo
 
 Antes de humanizar, rode o crivo de `references/quality-gate.md` em cada rascunho: primeiro o **checklist mensurável** (o script `scripts/checar-formato.js`), depois o teste "e daí?", o rótulo analgésico/vitamina, o passe de voz contra o `voz.md` e o painel de personas. Rascunho que não bate o corte volta para revisão, não para o usuário.
 
-O checklist é script, não olhômetro: escreva cada variação num `.txt` do seu diretório de trabalho e rode
+O checklist é script, não olhômetro: escreva cada variação num `.txt` do seu diretório de trabalho e rode, com a rede dela,
 
 ```
-node "<pasta desta skill>/scripts/checar-formato.js" "<variacao.txt>" --voz "<DADOS>/voz.md"
+node "<pasta desta skill>/scripts/checar-formato.js" "<variacao.txt>" --voz "<DADOS>/voz.md" --rede <linkedin|instagram>
 ```
 
-`ok: false` reprova a variação **antes** do painel de personas — conserte o que o campo `falhas` aponta (ele já traz o número medido e o limite) e rode de novo. Os limites vêm do próprio JSON (`limites`); não os recite de cabeça.
+`ok: false` reprova a variação **antes** do painel de personas — conserte o que o campo `falhas` aponta (ele já traz o número medido e o limite da rede) e rode de novo. Os limites vêm do próprio JSON (`limites`); não os recite de cabeça. Não existe tamanho mínimo: post curto passa sem aviso e sem pergunta.
 
-O campo `avisos` **não reprova**: é conversa com o usuário. `corpo_curto` vira uma pergunta ("ficou curto — quer engordar ou vai assim?"), nunca um bloqueio; molde de Enquete é curto por desenho. `voz_sem_palavras_banidas` significa que o gate de banidas ficou **não medido** — diga isso em vez de dar por aprovado.
+O campo `avisos` **não reprova**: é conversa com o usuário. `voz_sem_palavras_banidas` significa que o gate de banidas ficou **não medido** — diga isso em vez de dar por aprovado.
 
 Concluído quando cada rascunho que segue adiante tem `ok: true` no script, os avisos foram levados ao usuário e ele bateu o corte definido em `quality-gate.md`.
 
@@ -101,77 +108,55 @@ Encadeie a skill **`humanize-pt-br`** (intenção `invocar-skill`) em cada rascu
 
 Concluído quando todo rascunho aprovado passou pela skill.
 
-### 7. Mostre lado a lado
+### 7. Mostre as variações na página
 
-As opções abrem no **picker local** desta skill, no formato do feed. Não publique página fora da máquina neste passo: o picker roda no computador dele e abre o navegador sozinho.
+As opções abrem numa página do computador dele, no formato do feed de cada rede, com a tabela que compara as variações ao lado. A página é um arquivo, sem servidor: não publique nada fora da máquina neste passo.
 
-```
-bash "<pasta desta skill>/scripts/picker/start-server.sh" --dados-dir "<DADOS>" --open
-```
-
-No Windows (Git Bash), acrescente `--idle-timeout-minutes 720` ao comando: lá o picker só desliga por inatividade, e o padrão de 4 horas cai antes de ele voltar no mesmo dia. O comando fica preso no terminal, então rode em background e leia a primeira linha do stdout, que é o mesmo JSON.
-
-O comando devolve um JSON `{status, url, port, opened}`. A `url` sozinha não abre: a aba só entra pela chave que o `--open` carrega, e essa chave nunca vai para o chat. Então não cole a `url` nem acrescente query. Com `opened: true`, diga que a aba abriu no navegador. Com `opened: false` (sem tela gráfica, SSH, navegador que não respondeu), diga em uma frase que a aba não abriu neste ambiente e ofereça escolher pelo chat. Se ele fechou a aba ou diz que não vê nada, rode o mesmo comando de novo (`already_running` reabre a aba; `started`/`replaced` quer dizer que o picker não estava no ar).
-
-Todo start é uma rodada nova: o script move as telas de `content/` para `content/.anterior/<AAAAMMDD-HHMMSS>-<nome>.json`, apaga `state/events` e a aba abre na página de espera até existir uma tela em `content/`. Por isso, antes de qualquer start com uma escolha em aberto, leia `state/events` e guarde a última letra que houver: ela é a escolha dele, e você a confirma no chat em vez de pedir de novo. E depois de qualquer start, grave uma tela com nome novo: a desta rodada, ou, quando o start foi para reabrir a aba ou religar o picker no meio da escolha, uma cópia da última tela, que é o arquivo de data de modificação mais nova em `content/.anterior/` (`ls -t "<DADOS>/.picker/current/content/.anterior/"*.json | head -1`; o `mv` do start preserva essa data).
-
-Grave a tela em `DADOS/.picker/current/content/<tema-slug>.json`, nome novo a cada revisão. O JSON é o bloco `DADOS` de `references/comparador.md`: `kicker`, `titulo`, `subtitulo`, `empresa`, `opcoes[]` (ângulo, porquê, texto, foto). Cada card tem Copiar (A, B, C…).
-
-Ao pedir a escolha, diga as duas formas de responder: clicar Copiar no card ou digitar a letra aqui no chat. A letra digitada vale tanto quanto o clique.
-
-**Picker caído.** Ele pode sair da conversa e voltar horas depois, e o picker desliga sozinho por inatividade. Antes de ler a escolha e antes de gravar qualquer tela nos passos 8 e 9, confira se ele responde:
+Grave o JSON de entrada em `DADOS/drafts/<AAAA-MM-DD>-<tema-slug>/variacoes.json` (crie a pasta) e rode
 
 ```
-node "<pasta desta skill>/scripts/picker/lifecycle-lib.cjs" ready "<DADOS>/.picker/current/state"
+node "<pasta desta skill>/scripts/variacoes.js" "<DADOS>/drafts/<AAAA-MM-DD>-<tema-slug>/variacoes.json"
 ```
 
-Saída 0 é picker no ar: siga. Saída 1 é picker caído (`state/server-stopped` diz o motivo, `idle timeout` quando foi inatividade). Aí, sem perguntar, religue como diz o parágrafo do start acima: guarde a letra de `state/events`, rode o comando de start deste passo e grave a cópia da última tela. Diga a ele em uma frase que o picker tinha desligado e a aba reabriu com as mesmas opções.
+O formato do JSON está em `references/pagina-variacoes.md`: `tema`, `autor`, e um bloco por rede em `redes[]`, cada variação com letra, ângulo, categoria de hook, CTA, o porquê, o texto integral que ele vai colar e, no Instagram, a mídia. O script grava ao lado o `variacoes.html` (a página) e o `variacoes.md` (todas as variações em texto, com rede, ângulo, categoria e família de hook no cabeçalho de cada uma), e devolve um JSON com os dois caminhos. Exit 2 traz no stderr a lista do que está errado no JSON: conserte e rode de novo. As descartadas ficam nos dois arquivos.
 
-Depois que ele copia no navegador, leia `DADOS/.picker/current/state/events`: uma linha JSON por clique, campo `choice` com a letra; vale a **última** linha, porque ele pode mudar de ideia. O arquivo é zerado a cada tela gravada e a cada start, então leia só depois de gravar a tela desta rodada.
+Abra o `variacoes.html` no navegador padrão (intenção `abrir-arquivo`) e diga o caminho no formato do sistema dele. Ao pedir a escolha, diga como responder: a letra aqui no chat, uma por rede quando são as duas. O Copiar do card copia o texto inteiro, pronto para colar, mas é a letra no chat que diz qual ele escolheu.
 
-Salve **todas** as variações em `DADOS/drafts/<AAAA-MM-DD>-<tema-slug>/variacoes.md` (crie a pasta): uma seção por variação, com ângulo, categoria de hook e família de hook no cabeçalho dela e o texto integral abaixo. O picker some quando a sessão acaba; as descartadas ficam no arquivo.
+**Ele fechou a aba ou voltou depois.** A página continua no disco: abra o mesmo `variacoes.html` de novo, sem gerar variação nova e sem rodar o script. Só rode o script outra vez quando o `variacoes.json` mudou.
 
-Não pare o picker aqui: os passos 8 e 9 mostram o preview nele. Quem para é o passo 8 (sem ajuste) ou o passo 9 (com ajuste).
-
-Concluído quando o picker está no ar com uma opção por variação, a checagem `ready` saiu 0 logo antes de você ler a escolha, o `variacoes.md` existe no disco com todas elas (ângulo, categoria e família por variação) e o usuário escolheu uma — pelo Copiar ou pelo chat.
+Concluído quando o `variacoes.html` e o `variacoes.md` existem no disco com todas as variações, a página foi aberta (ou o caminho foi dado, se abrir falhou) e o usuário disse a letra de cada rede pedida.
 
 ### 8. Persista o escolhido
 
-Preencha os `[campos]` com o dado real dele, mostre o preview final no picker (JSON de tela com uma opção só, gravado depois da checagem de picker caído do passo 7) e salve o texto em `DADOS/drafts/<AAAA-MM-DD>-<tema-slug>.md` — o texto exato do preview, pronto para colar. Crie a pasta `DADOS/drafts/` se ela ainda não existir. O preview morre com a sessão; o arquivo é o que ele encontra amanhã.
+Preencha os `[campos]` com o dado real dele e grave o texto final no `variacoes.json`: o texto da variação escolhida passa a ser o final, e o bloco da rede ganha `"escolhida": "<letra>"`. Rode o script de novo e reabra a página, que agora marca a escolhida; é o preview final. Depois salve o texto em `DADOS/drafts/<AAAA-MM-DD>-<tema-slug>.md` — o mesmo texto do JSON, pronto para colar. Com as duas redes, é um arquivo por rede, com a rede no fim do nome: `<AAAA-MM-DD>-<tema-slug>-linkedin.md` e `<AAAA-MM-DD>-<tema-slug>-instagram.md`. Crie a pasta `DADOS/drafts/` se ela ainda não existir. O arquivo é o que ele encontra amanhã.
 
-O arquivo tem **formato fixo**, porque é dele que o script tira o texto do post: primeiro as **linhas de contexto** (`Tema:`, `Ângulo:`, `Hook:`, `Origem dos números:`), depois uma linha sozinha com `---`, e do `---` até o fim do arquivo **só o texto do post**, exatamente como ele vai colar. Nenhum comentário seu depois da cerca.
+O arquivo tem **formato fixo**, porque é dele que o script tira o texto do post: primeiro as **linhas de contexto** (`Rede:`, `Tema:`, `Ângulo:`, `Hook:`, `Origem dos números:`), depois uma linha sozinha com `---`, e do `---` até o fim do arquivo **só o texto do post**, exatamente como ele vai colar. Nenhum comentário seu depois da cerca. No Instagram, a mídia (o que a imagem mostra, ou os slides do carrossel) vai numa linha de contexto `Mídia:`, nunca depois da cerca.
 
-As linhas de contexto trazem, nesta ordem: tema · ângulo · categoria de hook · empresa que inspirou · data · e a **origem de cada número** que aparece no texto (`voz.md`, catálogo `<slug>`, ou resposta do usuário em <data>). Número cuja origem você não sabe apontar não entra no post: vira `[número a confirmar]` e vocês resolvem juntos antes de salvar (o script reprova enquanto o campo estiver lá).
+As linhas de contexto trazem, nesta ordem: rede (`linkedin` ou `instagram`) · tema · ângulo · categoria de hook · empresa que inspirou · data · e a **origem de cada número** que aparece no texto (`voz.md`, catálogo `<slug>`, ou resposta do usuário em <data>). Draft antigo, sem a linha `Rede:`, é de LinkedIn. Número cuja origem você não sabe apontar não entra no post: vira `[número a confirmar]` e vocês resolvem juntos antes de salvar (o script reprova enquanto o campo estiver lá).
 
 Se a variação escolhida usa padrão diferente do que você anunciou no passo 1 (outro ângulo ou outra categoria de hook), **diga isso em uma frase ao salvar** — "você levou a história de cliente, não o padrão de pergunta da Cetro que eu tinha proposto". Não é erro, é registro.
 
-Antes de dar por pronto, rode `node "<pasta desta skill>/scripts/checar-formato.js" "<DADOS>/drafts/<AAAA-MM-DD>-<tema-slug>.md" --voz "<DADOS>/voz.md"` no arquivo salvo; o `voz.md` sempre existe aqui, porque sem ele a run para no passo 2. Aviso não impede salvar: `corpo_curto` no arquivo final é a pergunta "ficou curto — quer engordar ou vai assim?", e a resposta dele decide.
+Antes de dar por pronto, rode `node "<pasta desta skill>/scripts/checar-formato.js" "<arquivo salvo>" --voz "<DADOS>/voz.md"` em cada arquivo salvo; ele lê a rede da linha `Rede:`, e o `voz.md` sempre existe aqui, porque sem ele a run para no passo 2.
 
 Com o arquivo salvo, rode `node "<pasta desta skill>/../profills-setup/scripts/mapa.js" "<DADOS>"`, que atualiza o resumo da pasta em `<DADOS>/AGENTS.md`; se ele não voltar `ok: true`, avise em uma frase que o resumo não foi atualizado e siga.
 
-Concluído quando o arquivo existe no disco no formato acima, o script devolve `ok: true` nele, os avisos foram conversados, e as linhas de contexto trazem ângulo, categoria de hook e a origem de cada número. Se ele deu o post por fechado sem pedir ajuste, pare o picker aqui com o comando do passo 9.
+Concluído quando cada arquivo existe no disco no formato acima, o script devolve `ok: true` em cada um, o texto dele é igual ao da variação escolhida no `variacoes.json`, e as linhas de contexto trazem rede, ângulo, categoria de hook e a origem de cada número.
 
 ### 9. Ajuste o que ele pedir
 
-Pedidos de iteração ("encurta o 2", "troca o gancho", "deixa mais direto") mexem só no trecho afetado: faça a checagem de picker caído do passo 7, grave um JSON de tela **com nome novo** em `DADOS/.picker/current/content/` e reescreva o rascunho já salvo no passo 8, no mesmo arquivo.
+Pedidos de iteração ("encurta o B", "troca o gancho", "deixa mais direto") mexem só no trecho afetado: mude o texto da variação no `variacoes.json`, rode o script, reabra a página e, se a variação já foi salva no passo 8, reescreva o arquivo dela em `DADOS/drafts/`, no mesmo caminho.
 
-Quando ele der o post por fechado, pare o picker:
+Concluído quando a página mostra o ajuste, o arquivo em `DADOS/drafts/` bate com o texto do `variacoes.json` e o `checar-formato.js` volta `ok: true` no arquivo reescrito.
 
-```
-bash "<pasta desta skill>/scripts/picker/stop-server.sh" --dados-dir "<DADOS>"
-```
+## Restrições de formato
 
-Concluído quando o picker mostrou o ajuste, o arquivo em `DADOS/drafts/` bate com ele, o `checar-formato.js` volta `ok: true` no arquivo reescrito e o picker foi parado.
+O que é **medido** — tamanho do hook antes do corte do "ver mais", teto do texto, markdown, link no corpo, parágrafo longo demais para o celular, hashtags, palavra banida, travessão, campo pendente — está em `scripts/checar-formato.js`, que é onde os limites de cada rede vivem. Rode-o (passos 5, 8 e 9) e use os números que ele devolve; não recalcule nem reescreva os limites em prosa.
 
-## Restrições de formato (LinkedIn)
-
-O que é **medido** — tamanho do hook antes do corte "ver mais", faixa de caracteres do corpo, markdown, link no corpo, parágrafo longo demais para o celular, palavra banida, travessão, campo pendente — está em `scripts/checar-formato.js`, que é onde os limites vivem. Rode-o (passos 5, 8 e 9) e use os números que ele devolve; não recalcule nem reescreva os limites em prosa.
-
-Sobre o tamanho do corpo, o que o script separa: ~1.200–1.600 caracteres performa bem, e acima de ~2.000 o engajamento cai. Ficar **abaixo** da faixa é aviso, não reprovação — post curto de propósito (Enquete) existe. Passar do topo da faixa reprova, e passar do teto o script marca à parte, porque é ali que o engajamento cai.
+Só duas réguas de tamanho existem: o hook cabe no corte do "ver mais" da rede, e o texto não passa do teto da rede. Não há tamanho mínimo nem faixa ideal: post curto é escolha dele, e você não pergunta se ele quer engordar.
 
 O que **você julga**, porque o script não julga:
 
-- Link no comentário, não no corpo — o script pega o link; convencer o usuário a mover é com você.
-- **O LinkedIn não renderiza markdown.** Destaque é caractere unicode (𝗮𝘀𝘀𝗶𝗺) — `**asteriscos**` saem literais no feed. Use com muita parcimônia e nunca no hook: leitor de tela não lê unicode bold, e busca não o indexa.
+- Link: no LinkedIn, no primeiro comentário; no Instagram, na bio ou na mensagem direta. O script pega o link; convencer o usuário a mover é com você.
+- **Nenhuma das duas redes renderiza markdown.** Destaque é caractere unicode (𝗮𝘀𝘀𝗶𝗺) — `**asteriscos**` saem literais no feed. Use com muita parcimônia e nunca no hook: leitor de tela não lê unicode bold, e busca não o indexa.
 - Ritmo de leitura no celular: quebras frequentes, frase curta seguida de frase que explica.
-- Post com imagem/carrossel: frameworks, dimensões e limites em `references/formato-visual.md`.
+- Imagem, carrossel, vídeo e o que muda no Instagram: frameworks, dimensões e limites em `references/formato-visual.md`.
