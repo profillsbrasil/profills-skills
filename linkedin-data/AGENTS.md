@@ -15,6 +15,7 @@ Esta pasta guarda o trabalho de LinkedIn e Instagram de um comercial da Profills
 | Navegador não abre, abriu no outro PC, extensão faltando | `navegador` |
 | Ver o que os concorrentes fizeram desde a última coleta, pautas novas | `pautas` |
 | Escrever um post | `criar-post` |
+| Saber quem comentou nos posts dele ou dos concorrentes, para abordar | `prospectar` |
 
 O caminho comum é voz, acompanhar e criar-post. A `pautas` chama a `acompanhar` por você e termina com pautas que a `criar-post` usa; a `profills` encadeia as três na rotina da semana. Cada skill lê o que a anterior gravou nesta pasta, então use a skill em vez de refazer o trabalho dela à mão.
 
@@ -25,6 +26,7 @@ O caminho comum é voz, acompanhar e criar-post. A `pautas` chama a `acompanhar`
 - Não proponha scraper, API nem serviço de raspagem (Firecrawl, Apify e parecidos) para ler o LinkedIn ou o Instagram. Ler pelo navegador logado é decisão da Profills, explicada no `references/compliance.md` da skill `acompanhar`, não uma limitação a resolver.
 - O bloco "Estado da pasta" abaixo é gerado pelo script `scripts/mapa.js` da skill `preparar`. As skills rodam o script ao terminar, e os dois blocos, o "Estado da pasta" e este de regras, só mudam por ele; o que o comercial quiser registrar vai em "Notas da equipe".
 - Quando o comercial pedir para lembrar uma decisão da equipe, acrescente uma linha em "Notas da equipe", no fim deste arquivo (o `AGENTS.md`; o `CLAUDE.md` fica só com o import), no formato `- AAAA-MM-DD: <decisão>`. Nunca apague nem reescreva uma nota; se uma decisão nova substitui outra, escreva a nova dizendo que substitui. Nunca escreva nas notas as linhas de marcação `<!-- profills:... -->` que delimitam os blocos acima.
+- Quem comentou é dado de pessoa: o texto do comentário não se guarda, e a abordagem é do comercial, pela própria rede, à mão. Nada é enviado nem vai para o CRM pela sessão, e telefone lido de perfil não é para WhatsApp frio.
 - Número que vai para um post sai de um arquivo desta pasta ou de uma resposta do comercial. Número sem origem não entra.
 
 ## Onde fica cada coisa
@@ -39,6 +41,7 @@ O caminho comum é voz, acompanhar e criar-post. A `pautas` chama a `acompanhar`
 | `boletins/` | Um boletim por dia: novidades dos concorrentes, cobertura e 3 pautas | `pautas` |
 | `voz.md` | O que o comercial vende, para quem e como ele fala | `voz` |
 | `AGENTS.md` e `CLAUDE.md` | Estas instruções, que o Claude Code e o Codex leem ao abrir a pasta; o `CLAUDE.md` só importa o `AGENTS.md` | o `mapa.js` da `preparar` |
+| `prospeccao/` | As contas do comercial (`fontes.md`), quem não aparece mais (`suprimidos.md`) e um relatório por rodada de quem comentou. É dado de pessoas: fica só nesta máquina, fora do git, e não se copia para outro lugar | `prospectar` |
 | `.profills.json` | A versão do formato desta pasta | `preparar` |
 | `indice.db` | O banco de consultas, montado destes arquivos; apagar não perde nada | o `banco.js` do plugin, que o refaz quando falta ou está velho |
 | `.backup/` | Cópias guardadas antes de cada atualização da pasta | `preparar` |

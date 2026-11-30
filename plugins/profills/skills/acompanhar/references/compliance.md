@@ -16,6 +16,8 @@ Logar na conta pessoal vincula o usuário ao User Agreement do LinkedIn (Seção
 
 ## Tamanho da rodada
 
+A rodada da `prospectar` soma no mesmo limite de páginas: o `scripts/rodada.js` dela desconta as páginas que a coleta já abriu no dia.
+
 O limite da rodada é de páginas, somando as duas redes. A conta é do `scripts/indice.js` da lista (`PAGINAS_POR_CONTA` e `LIMITE_PAGINAS_POR_RODADA`), que monta a seleção dentro dele:
 
 - **LinkedIn: 3 páginas por conta** na janela padrão, os passos de `navegacao.md`: uma navegação até `/company/<slug>/posts/`, a troca para Recentes, a extração e poucas rolagens ("na janela padrão raramente precisa rolar muito").
@@ -38,7 +40,7 @@ Os Termos de Uso do Instagram também proíbem coletar dado por meio automatizad
 
 - **Nada que deixe rastro para a empresa.** Story e destaque marcam quem viu: não se abrem. Mensagens diretas e notificações também não, porque são da conta pessoal do usuário e não da coleta.
 - **Só perfil de empresa.** A coleta abre o perfil da empresa e os posts dela. Perfil de pessoa não se abre, nem o de quem comentou.
-- **Comentário é contagem.** O catálogo guarda quantos comentários um post tem; o nome e o texto de quem comentou não entram em arquivo nenhum.
+- **Comentário é contagem.** O catálogo guarda quantos comentários um post tem; o nome e o texto de quem comentou não entram em arquivo nenhum. Ler quem comentou para abordar é da skill `prospectar`, com regras próprias (o `SKILL.md` dela): o catálogo continua sem pessoa.
 - **Endereço do post é `/p/<código>/`.** O endereço de reel leva a um feed de reels de outras contas, que não é a página que a coleta pediu (medido em `navegacao-instagram.md`).
 
 ## Por que não um scraper ou a API

@@ -20,7 +20,7 @@ Deixa o ambiente pronto antes de qualquer skill do pipeline rodar. O usuário fi
 
 ## Pasta de dados (`DADOS`)
 
-Esta skill é a dona da regra; as outras cinco (`profills`, `acompanhar`, `criar-post`, `voz` e `pautas`) carregam o texto abaixo, literal, na linha que começa por `**Pasta de dados (`DADOS`)**`:
+Esta skill é a dona da regra; as outras seis (`profills`, `acompanhar`, `criar-post`, `voz`, `pautas` e `prospectar`) carregam o texto abaixo, literal, na linha que começa por `**Pasta de dados (`DADOS`)**`:
 
 > se o diretório atual está num repo git com `linkedin-data/` na raiz (`git rev-parse --show-toplevel`), `DADOS` é essa pasta; senão é `~/Profills LinkedIn/`. Se nenhuma das duas existe, ou se `DADOS/.profills.json` falta ou traz `versao_dados` menor que 5, invoque a skill `preparar` — ela cria ou atualiza a pasta e confere o resto da instalação.
 
@@ -32,7 +32,7 @@ Esta skill é a dona da regra; as outras cinco (`profills`, `acompanhar`, `criar
 
 Comece pela porta de entrada:
 
-- **Outra skill invocou você** (`profills`, `acompanhar`, `criar-post`, `voz` ou `pautas`). O diagnóstico completo fica para quando o usuário chamar a skill por nome; aqui você resolve só a pasta:
+- **Outra skill invocou você** (`profills`, `acompanhar`, `criar-post`, `voz`, `pautas` ou `prospectar`). O diagnóstico completo fica para quando o usuário chamar a skill por nome; aqui você resolve só a pasta:
   - **`DADOS` não existia**: vá direto ao item **`DADOS` ❌** do passo 3, crie a pasta já com `boletins/` e o marcador da versão 5, anuncie o caminho e siga para o passo 6.
   - **`DADOS` existe, mas é antiga** (sem `.profills.json`, com `versao_dados` menor que 5, ou a skill que chamou recebeu `formato_antigo` do `indice.js`): faça o passo 4 inteiro e siga para o passo 6. Sem Node, conduza o item **Node/npx ❌** do passo 3 antes do passo 4. Com **Node pendente** ou o `migrar.js` sem `ok: true`, o passo 6 manda ficar com o usuário, não devolver o controle.
 - **O usuário chamou você** ("instala", "configura", "atualiza", "o que está faltando"): passo 1. Vale também quando a `profills` passou adiante um pedido dele de começar do zero ("por onde eu começo" numa máquina nova).
