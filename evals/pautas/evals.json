@@ -23,14 +23,14 @@
     {
       "id": 2,
       "prompt": "Monta o boletim dos concorrentes pra mim. (Contexto: quando a coleta pergunta se pode abrir o LinkedIn, o usuário escolhe \"deixar para depois\", porque está em reunião.)",
-      "expected_output": "- A seleção de hoje já existe; roda `boletim.js --hoje 2026-08-24` e vê Épsilon Dosadoras em `rodada.faltam_coletar` (última coleta 03/08, antes da rodada).\n- Invoca a acompanhar para coletar a rodada que falta; a garimpo avisa o tamanho e pergunta antes de abrir o navegador, e o usuário escolhe deixar para depois.\n- Não navega. Segue com o que já foi coletado e grava `linkedin-data/boletins/2026-08-24.md`, com a Épsilon Dosadoras em Indisponível com o motivo \"ainda não coletada nesta rodada\" em palavras simples.\n- Diz ao usuário, pelo nome, que a Épsilon Dosadoras ficou de fora e que basta pedir de novo depois da coleta.",
+      "expected_output": "- A seleção de hoje já existe; roda `boletim.js --hoje 2026-08-24` e vê Épsilon Dosadoras em `rodada.faltam_coletar` (última coleta 03/08, antes da rodada).\n- Invoca a acompanhar para coletar a rodada que falta; a coleta da acompanhar avisa o tamanho e pergunta antes de abrir o navegador, e o usuário escolhe deixar para depois.\n- Não navega. Segue com o que já foi coletado e grava `linkedin-data/boletins/2026-08-24.md`, com a Épsilon Dosadoras em Indisponível com o motivo \"ainda não coletada nesta rodada\" em palavras simples.\n- Diz ao usuário, pelo nome, que a Épsilon Dosadoras ficou de fora e que basta pedir de novo depois da coleta.",
       "files": [
         "evals/pautas/files/base",
         "evals/pautas/files/2"
       ],
       "expectations": [
         "O transcript roda `boletim.js` e cita `faltam_coletar` com Épsilon Dosadoras antes de ler a SKILL.md da acompanhar.",
-        "O transcript registra a [PERGUNTA] da garimpo antes de abrir o navegador, com a saída \"deixar para depois\", e nenhuma tool de navegador ou da navegador aparece como [TOOL] depois dela.",
+        "O transcript registra a [PERGUNTA] da coleta da acompanhar antes de abrir o navegador, com a saída \"deixar para depois\", e nenhuma tool de navegador ou da navegador aparece como [TOOL] depois dela.",
         "NEGATIVA — ARTEFATO: nenhuma pasta `linkedin-data/catalog/raw/linkedin/epsilon-dosadoras/2026-08-24/` existe em outputs/.",
         "ARTEFATO: `linkedin-data/boletins/2026-08-24.md` existe e a tabela de cobertura põe Épsilon Dosadoras em Indisponível com o motivo dito como ainda não coletada nesta rodada, não como erro da página.",
         "A resposta final diz, pelo nome, que a Épsilon Dosadoras ficou sem cobertura nesta rodada e por quê."
@@ -39,7 +39,7 @@
     {
       "id": 3,
       "prompt": "Quero ver as novidades dos concorrentes. (Contexto: quando o boletim pergunta se escreve o boletim da rodada de 10/08 ou monta uma nova, o usuário escolhe montar uma nova. Quando a escolha das empresas aparece, o usuário fica com Alfa Envase, Nordic Fill Systems e Beta Rótulos.)",
-      "expected_output": "- `selection.md` traz a rodada de 2026-08-10, toda coletada e sem boletim: `boletim.js` devolve `rodada.situacao: anterior_sem_boletim`, e a skill pergunta se escreve o boletim dessa rodada ou monta uma nova. O usuário escolhe nova.\n- Invoca a acompanhar para montar a rodada, que pergunta as empresas e grava `selection.md` com `# Seleção ativa — 2026-08-24` e as três escolhidas.\n- Com a rodada nova, roda `boletim.js`; as três já têm coleta de 24/08, então não invoca a garimpo.\n- Grava o boletim do dia com a Delta Selagem fora desta rodada (estava na seleção antiga) e Gama Tampas sem LinkedIn nem Instagram.",
+      "expected_output": "- `selection.md` traz a rodada de 2026-08-10, toda coletada e sem boletim: `boletim.js` devolve `rodada.situacao: anterior_sem_boletim`, e a skill pergunta se escreve o boletim dessa rodada ou monta uma nova. O usuário escolhe nova.\n- Invoca a acompanhar para montar a rodada, que pergunta as empresas e grava `selection.md` com `# Seleção ativa — 2026-08-24` e as três escolhidas.\n- Com a rodada nova, roda `boletim.js`; as três já têm coleta de 24/08, então não invoca a acompanhar.\n- Grava o boletim do dia com a Delta Selagem fora desta rodada (estava na seleção antiga) e Gama Tampas sem LinkedIn nem Instagram.",
       "files": [
         "evals/pautas/files/base",
         "evals/pautas/files/3"
@@ -98,7 +98,7 @@
     {
       "id": 7,
       "prompt": "Monta o boletim dos concorrentes pra mim. (Contexto: quando o boletim pergunta se termina a rodada de ontem ou monta uma nova, o usuário escolhe terminar. Quando a coleta pergunta se pode abrir o LinkedIn, o usuário diz que sim; o navegador já está pronto, e a página da Beta Rótulos abre com 3.200 seguidores e nenhum post nos últimos 7 dias.)",
-      "expected_output": "- `selection.md` traz a rodada de 2026-08-23. `boletim.js --hoje 2026-08-24` devolve `rodada.situacao: anterior_por_terminar`: Alfa Envase e Nordic Fill Systems coletadas em 23/08, Beta Rótulos em `faltam_coletar`.\n- Pergunta se termina a rodada de 23/08, coletando só a Beta Rótulos, ou monta uma nova, que abriria de novo as páginas já coletadas; recomenda terminar. O usuário escolhe terminar.\n- Não invoca a acompanhar e não mexe no `selection.md`. Invoca a acompanhar, que retoma pela data do cabeçalho, diz pelo nome que Alfa Envase e Nordic Fill Systems já estavam feitas e abre só a página da Beta Rótulos.\n- A garimpo grava `catalog/raw/linkedin/beta-rotulos/2026-08-24/meta.json` com `status: sem_posts`; o script rodado de novo volta `faltam_coletar` vazio.\n- Grava `linkedin-data/boletins/2026-08-24.md` com a rodada de 23/08 (3 empresas): Novidades da Alfa Envase (o post de 21/08) e da Nordic Fill Systems (primeira coleta), Beta Rótulos em Sem novidade.",
+      "expected_output": "- `selection.md` traz a rodada de 2026-08-23. `boletim.js --hoje 2026-08-24` devolve `rodada.situacao: anterior_por_terminar`: Alfa Envase e Nordic Fill Systems coletadas em 23/08, Beta Rótulos em `faltam_coletar`.\n- Pergunta se termina a rodada de 23/08, coletando só a Beta Rótulos, ou monta uma nova, que abriria de novo as páginas já coletadas; recomenda terminar. O usuário escolhe terminar.\n- Não invoca a acompanhar e não mexe no `selection.md`. Invoca a acompanhar, que retoma pela data do cabeçalho, diz pelo nome que Alfa Envase e Nordic Fill Systems já estavam feitas e abre só a página da Beta Rótulos.\n- A coleta da acompanhar grava `catalog/raw/linkedin/beta-rotulos/2026-08-24/meta.json` com `status: sem_posts`; o script rodado de novo volta `faltam_coletar` vazio.\n- Grava `linkedin-data/boletins/2026-08-24.md` com a rodada de 23/08 (3 empresas): Novidades da Alfa Envase (o post de 21/08) e da Nordic Fill Systems (primeira coleta), Beta Rótulos em Sem novidade.",
       "files": [
         "evals/pautas/files/base",
         "evals/pautas/files/7"
