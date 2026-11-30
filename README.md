@@ -4,10 +4,10 @@ Marketplace com dois plugins da Profills para o time comercial. Cada plugin se i
 
 | Plugin | Para quem | O que faz |
 |---|---|---|
-| `profills-skills` | Quem posta no LinkedIn da Profills | Acompanha o que as empresas de referência postam no LinkedIn e no Instagram e gera rascunhos de post, no Claude Code ou no Codex Desktop. |
+| `profills` | Quem posta no LinkedIn da Profills | Acompanha o que as empresas de referência postam no LinkedIn e no Instagram e gera rascunhos de post, no Claude Code ou no Codex Desktop. |
 | `crm-profills` | Vendedor com conta ativa no CRM | Liga o CRM ao Claude Code ou ao Codex, com as permissões da sua tela. |
 
-## Conteúdo do LinkedIn (`profills-skills`)
+## Conteúdo do LinkedIn (`profills`)
 
 O plugin acompanha o que os concorrentes e as empresas de referência postam no LinkedIn e no Instagram e transforma isso em rascunhos de post em português, no seu jeito de falar. Você conversa com o assistente em português e ele conduz cada passo, sem código. Ele funciona do mesmo jeito em dois assistentes: o **Claude Code** e o **Codex Desktop** (o app do ChatGPT, na aba Codex). Use o que a sua conta tem.
 
@@ -21,7 +21,7 @@ O plugin acompanha o que os concorrentes e as empresas de referência postam no 
   - No Codex Desktop: a extensão [**ChatGPT**](https://chromewebstore.google.com/detail/chatgpt/hehggadaopoacecdllhhajmbjkdcmajg), da OpenAI, ligada no app em **Settings → Computer Use**.
 - [Node.js](https://nodejs.org) 22.13 ou mais novo (a versão LTS do site serve).
 
-Não sabe se tem tudo? Instale o plugin e rode a `profills-setup`: ela confere cada item, guia a instalação do que falta, inclusive da extensão, e testa o navegador abrindo o LinkedIn e lendo o título da página. A extensão só fica ✅ quando esse teste passa.
+Não sabe se tem tudo? Instale o plugin e rode a `preparar`: ela confere cada item, guia a instalação do que falta, inclusive da extensão, e testa o navegador abrindo o LinkedIn e lendo o título da página. A extensão só fica ✅ quando esse teste passa.
 
 ### Instalar
 
@@ -31,42 +31,44 @@ No **Claude Code**:
 
 ```
 claude plugin marketplace add https://github.com/profillsbrasil/profills-skills
-claude plugin install profills-skills@profills-skills
+claude plugin install profills@profills-skills
 ```
 
-Depois, dentro do Claude Code, digite `/profills-setup`.
+Depois, dentro do Claude Code, digite `/preparar`.
 
 No **Codex Desktop**, com o comando `codex` no terminal:
 
 ```
 codex plugin marketplace add https://github.com/profillsbrasil/profills-skills
-codex plugin add profills-skills@profills-skills
+codex plugin add profills@profills-skills
 ```
 
-Feche e abra o app, e numa conversa da aba Codex digite `$profills-setup` (ou peça "configura as skills da Profills"). Sem o comando `codex` no terminal, instale pelo próprio app, em **Plugins**.
+Feche e abra o app, e numa conversa da aba Codex digite `$preparar` (ou peça "configura as skills da Profills"). Sem o comando `codex` no terminal, instale pelo próprio app, em **Plugins**.
 
-A `profills-setup` confere o que falta, instala a `humanize-pt-br`, cria a pasta de dados `Profills LinkedIn` na sua pasta pessoal, testa o navegador e diz o próximo passo.
+A `preparar` confere o que falta, instala a `humanize-pt-br`, cria a pasta de dados `Profills LinkedIn` na sua pasta pessoal, testa o navegador e diz o próximo passo.
 
 ### As skills
 
 | Skill | O que faz para você |
 |---|---|
-| `profills-setup` | Instala e confere tudo, cria a pasta de dados e atualiza a pasta quando as skills mudam. |
-| `profills-voz` | Conversa com você uns 10 minutos e grava o que você vende, para quem e como você fala. Todo post sai dessa voz. |
-| `profills-radar` | Guarda a lista de empresas que você acompanha, importa sua planilha de concorrentes e escolhe as empresas e as redes de cada rodada pela prioridade, dentro de um limite de páginas que protege a sua conta (12 empresas só com LinkedIn, menos quando elas têm Instagram). |
-| `profills-navegador` | Deixa o seu navegador, com a extensão do assistente, pronto antes de abrir qualquer página (a coleta da garimpo e as páginas que a radar lê), e guia a instalação da extensão quando falta. |
-| `profills-garimpo` | Lê os posts recentes de cada empresa da rodada no seu navegador, no LinkedIn e no Instagram, e mostra os números de cada rede separados. Post em outro idioma ganha um resumo em português. |
-| `profills-boletim` | Responde "o que os concorrentes fizeram?": o que cada empresa postou de novo, quem ficou sem leitura e por quê, e 3 pautas de post. |
-| `profills-post` | Escreve de 3 a 5 versões de post na sua voz, para o LinkedIn, para o Instagram ou para os dois, e abre no seu navegador uma página com cada versão do jeito que ela aparece no feed. Você copia a que quiser e diz a letra no chat. Post curto vale: só o limite da rede conta. |
+| `profills` | A porta de entrada: quando você não sabe qual skill pedir ("o que eu faço hoje?", "minha rotina da semana", "quero começar a postar"), ela escolhe o roteiro e chama as outras na ordem certa. |
+| `preparar` | Instala e confere tudo, cria a pasta de dados e atualiza a pasta quando as skills mudam. |
+| `voz` | Conversa com você uns 10 minutos e grava o que você vende, para quem e como você fala. Todo post sai dessa voz. |
+| `acompanhar` | Guarda a lista de empresas que você acompanha, importa sua planilha de concorrentes e escolhe as empresas e as redes de cada rodada pela prioridade, dentro de um limite de páginas que protege a sua conta (12 empresas só com LinkedIn, menos quando elas têm Instagram). Depois lê os posts recentes de cada empresa da rodada no seu navegador, no LinkedIn e no Instagram, e mostra os números de cada rede separados. Post em outro idioma ganha um resumo em português. |
+| `navegador` | Deixa o seu navegador, com a extensão do assistente, pronto antes de abrir qualquer página, e guia a instalação da extensão quando falta. |
+| `pautas` | Responde "o que os concorrentes fizeram?": o que cada empresa postou de novo, quem ficou sem leitura e por quê, e 3 pautas de post. |
+| `criar-post` | Escreve de 3 a 5 versões de post na sua voz, para o LinkedIn, para o Instagram ou para os dois, e abre no seu navegador uma página com cada versão do jeito que ela aparece no feed. Você copia a que quiser e diz a letra no chat. Post curto vale: só o limite da rede conta. |
 
 ### O caminho comum
 
-No Claude Code você chama uma skill com `/` (`/profills-voz`); no Codex, com `$` (`$profills-voz`). Nos dois dá para pedir em palavras.
+No Claude Code você chama uma skill com `/` (`/voz`); no Codex, com `$` (`$voz`). Nos dois dá para pedir em palavras. Na dúvida, chame a `profills` e diga o que quer.
 
-1. Instale e rode a `profills-setup`, como em [Instalar](#instalar).
-2. Grave sua voz com a `profills-voz` antes do primeiro post. Sem ela a `profills-post` não escreve, porque o texto sairia com a cara de outra empresa.
-3. Pergunte "o que os concorrentes fizeram?". A `profills-boletim` monta a rodada, pede a coleta quando falta e grava o boletim com as pautas. Se a rodada anterior ficou pela metade, ela oferece coletar só as empresas que faltam, sem abrir de novo as páginas já lidas.
-4. Peça "gera um post da pauta 2", com o número da pauta que você quiser. A `profills-post` pega essa pauta no boletim mais novo e escreve as versões.
+1. Instale e rode a `preparar`, como em [Instalar](#instalar).
+2. Grave sua voz com a `voz` antes do primeiro post. Sem ela a `criar-post` não escreve, porque o texto sairia com a cara de outra empresa.
+3. Pergunte "o que os concorrentes fizeram?". A `pautas` monta a rodada, pede a coleta à `acompanhar` quando falta e grava o boletim com as pautas. Se a rodada anterior ficou pela metade, ela oferece coletar só as empresas que faltam, sem abrir de novo as páginas já lidas.
+4. Peça "gera um post da pauta 2", com o número da pauta que você quiser. A `criar-post` pega essa pauta no boletim mais novo e escreve as versões.
+
+Os passos 3 e 4 juntos são a rotina da semana: peça "minha rotina de conteúdo da semana" à `profills`, e ela faz os dois em sequência.
 
 ### Abra o assistente dentro da pasta de dados
 
@@ -90,7 +92,7 @@ No Codex Desktop, abra a pasta `Profills LinkedIn` como o projeto da conversa.
 
 ### Importar uma planilha de concorrentes
 
-Se você já tem uma planilha de concorrentes no Excel (`.xlsx`), peça "importa minha planilha de concorrentes" e diga onde está o arquivo. A `profills-radar` lê as abas `Mapa competitivo` e `Canais digitais`, mostra o que vai entrar na lista antes de gravar e pergunta o que estiver em dúvida, como uma empresa sem página no LinkedIn ou um nome parecido com outro que você já acompanha. Rodar de novo com a mesma planilha não duplica nada.
+Se você já tem uma planilha de concorrentes no Excel (`.xlsx`), peça "importa minha planilha de concorrentes" e diga onde está o arquivo. A `acompanhar` lê as abas `Mapa competitivo` e `Canais digitais`, mostra o que vai entrar na lista antes de gravar e pergunta o que estiver em dúvida, como uma empresa sem página no LinkedIn ou um nome parecido com outro que você já acompanha. Rodar de novo com a mesma planilha não duplica nada.
 
 ### Atualizar
 
@@ -98,20 +100,42 @@ No terminal, no Claude Code:
 
 ```
 claude plugin marketplace update profills-skills
-claude plugin update profills-skills@profills-skills
+claude plugin update profills@profills-skills
 ```
 
 No Codex Desktop:
 
 ```
 codex plugin marketplace upgrade
+codex plugin remove profills@profills-skills
+codex plugin add profills@profills-skills
 ```
 
-Depois rode a `profills-setup`. Quando a versão nova muda o formato dos arquivos, ela atualiza a sua pasta sem perder nada e guarda antes uma cópia do que vai mudar em `Profills LinkedIn/.backup/`, numa pasta com a data do dia. Ela também atualiza a `humanize-pt-br`.
+Depois rode a `preparar`. Quando a versão nova muda o formato dos arquivos, ela atualiza a sua pasta sem perder nada e guarda antes uma cópia do que vai mudar em `Profills LinkedIn/.backup/`, numa pasta com a data do dia. Ela também atualiza a `humanize-pt-br`.
+
+#### Instalou antes de 30/11/2026?
+
+Até essa data o plugin se chamava `profills-skills`, e as skills eram `profills-setup`, `profills-voz`, `profills-radar`, `profills-garimpo`, `profills-boletim`, `profills-post` e `profills-navegador`. Hoje são `preparar`, `voz`, `acompanhar` (a radar e a garimpo juntas), `pautas`, `criar-post` e `navegador`, mais a porta `profills`. A pasta de dados continua a mesma. Para trocar, no Claude Code:
+
+```
+claude plugin uninstall profills-skills@profills-skills
+claude plugin marketplace update profills-skills
+claude plugin install profills@profills-skills
+```
+
+No Codex Desktop:
+
+```
+codex plugin remove profills-skills@profills-skills
+codex plugin marketplace upgrade
+codex plugin add profills@profills-skills
+```
+
+Depois, feche e abra o assistente. A `preparar` também reconhece a instalação antiga quando você pede "o que está faltando" e conduz essa troca.
 
 ### Revisor de texto (`humanize-pt-br`)
 
-A `humanize-pt-br` tira do rascunho as marcas de texto escrito por IA. A `profills-post` a usa em todo post, e a `profills-setup` a instala e atualiza para você. Se preferir rodar no terminal, os comandos abaixo precisam do [Node.js](https://nodejs.org) na versão LTS.
+A `humanize-pt-br` tira do rascunho as marcas de texto escrito por IA. A `criar-post` a usa em todo post, e a `preparar` a instala e atualiza para você. Se preferir rodar no terminal, os comandos abaixo precisam do [Node.js](https://nodejs.org) na versão LTS.
 
 Para instalar:
 
