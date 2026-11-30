@@ -14,7 +14,7 @@ export const meta = {
 const REPO = '/home/othavio/Work/profills-skills'
 const SKILLS = REPO + '/plugins/profills/skills'
 const EVALS = REPO + '/evals'
-const TODAS = ['profills', 'acompanhar', 'criar-post', 'voz', 'navegador', 'preparar', 'pautas', 'prospectar']
+const TODAS = ['profills', 'acompanhar', 'criar-post', 'identidade', 'navegador', 'preparar', 'pautas', 'prospectar']
 const skills = (args && args.skills && args.skills.length) ? args.skills : TODAS
 const baseline = (args && args.baseline) || 'main'
 const iteration = (args && args.iteration) || 1
@@ -46,7 +46,7 @@ const AGG = { type: 'object', properties: {
 phase('Preparar')
 const plano = await agent([
   'Prepare o workspace de evals. Repo: ' + REPO + ' (SOMENTE LEITURA, exceto o que está descrito abaixo, tudo fora do repo). Workspace: ' + WS + '.',
-  '1. Snapshot do baseline: bash ' + EVALS + '/snapshot-baseline.sh ' + REPO + ' ' + baseline + ' <pasta>, com <pasta> = ' + WS + '/snapshot-' + baseline.replace(/[^a-zA-Z0-9]/g, '_') + '. O script acha as skills e os evals em qualquer layout do histórico e, num ref de antes do renomeio de 2026-11-30, monta também as pastas com os nomes novos (acompanhar junta a radar e a garimpo). A linha que ele imprime (a pasta das skills) é o campo snapshot. Cada skill de ' + JSON.stringify(skills) + ' sem <snapshot>/<skill>/SKILL.md vai no campo sem_baseline (a skill não existia naquele ref).',
+  '1. Snapshot do baseline: bash ' + EVALS + '/snapshot-baseline.sh ' + REPO + ' ' + baseline + ' <pasta>, com <pasta> = ' + WS + '/snapshot-' + baseline.replace(/[^a-zA-Z0-9]/g, '_') + '. O script acha as skills e os evals em qualquer layout do histórico e, num ref de antes dos renomeios de 2026-11-30, monta também as pastas com os nomes novos (acompanhar junta a radar e a garimpo, identidade sai da voz ou da profills-voz). A linha que ele imprime (a pasta das skills) é o campo snapshot. Cada skill de ' + JSON.stringify(skills) + ' sem <snapshot>/<skill>/SKILL.md vai no campo sem_baseline (a skill não existia naquele ref).',
   '2. Para cada skill em ' + JSON.stringify(skills) + ', leia ' + EVALS + '/<skill>/evals.json. Para cada eval: name = "eval-<id>-" + slug ascii de até 40 chars do prompt; dir = ' + WS + '/<skill>/' + IT + '/<name>. Crie dir com eval_metadata.json {eval_id, eval_name, prompt, expected_output, assertions: expectations ou []}.',
   '3. Em cada dir, para cfg em [atual, baseline]: mkdir <dir>/<cfg>/outputs, <dir>/<cfg>/run-1 e <dir>/<cfg>/repo; copie ' + REPO + '/linkedin-data para <dir>/<cfg>/repo/linkedin-data; se o eval tem files, copie o conteúdo de cada pasta listada (relativa a ' + REPO + ') POR CIMA de <dir>/<cfg>/repo (sobrescrevendo); depois git init -q <dir>/<cfg>/repo. Se a fixture pede ausência de arquivo (existe um arquivo .apagar listando caminhos), apague-os.',
   '4. Devolva o plano completo no StructuredOutput.',
