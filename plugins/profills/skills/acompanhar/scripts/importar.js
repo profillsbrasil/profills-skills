@@ -755,7 +755,7 @@ function principal(argv) {
   };
   const { ok, ...resto } = saida;
   process.stdout.write(JSON.stringify({ ...resto, ok }, null, 2) + '\n');
-  process.exit(ok ? 0 : 1);
+  process.exitCode = ok ? 0 : 1;
 }
 
 principal(process.argv);

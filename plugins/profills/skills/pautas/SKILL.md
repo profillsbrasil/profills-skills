@@ -32,7 +32,7 @@ Cada número é de uma conta, a empresa numa rede: a página no LinkedIn ou o pe
 node "<pasta desta skill>/scripts/boletim.js" "<DADOS>"
 ```
 
-"Pasta desta skill" é o diretório onde este `SKILL.md` está. Sai JSON em stdout. Exit 0 = ok; 1 = o índice, a seleção ou uma coleta com data depois de hoje impedem o boletim (leia `problemas` e siga a tabela do passo 1); 2 = pasta errada.
+"Pasta desta skill" é o diretório onde este `SKILL.md` está. O script lê o índice e a seleção dos arquivos, e as coletas do banco `DADOS/indice.db`, que ele mesmo atualiza das pastas `catalog/raw/` antes de ler (na primeira vez, cria): o banco é derivado, fica fora do git e apagá-lo não perde nada. Sai JSON em stdout. Exit 0 = ok; 1 = o Node, o índice, a seleção ou uma coleta com data depois de hoje impedem o boletim (leia `problemas` e siga a tabela do passo 1); 2 = pasta errada.
 
 | Campo | Para que serve |
 |---|---|
@@ -62,6 +62,7 @@ Rode o script e decida pela `rodada.situacao`. Rodada nova pela lista da `acompa
 | Saída do script | O que fazer |
 |---|---|
 | `selecao_ausente`, `selecao_sem_redes`, `selecao_sem_data`, `indice_ausente` ou `indice_com_problemas` em `problemas` | Invoque a `acompanhar` para montar a rodada, que é o passo lista dela. `selecao_sem_redes` é seleção do formato anterior, que não diz as redes a coletar: a lista remonta a rodada. Ela monta a lista pelas camadas de prioridade, pergunta o que faltar (prioridade de empresa nova, troca de empresa) e grava `DADOS/selection.md` com a data de hoje no cabeçalho. Lista vazia é com ela também: a lista conduz a primeira run. |
+| `node_antigo` em `problemas` | O Node da máquina é mais antigo que o 22.13 que o banco das coletas pede. Diga isso ao comercial em uma frase, com a versão, e invoque a `preparar` (intenção `invocar-skill`), que conduz a atualização. Rode o script de novo depois. |
 | `indice_ilegivel` em `problemas` | O script da `acompanhar` que lê a lista não respondeu: a instalação está incompleta ou quebrada. Diga isso ao comercial em uma frase e invoque a `preparar` (intenção `invocar-skill`), que confere a instalação. Rode o script de novo uma vez só; se o problema voltar, pare e diga que a lista não pôde ser lida. |
 | `selecao_no_futuro` em `problemas` | A seleção traz uma data depois de hoje, por relógio da máquina adiantado ou edição à mão. Diga isso ao comercial em uma frase, com a data, e invoque a `acompanhar` para remontar a rodada com a data de hoje. |
 | `coleta_no_futuro` em `problemas` | A coleta de `empresa` na `rede` está numa pasta de `data`, depois de hoje: o relógio ou o fuso do computador estava adiantado quando ela foi gravada. Diga isso ao comercial com o nome e a data, e peça que ele confira a data, a hora e o fuso do computador. A pasta fica como está: não apague, não renomeie e não invoque a coleta para essa conta. Pare aqui; o boletim desta rodada sai quando o script voltar sem esse problema. |

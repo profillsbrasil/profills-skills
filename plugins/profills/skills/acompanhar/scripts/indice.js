@@ -575,7 +575,7 @@ function examinar(pasta, hoje, raizCatalogo = path.resolve(pasta, '..', 'catalog
 function validar(pasta, hoje, raizCatalogo) {
   const saida = examinar(pasta, hoje, raizCatalogo);
   process.stdout.write(JSON.stringify(saida, null, 2) + '\n');
-  process.exit(saida.ok ? 0 : 1);
+  process.exitCode = saida.ok ? 0 : 1;
 }
 
 function reconstruir(pasta, hoje) {
@@ -612,7 +612,8 @@ function reconstruir(pasta, hoje) {
   if (!fichas.length) {
     saida.problemas.push({ tipo: 'sem_fichas', detalhe: 'não há ficha nenhuma em refs/ para reconstruir o índice — é primeira run' });
     process.stdout.write(JSON.stringify(saida, null, 2) + '\n');
-    process.exit(1);
+    process.exitCode = 1;
+    return;
   }
 
   const linhas = [];
@@ -671,7 +672,8 @@ function reconstruir(pasta, hoje) {
   if (!linhas.length) {
     saida.problemas.push({ tipo: 'nenhuma_ficha_legivel', detalhe: 'nenhuma ficha de refs/ tem título e slug — o índice não foi escrito' });
     process.stdout.write(JSON.stringify(saida, null, 2) + '\n');
-    process.exit(1);
+    process.exitCode = 1;
+    return;
   }
 
   const conteudo = [
@@ -716,7 +718,7 @@ function reconstruir(pasta, hoje) {
 
   saida.ok = saida.problemas.length === 0;
   process.stdout.write(JSON.stringify(saida, null, 2) + '\n');
-  process.exit(saida.ok ? 0 : 1);
+  process.exitCode = saida.ok ? 0 : 1;
 }
 
 // `inteira` é a semelhança do nome ou do slug inteiro, sem o atalho por palavra: é ela que o
@@ -777,7 +779,7 @@ function procurar(pasta, termo) {
   const candidatos = candidatosParecidos(pasta, termo).map(({ inteira, ...c }) => c);
   const saida = { acao: 'procurar', pasta, termo, ha_parecido: candidatos.length > 0, candidatos, ok: true };
   process.stdout.write(JSON.stringify(saida, null, 2) + '\n');
-  process.exit(0);
+  process.exitCode = 0;
 }
 
 // ---------- argumentos ----------

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // boletim.test.js — casos do boletim.js, rodados pelo terminal como a skill roda.
-// Uso: node plugins/profills/skills/pautas/scripts/boletim.test.js   (Node >= 18, sem dependência)
+// Uso: node plugins/profills/skills/pautas/scripts/boletim.test.js   (Node >= 22.13, sem dependência)
 // Cada caso monta uma pasta de dados temporária com empresas fictícias, roda boletim.js como processo e confere o JSON.
 
 const assert = require('assert');
@@ -101,10 +101,12 @@ const conta = (json, slug, rede = 'linkedin') => {
   return c;
 };
 
-function hashDaPasta(raiz) {
+// sem: nomes da raiz que ficam fora da conta.
+function hashDaPasta(raiz, sem = []) {
   const h = crypto.createHash('sha256');
   const andar = (dir) => {
     for (const nome of fs.readdirSync(dir).sort()) {
+      if (dir === raiz && sem.includes(nome)) continue;
       const p = path.join(dir, nome);
       h.update(path.relative(raiz, p));
       if (fs.statSync(p).isDirectory()) andar(p);
@@ -237,16 +239,42 @@ const casos = [
     assert.strictEqual(conta(json, 'beta-rotulos').motivo, 'nao_coletada_nesta_rodada');
   }],
 
-  ['idempotente: duas execuções dão a mesma saída e não gravam nada', () => {
+  ['idempotente: duas execuções dão a mesma saída e só gravam o banco derivado, que a segunda não muda', () => {
     const dados = montar({ empresas: [['Alfa Envase', 'alfa-envase', { instagram: 'alfaenvase' }]], selecao: [{ slug: 'alfa-envase', instagram: 'alfaenvase' }] });
     coleta(dados, 'alfa-envase', '2026-08-17', [post(1)]);
     coleta(dados, 'alfa-envase', '2026-08-24', [post(2), post(1)]);
     coletaIg(dados, 'alfa-envase', 'alfaenvase', '2026-08-24', [postIg('AbC1', '2026-08-22')]);
+    const BANCO = ['indice.db', 'indice.db-wal', 'indice.db-shm'];
     const antes = hashDaPasta(dados);
     const a = boletim(dados).stdout;
+    const comBanco = hashDaPasta(dados);
     const b = boletim(dados).stdout;
     assert.strictEqual(a, b, 'mesma saída');
-    assert.strictEqual(hashDaPasta(dados), antes, 'a pasta não mudou');
+    assert.strictEqual(hashDaPasta(dados, BANCO), antes, 'fora do banco, a pasta não mudou');
+    assert.deepStrictEqual(fs.readdirSync(dados).filter((n) => BANCO.includes(n)), ['indice.db'], 'o banco existe, sem -wal nem -shm sobrando');
+    assert.strictEqual(hashDaPasta(dados), comBanco, 'a segunda execução não mudou o banco');
+  }],
+
+  ['as coletas vêm do banco, atualizado antes de cada leitura: a coleta gravada depois da primeira execução entra na segunda', () => {
+    const dados = montar({ empresas: [['Alfa Envase', 'alfa-envase']], selecao: ['alfa-envase'] });
+    coleta(dados, 'alfa-envase', '2026-08-17', [post(1)]);
+    assert.deepStrictEqual(boletim(dados).json.rodada.faltam_coletar.map((x) => x.slug), ['alfa-envase']);
+    assert.ok(fs.existsSync(path.join(dados, 'indice.db')), 'a primeira execução cria o banco em DADOS');
+    coleta(dados, 'alfa-envase', '2026-08-24', [post(2), post(1)]);
+    const c = conta(boletim(dados).json, 'alfa-envase');
+    assert.strictEqual(c.coleta_atual.data, '2026-08-24');
+    assert.deepStrictEqual(c.novos.map((p) => p.post_id), ['urn:li:activity:7002']);
+  }],
+
+  ['meta.json ilegível dentro da rodada conta como coleta terminada: a conta cai em coleta_com_erro, não volta para a coleta', () => {
+    const dados = montar({ empresas: [['Alfa Envase', 'alfa-envase']], selecao: ['alfa-envase'] });
+    coleta(dados, 'alfa-envase', '2026-08-24', [post(1)], null);
+    fs.writeFileSync(path.join(dados, 'catalog', 'raw', 'linkedin', 'alfa-envase', '2026-08-24', 'meta.json'), '{ quebrado');
+    const { json } = boletim(dados);
+    const c = conta(json, 'alfa-envase');
+    assert.strictEqual(c.motivo, 'coleta_com_erro');
+    assert.match(c.nota, /meta\.json ilegível/);
+    assert.deepStrictEqual(json.rodada.faltam_coletar, []);
   }],
 
   ['pasta sem catalog: a rodada inteira falta coletar, sem erro', () => {

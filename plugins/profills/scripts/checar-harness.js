@@ -181,7 +181,7 @@ if (require.main === module) {
   }
   const saida = checar(raiz);
   process.stdout.write(JSON.stringify(saida, null, 2) + '\n');
-  process.exit(saida.ok ? 0 : 1);
+  process.exitCode = saida.ok ? 0 : 1;
 }
 
 module.exports = { checar, FERRAMENTAS, EXCECOES };

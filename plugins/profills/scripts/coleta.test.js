@@ -78,6 +78,24 @@ caso('arquivo ilegível ou faltando é erro, e coleta com erro não é catálogo
   assert.deepStrictEqual(resumo(vazia), { status: null, concluida: null, catalogo: false, erro: 'erro' });
 });
 
+caso('erro de navegação sem posts.json é o motivo da coleta, não erro de leitura', () => {
+  const c = lerColeta(gravar(conta(), '2026-11-01', { meta: { status: 'erro_navegacao', concluida: true, nota: 'a página não abriu' } }));
+  assert.deepStrictEqual(resumo(c), { status: 'erro_navegacao', concluida: true, catalogo: false, erro: null });
+  assert.strictEqual(c.posts, null);
+});
+
+caso('meta.json sem status e posts.json legível: status ok, como a coleta de 2026-07', () => {
+  const c = lerColeta(gravar(conta(), '2026-11-01', { meta: { concluida: true }, posts: UM_POST }));
+  assert.deepStrictEqual(resumo(c), { status: 'ok', concluida: true, catalogo: true, erro: null });
+});
+
+caso('tem_meta diz se a pasta tem meta.json, legível ou não', () => {
+  assert.strictEqual(lerColeta(gravar(conta(), '2026-07-14', { posts: UM_POST })).tem_meta, false);
+  assert.strictEqual(lerColeta(gravar(conta(), '2026-11-01', { meta: { status: 'ok', concluida: false }, posts: UM_POST })).tem_meta, true);
+  const quebrado = lerColeta(gravar(conta(), '2026-11-02', { meta: '{ status: ok', posts: UM_POST }));
+  assert.deepStrictEqual([quebrado.tem_meta, quebrado.concluida], [true, null]);
+});
+
 caso('o BOM do Bloco de Notas não quebra a leitura', () => {
   const c = lerColeta(gravar(conta(), '2026-11-01', { meta: '﻿{"status":"ok","concluida":true}', posts: '﻿[]' }));
   assert.deepStrictEqual(resumo(c), { status: 'ok', concluida: true, catalogo: true, erro: null });
