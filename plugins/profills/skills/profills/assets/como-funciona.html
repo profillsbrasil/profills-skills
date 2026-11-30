@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como as skills da Profills funcionam</title>
+<style>
+/* Layout: um caminho de 7 paradas; cada parada tem à esquerda o que você diz e o que o assistente faz, e à direita o que aparece na sua tela. */
+:root{
+  --bg:#f3f2ee;--surface:#ffffff;--surface-2:#f8f7f3;--ink:#1d1b18;--ink-2:#4a463f;--muted:#6f6a61;--line:#e2dfd8;--line-2:#cfcabf;
+  --accent:#b8460f;--accent-ink:#963708;--accent-soft:#fbeadf;--on-accent:#ffffff;
+  --ok:#1f7a4d;--ok-soft:#e1f2e8;--warn:#9a6400;--warn-soft:#fbf0d4;--bad:#b3261e;--bad-soft:#fbe3e1;--cool:#2f5f8a;--cool-soft:#e2ecf5;
+  --mark-bg:#fde7b0;--mark-ink:#6b4500;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#151412;--surface:#1f1d1a;--surface-2:#191816;--ink:#ece8e1;--ink-2:#c4beb4;--muted:#9a938a;--line:#2f2c28;--line-2:#423e38;
+  --accent:#f08a4b;--accent-ink:#f6a774;--accent-soft:#3a2416;--on-accent:#1a120c;
+  --ok:#5cc88f;--ok-soft:#173326;--warn:#e8b54a;--warn-soft:#3a2d10;--bad:#f2867e;--bad-soft:#3d1c1a;--cool:#8bb8e0;--cool-soft:#1a2a3a;
+  --mark-bg:#4a3810;--mark-ink:#f6d58a}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#151412;--surface:#1f1d1a;--surface-2:#191816;--ink:#ece8e1;--ink-2:#c4beb4;--muted:#9a938a;--line:#2f2c28;--line-2:#423e38;
+  --accent:#f08a4b;--accent-ink:#f6a774;--accent-soft:#3a2416;--on-accent:#1a120c;
+  --ok:#5cc88f;--ok-soft:#173326;--warn:#e8b54a;--warn-soft:#3a2d10;--bad:#f2867e;--bad-soft:#3d1c1a;--cool:#8bb8e0;--cool-soft:#1a2a3a;
+  --mark-bg:#4a3810;--mark-ink:#f6d58a}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  padding-block:28px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:hidden}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+h1,h2,h3,p,ol,ul{margin:0}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;text-wrap:balance}
+h3{font-size:12px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+a{color:var(--accent-ink)}
+code{font-family:var(--mono);font-size:.92em;background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
+.topo{display:flex;flex-direction:column;gap:10px}
+.topo .lead{font-size:17px;color:var(--ink-2);max-width:65ch}
+
+/* o caminho */
+.caminho{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0;list-style:none}
+.caminho li{display:flex;align-items:center;gap:8px}
+.caminho a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:999px;padding:6px 14px 6px 6px;font-weight:600;font-size:14px}
+.caminho a:hover{border-color:var(--accent)}
+.caminho .seta{color:var(--muted);font-size:14px}
+.n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--mono);font-size:12px;font-weight:700;flex:none}
+.caminho .lado a{border-style:dashed}
+.nota{color:var(--muted);font-size:13px;max-width:70ch}
+
+/* parada */
+.parada{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start;border-top:1px solid var(--line-2);padding-top:28px}
+.parada > *{min-width:0}
+.txt{display:flex;flex-direction:column;gap:18px}
+.cab{display:flex;flex-direction:column;gap:6px}
+.cab .linha{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cab .skill{font-family:var(--mono);font-size:13px;color:var(--accent-ink);background:var(--accent-soft);border-radius:6px;padding:2px 8px}
+.cab p{color:var(--ink-2);max-width:60ch}
+.bloco{display:flex;flex-direction:column;gap:8px}
+.falas{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.fala{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:7px 8px 7px 12px;max-width:100%}
+.fala span{min-width:0;overflow-wrap:anywhere}
+.cp{flex:none;font:inherit;font-size:12px;font-weight:600;color:var(--accent-ink);background:transparent;border:1px solid var(--line-2);border-radius:999px;padding:2px 10px;cursor:pointer}
+.cp:hover{border-color:var(--accent)}
+.cp.ok{color:var(--ok);border-color:var(--ok)}
+ol.faz{padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink-2)}
+ol.faz li::marker{color:var(--muted);font-family:var(--mono);font-size:13px}
+.guarda{color:var(--ink-2);font-size:14px}
+
+/* o que aparece */
+.tela{background:var(--surface);border:1px solid var(--line-2);border-radius:12px;overflow:hidden}
+.tela .barra{display:flex;align-items:center;gap:8px;background:var(--surface-2);border-bottom:1px solid var(--line);padding:8px 12px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.tela .barra i{width:9px;height:9px;border-radius:50%;background:var(--line-2);flex:none}
+.tela .barra span{margin-left:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tela .corpo{padding:16px;display:flex;flex-direction:column;gap:12px}
+.ex{font-size:12px;color:var(--muted)}
+.rol{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}.pill.cool{background:var(--cool-soft);color:var(--cool)}
+.pill.neu{background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);font-weight:600}
+.resp{background:var(--accent-soft);border-radius:14px 14px 4px 14px;padding:10px 14px;color:var(--ink);align-self:flex-end;max-width:92%}
+.eu{background:var(--surface-2);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:8px 14px;align-self:flex-start;max-width:92%}
+.doc h4{margin:0 0 4px;font-size:14px}
+.doc p,.doc li{color:var(--ink-2);font-size:14px}
+.doc ul{padding-left:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+mark{background:var(--mark-bg);color:var(--mark-ink);border-radius:4px;padding:0 4px;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.post{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;background:var(--surface)}
+.post .quem{display:flex;gap:8px;align-items:center;padding:10px 12px 0}
+.post .av{width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.post .quem b{font-size:13px;display:block;line-height:1.2}
+.post .quem small{color:var(--muted);font-size:11px}
+.post .t{padding:8px 12px 10px;font-size:13px;color:var(--ink);flex:1}
+.post .t .mais{color:var(--muted);font-weight:600}
+.post .rod{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:8px 12px;background:var(--surface-2)}
+.letra{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:6px;background:var(--accent);color:var(--on-accent);font-family:var(--mono);font-size:12px;font-weight:700}
+.btn{font:inherit;font-size:12px;font-weight:700;color:var(--on-accent);background:var(--accent);border-radius:7px;padding:4px 12px}
+
+/* fecho */
+.regras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:1px solid var(--line-2);padding-top:28px}
+.regras div{display:flex;flex-direction:column;gap:6px}
+.regras b{font-size:15px}
+.regras p{color:var(--ink-2);font-size:14px}
+.nomes{border-top:1px solid var(--line-2);padding-top:28px;display:flex;flex-direction:column;gap:12px}
+
+@media (max-width:820px){
+  .parada{grid-template-columns:minmax(0,1fr)}
+  .regras{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="topo">
+  <span class="k">Skills da Profills · como funciona</span>
+  <h1>Você pede em português. O assistente faz, e você decide.</h1>
+  <p class="lead">São sete paradas. Em cada uma: o que você diz, o que o assistente faz e o que aparece na sua tela. As empresas e os números das telas são exemplos inventados.</p>
+</header>
+
+<nav aria-label="As paradas">
+  <ol class="caminho">
+    <li><a href="#porta"><span class="n">0</span>profills</a><span class="seta">→</span></li>
+    <li><a href="#preparar"><span class="n">1</span>preparar</a><span class="seta">→</span></li>
+    <li><a href="#voz"><span class="n">2</span>voz</a><span class="seta">→</span></li>
+    <li><a href="#acompanhar"><span class="n">3</span>acompanhar</a><span class="seta">→</span></li>
+    <li><a href="#pautas"><span class="n">4</span>pautas</a><span class="seta">→</span></li>
+    <li><a href="#criar-post"><span class="n">5</span>criar-post</a></li>
+    <li class="lado"><a href="#prospectar"><span class="n">6</span>prospectar</a></li>
+  </ol>
+  <p class="nota" style="margin-top:10px">A 1 e a 2 você faz uma vez. A 3, a 4 e a 5 são a rotina da semana. A 6 é à parte, para achar com quem conversar. No Claude Code você também chama uma skill com <code>/</code> (<code>/pautas</code>); no Codex, com <code>$</code> (<code>$pautas</code>).</p>
+</nav>
+
+<!-- 0 -->
+<section class="parada" id="porta">
+  <div class="txt">
+    <div class="cab">
+      <div class="linha"><span class="n">0</span><h2>Não sabe por onde começar</h2><span class="skill">profills</span></div>
+      <p>É a porta de entrada. Quando o pedido é vago ou passa por mais de uma skill, ela escolhe o roteiro e chama as outras na ordem certa. Pedido que já diz o que você quer vai direto para a skill dona.</p>
+    </div>
+    <div class="bloco"><h3>Você diz</h3>
+      <div class="falas">
+        <div class="fala"><span>o que eu faço hoje?</span><button class="cp" type="button">copiar</button></div>
+        <div class="fala"><span>minha rotina de conteúdo da semana</span><button class="cp" type="button">copiar</button></div>
+        <div class="fala"><span>quero começar a postar</span><button class="cp" type="button">copiar</button></div>
+      </div>
+    </div>
+    <div class="bloco"><h3>O assistente faz</h3>
+      <ol class="faz">
+        <li>Olha a sua pasta de dados em silêncio: tem lista de empresas? tem voz?</li>
+        <li>Escolhe um roteiro só e diz em uma frase o que vem pela frente.</li>
+        <li>Chama as skills na ordem e termina com uma recomendação, uma só.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="tela" aria-label="Exemplo de conversa">
+    <div class="barra"><i></i><i></i><i></i><span>conversa com o assistente</span></div>
+    <div class="corpo">
+      <div class="eu">o que eu faço hoje?</div>
+      <div class="resp">Você acompanha 6 empresas e a última leitura foi há 9 dias. Vou abrir o LinkedIn e o Instagram no seu navegador para ler o que elas postaram, montar o boletim com 3 pautas e escrever um rascunho. Nada é publicado nem curtido. A leitura leva alguns minutos por empresa.</div>
+      <span class="ex">Exemplo. O texto real muda conforme o que há na sua pasta.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="parada" id="preparar">
+  <div class="txt">
+    <div class="cab">
+      <div class="linha"><span class="n">1</span><h2>Deixar a máquina pronta</h2><span class="skill">preparar</span></div>
+      <p>Confere o que a máquina tem, instala o que falta e cria a pasta <code>Profills LinkedIn</code>, onde fica todo o seu trabalho. Quando as skills mudam, é ela que atualiza a pasta, guardando uma cópia antes.</p>
+    </div>
+    <div class="bloco"><h3>Você diz</h3>
+      <div class="falas">
+        <div class="fala"><span>configura as skills da Profills</span><button class="cp" type="button">copiar</button></div>
+        <div class="fala"><span>o que está faltando?</span><button class="cp" type="button">copiar</button></div>
+        <div class="fala"><span>atualiza as skills</span><button class="cp" type="button">copiar</button></div>
+      </div>
+    </div>
+    <div class="bloco"><h3>O assistente faz</h3>
+      <ol class="faz">
+        <li>Mostra uma tabela com cada peça e se ela está presente.</li>
+        <li>Instala o que falta, um item por vez, explicando antes.</li>
+        <li>Abre o LinkedIn numa aba do seu navegador, lê só o título e fecha. A extensão só fica ✅ quando esse teste passa.</li>
+      </ol>
+    </div>
+    <p class="guarda"><b>Fica guardado:</b> a pasta <code>Profills LinkedIn</code>, na sua pasta pessoal.</p>
+  </div>
+  <div class="tela" aria-label="Exemplo da tabela da preparar">
+    <div class="barra"><i></i><i></i><i></i><span>conversa com o assistente</span></div>
+    <div class="corpo">
+      <div class="rol"><table>
+        <thead><tr><th>Peça</th><th>O que faz</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Plugin profills</td><td>Traz as 8 skills</td><td><span class="pill ok">✓ presente</span></td></tr>
+          <tr><td>humanize-pt-br</td><td>Tira as marcas de IA do texto</td><td><span class="pill ok">✓ presente</span></td></tr>
+          <tr><td>Node</td><td>Roda as contas das skills</td><td><span class="pill bad">falta</span></td></tr>
+          <tr><td>Pasta de dados</td><td>Guarda empresas, coletas e rascunhos</td><td><span class="pill ok">✓ presente</span></td></tr>
+          <tr><td>Versão da pasta</td><td>Deixa a pasta no formato novo</td><td><span class="pill bad">antiga</span></td></tr>
+          <tr><td>Arquivo de voz</td><td>O que você vende e como fala</td><td><span class="pill bad">falta</span></td></tr>
+          <tr><td>Extensão do navegador</td><td>Deixa ler o LinkedIn e o Instagram</td><td><span class="pill warn">a testar</span></td></tr>
+        </tbody>
+      </table></div>
+      <span class="ex">Exemplo com 7 das 9 linhas.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="parada" id="voz">
+  <div class="txt">
+    <div class="cab">
+      <div class="linha"><span class="n">2</span><h2>Gravar a sua voz</h2><span class="skill">voz</span></div>
+      <p>Uma conversa de uns 10 minutos sobre o que você vende, para quem e como você fala. Todo post sai dessa voz. Sem ela a <code>criar-post</code> não escreve, porque o texto sairia com a cara de outra empresa.</p>
+    </div>
+    <div class="bloco"><h3>Você diz</h3>
+      <div class="falas">
+        <div class="fala"><span>cria meu arquivo de voz</span><button class="cp" type="button">copiar</button></div>
+        <div class="fala"><span>esse rascunho não soa como eu</span><button class="cp" type="button">copiar</button></div>
+      </div>
+    </div>
+    <div class="bloco"><h3>O assistente faz</h3>
+      <ol class="faz">
+        <li>Pede material seu: posts antigos, mensagens, um e-mail de proposta.</li>
+        <li>Faz perguntas curtas e mostra frases de teste para você julgar.</li>
+        <li>Grava as palavras que você nunca usa e os números que pode citar.</li>
+      </ol>
+    </div>
+    <p class="guarda"><b>Fica guardado:</b> o arquivo <code>voz.md</code>.</p>
+  </div>
+  <div class="tela" aria-label="Exemplo do arquivo de voz">
+    <div class="barra"><i></i><i></i><i></i><span>Profills LinkedIn / voz.md</span></div>
+    <div class="corpo doc">
+      <div><h4>Identidade</h4><p>Vendo máquinas de embalagem para fábricas de alimentos de médio porte. Falo com gerente de produção e dono de fábrica.</p></div>
+      <div><h4>Voz</h4><ul><li>Direto, com número da fábrica na frente.</li><li>Conta o caso antes de dar a opinião.</li></ul></div>
+      <div><h4>Palavras banidas</h4><div class="chips"><span class="pill neu">solução robusta</span><span class="pill neu">alavancar</span><span class="pill neu">disruptivo</span></div></div>
+      <div><h4>Provas</h4><p>Cliente de cosmético em Diadema: perda no envase caiu de 6% para 0,8%.</p></div>
+      <span class="ex">Exemplo resumido.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="parada" id="acompanhar">
+  <div class="txt">
+    <div class="cab">
+      <div class="linha"><span class="n">3</span><h2>Acompanhar as empresas</h2><span class="skill">acompanhar</span></div>
+      <p>Guarda a lista de empresas que você acompanha e lê os posts recentes delas no LinkedIn e no Instagram, no seu navegador, com o seu login. Só lê: não curte, não segue, não comenta.</p>
+    </div>
+    <div class="bloco"><h3>Você diz</h3>
+      <div class="falas">
+        <div class="fala"><span>adiciona a empresa Alfa Envase</span><button class="cp" type="button">copiar</button></div>
+        <div class="fala"><span>importa minha planilha de concorrentes</span><button class="cp" type="button">copiar</button></div>
+        <div class="fala"><span>o que as empresas andam postando?</span><button class="cp" type="button">copiar</button></div>
+      </div>
+    </div>
+    <div class="bloco"><h3>O assistente faz</h3>
+      <ol class="faz">
+        <li>Escolhe as empresas da rodada pela prioridade, dentro de um limite de páginas que protege a sua conta.</li>
+        <li>Abre a página de cada empresa, uma por vez, com pausas, e lê os posts.</li>
+        <li>Monta o perfil de cada empresa, com os números de cada rede separados.</li>
+        <li>Pergunta o que você não quer imitar de cada uma.</li>
+      </ol>
+    </div>
+    <p class="guarda"><b>Fica guardado:</b> a lista em <code>refs/</code> e as leituras em <code>catalog/</code>, uma pasta por rede e por dia.</p>
+  </div>
+  <div class="tela" aria-label="Exemplo de coleta">
+    <div class="barra"><i></i><i></i><i></i><span>linkedin.com/company/alfa-envase/posts · só leitura</span></div>
+    <div class="corpo">
+      <div class="rol"><table>
+        <thead><tr><th>Empresa</th><th>Rede</th><th>Posts lidos</th><th>Situação</th></tr></thead>
+        <tbody>
+          <tr><td>Alfa Envase</td><td>LinkedIn</td><td class="num">12</td><td><span class="pill ok">lida</span></td></tr>
+          <tr><td>Alfa Envase</td><td>Instagram</td><td class="num">9</td><td><span class="pill ok">lida</span></td></tr>
+          <tr><td>Beta Rótulos</td><td>Instagram</td><td class="num">15</td><td><span class="pill ok">lida</span></td></tr>
+          <tr><td>Gama Tampas</td><td>LinkedIn</td><td class="num">0</td><td><span class="pill neu">sem posts na semana</span></td></tr>
+          <tr><td>Delta Filmes</td><td>LinkedIn</td><td class="num">—</td><td><span class="pill warn">fica para a próxima rodada</span></td></tr>
+        </tbody>
+      </table></div>
+      <span class="ex">Exemplo. Se a rede pedir login ou mostrar aviso de atividade incomum, a leitura para na hora e o assistente avisa.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="parada" id="pautas">
+  <div class="txt">
+    <div class="cab">
+      <div class="linha"><span class="n">4</span><h2>Ver o que mudou e tirar pautas</h2><span class="skill">pautas</span></div>
+      <p>Responde "o que os concorrentes fizeram?". Compara a leitura nova com a anterior e entrega um boletim: o que cada empresa postou de novo, quem ficou sem leitura e por quê, e 3 pautas de post.</p>
+    </div>
+    <div class="bloco"><h3>Você diz</h3>
+      <div class="falas">
+        <div class="fala"><span>o que os concorrentes fizeram?</span><button class="cp" type="button">copiar</button></div>
+        <div class="fala"><span>me dá pautas novas</span><button class="cp" type="button">copiar</button></div>
+      </div>
+    </div>
+    <div class="bloco"><h3>O assistente faz</h3>
+      <ol class="faz">
+        <li>Se falta leitura, pede a coleta à <code>acompanhar</code>. Se a rodada anterior parou no meio, oferece ler só o que faltou.</li>
+        <li>Separa o que é post novo do que já estava lá.</li>
+        <li>Escreve 3 pautas, cada uma com o link do post que a sustenta.</li>
+      </ol>
+    </div>
+    <p class="guarda"><b>Fica guardado:</b> um boletim por dia em <code>boletins/</code>.</p>
+  </div>
+  <div class="tela" aria-label="Exemplo de boletim">
+    <div class="barra"><i></i><i></i><i></i><span>Profills LinkedIn / boletins / 2026-08-24.md</span></div>
+    <div class="corpo doc">
+      <div><h4>Boletim dos concorrentes, 24/08/2026</h4><p>4 empresas em 6 contas, 5 contas lidas, 11 posts novos.</p></div>
+      <div><h4>Novidades</h4><ul>
+        <li><b>Alfa Envase, no LinkedIn:</b> 20/08, carrossel sobre troca de formato em 40 minutos. 84 curtidas, 14 comentários.</li>
+        <li><b>Beta Rótulos, no Instagram:</b> 21/08, vídeo da rotuladora em garrafa de 2 litros. 15 comentários.</li>
+      </ul></div>
+      <div><h4>Pautas para você</h4><ul>
+        <li><b>1.</b> Quanto custa uma troca de formato parada. Sustenta: post da Alfa de 20/08.</li>
+        <li><b>2.</b> O que perguntar antes de comprar uma rotuladora. Sustenta: post da Beta de 21/08.</li>
+        <li><b>3.</b> O caso de Diadema contado pela perda, não pela máquina.</li>
+      </ul></div>
+      <span class="ex">Exemplo resumido.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="parada" id="criar-post">
+  <div class="txt">
+    <div class="cab">
+      <div class="linha"><span class="n">5</span><h2>Escrever o post</h2><span class="skill">criar-post</span></div>
+      <p>Escreve de 3 a 5 versões na sua voz, para o LinkedIn, para o Instagram ou para os dois, e abre uma página com cada versão do jeito que ela aparece no feed. Post curto vale: só o limite da rede conta.</p>
+    </div>
+    <div class="bloco"><h3>Você diz</h3>
+      <div class="falas">
+        <div class="fala"><span>gera um post da pauta 1</span><button class="cp" type="button">copiar</button></div>
+        <div class="fala"><span>gera um post sobre troca de formato, para o Instagram</span><button class="cp" type="button">copiar</button></div>
+        <div class="fala"><span>gostei da B, mas encurta o final</span><button class="cp" type="button">copiar</button></div>
+      </div>
+    </div>
+    <div class="bloco"><h3>O assistente faz</h3>
+      <ol class="faz">
+        <li>Lê a pauta, a sua voz e o que a empresa de referência postou. Inspira, não copia.</li>
+        <li>Escreve as versões e confere cada uma: palavras banidas, limite da rede, o trecho antes do "ver mais".</li>
+        <li>Abre a página de variações. Você clica em Copiar e diz a letra no chat.</li>
+        <li>Trecho <mark>[assim]</mark> é um dado seu que falta: ele pergunta, não inventa número.</li>
+      </ol>
+    </div>
+    <p class="guarda"><b>Fica guardado:</b> o rascunho final e as outras versões em <code>drafts/</code>. Quem publica é você, à mão.</p>
+  </div>
+  <div class="tela" aria-label="Exemplo da página de variações">
+    <div class="barra"><i></i><i></i><i></i><span>drafts / 2026-08-24-troca-de-formato / variacoes.html</span></div>
+    <div class="corpo">
+      <div class="cards">
+        <div class="post">
+          <div class="quem"><span class="av">FM</span><span><b>Fábrica Modelo Máquinas</b><small>LinkedIn · agora</small></span></div>
+          <div class="t">Uma troca de formato de 40 minutos, feita 3 vezes por dia, tira 2 horas da sua linha. Todo dia. <span class="mais">…mais</span></div>
+          <div class="rod"><span class="letra">A</span><span class="btn">Copiar A</span></div>
+        </div>
+        <div class="post">
+          <div class="quem"><span class="av">FM</span><span><b>fabricamodelo</b><small>Instagram · agora</small></span></div>
+          <div class="t">2 horas por dia. É o que a troca de formato tira da sua linha sem ninguém anotar. <span class="mais">… mais</span></div>
+          <div class="rod"><span class="letra">D</span><span class="btn">Copiar D</span></div>
+        </div>
+      </div>
+      <div class="rol"><table>
+        <thead><tr><th></th><th>Ângulo</th><th>Antes do "mais"</th><th>Tamanho</th></tr></thead>
+        <tbody>
+          <tr><td><span class="letra">A</span></td><td>Dado</td><td class="num">108 de 210</td><td class="num">1.282 de 2.000</td></tr>
+          <tr><td><span class="letra">D</span></td><td>Dado</td><td class="num">88 de 125</td><td class="num">288 de 2.200</td></tr>
+        </tbody>
+      </table></div>
+      <span class="ex">Exemplo com 2 das versões. Os botões desta tela são ilustração.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="parada" id="prospectar">
+  <div class="txt">
+    <div class="cab">
+      <div class="linha"><span class="n">6</span><h2>Achar com quem conversar</h2><span class="skill">prospectar</span></div>
+      <p>Responde "quem comentou?". Lê os comentários dos seus posts e dos posts dos concorrentes que você acompanha e abre um relatório com cada pessoa, o quanto ela parece interessada e uma sugestão de como puxar conversa.</p>
+    </div>
+    <div class="bloco"><h3>Você diz</h3>
+      <div class="falas">
+        <div class="fala"><span>quem comentou no meu último post?</span><button class="cp" type="button">copiar</button></div>
+        <div class="fala"><span>quem comentou nos posts da Alfa Envase?</span><button class="cp" type="button">copiar</button></div>
+      </div>
+    </div>
+    <div class="bloco"><h3>O assistente faz</h3>
+      <ol class="faz">
+        <li>Confirma com você quais posts entram na rodada.</li>
+        <li>Lê os comentários no seu navegador. Deixa de fora o autor do post, quem trabalha na empresa do post e quem só deu parabéns.</li>
+        <li>Lê cada comentário e diz: quente, morno ou frio, e por quê.</li>
+        <li>Abre o relatório. Quem pedir para não ser contatado sai da lista para sempre.</li>
+      </ol>
+    </div>
+    <p class="guarda"><b>Fica guardado:</b> o relatório em <code>prospeccao/</code>, só no seu computador, sem o texto dos comentários. A mensagem quem manda é você, pela própria rede. Telefone de perfil não é para WhatsApp frio.</p>
+  </div>
+  <div class="tela" aria-label="Exemplo do relatório de prospecção">
+    <div class="barra"><i></i><i></i><i></i><span>prospeccao / 2026-08-24 / relatorio.html</span></div>
+    <div class="corpo">
+      <div class="rol"><table>
+        <thead><tr><th>Pessoa</th><th>Interesse</th><th>Por quê</th><th>Como abrir a conversa</th></tr></thead>
+        <tbody>
+          <tr><td><b>Ana Fictícia</b><br><small style="color:var(--muted)">Coord. de produção, Delta Alimentos</small></td><td><span class="pill bad">Quente</span></td><td>Perguntou o prazo de entrega de uma envasadora.</td><td>Oi, Ana! Vi sua pergunta sobre prazo no post da Alfa…</td></tr>
+          <tr><td><b>Bruno Teste</b><br><small style="color:var(--muted)">Ger. de manutenção, Gama Laticínios</small></td><td><span class="pill warn">Morno</span></td><td>Comentou sobre custo de manutenção, sem dizer que está comprando.</td><td>Bruno, tenho um material curto sobre custo por hora parada…</td></tr>
+          <tr><td><b>carla.exemplo</b><br><small style="color:var(--muted)">Instagram</small></td><td><span class="pill cool">Frio</span></td><td>Elogiou a máquina, sem sinal de compra.</td><td>Oi, Carla! Obrigado pelo comentário…</td></tr>
+        </tbody>
+      </table></div>
+      <span class="ex">Exemplo com pessoas inventadas.</span>
+    </div>
+  </div>
+</section>
+
+<section class="regras" aria-label="O que vale em todas as skills">
+  <div><b>Nada sai em seu nome</b><p>As skills não publicam, não curtem, não seguem, não comentam e não mandam mensagem. O post sai como rascunho e a abordagem é sua.</p></div>
+  <div><b>É o seu navegador</b><p>A leitura acontece no navegador em que você já está logado, pela extensão do assistente, em ritmo de pessoa. Se a rede pedir login ou captcha, a leitura para.</p></div>
+  <div><b>Fica na sua máquina</b><p>Tudo vai para a pasta <code>Profills LinkedIn</code>. Abra o assistente dentro dela e ele começa a conversa já sabendo onde você parou.</p></div>
+</section>
+
+<section class="nomes">
+  <h2>Se você usava a versão antiga</h2>
+  <div class="rol"><table>
+    <thead><tr><th>Antes</th><th>Agora</th></tr></thead>
+    <tbody>
+      <tr><td><code>profills-setup</code></td><td><code>preparar</code></td></tr>
+      <tr><td><code>profills-voz</code></td><td><code>voz</code></td></tr>
+      <tr><td><code>profills-radar</code> e <code>profills-garimpo</code></td><td><code>acompanhar</code></td></tr>
+      <tr><td><code>profills-boletim</code></td><td><code>pautas</code></td></tr>
+      <tr><td><code>profills-post</code></td><td><code>criar-post</code></td></tr>
+      <tr><td><code>profills-navegador</code></td><td><code>navegador</code>, que as outras chamam sozinhas antes de abrir uma página</td></tr>
+      <tr><td>não existia</td><td><code>profills</code> e <code>prospectar</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+</div>
+
+<script>
+document.querySelectorAll('.cp').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var span = b.parentElement.querySelector('span');
+    var texto = span.textContent;
+    function feito() { b.textContent = 'copiado'; b.classList.add('ok'); setTimeout(function () { b.textContent = 'copiar'; b.classList.remove('ok'); }, 1600); }
+    function selecionar() { var r = document.createRange(); r.selectNodeContents(span); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'selecionado'; setTimeout(function () { b.textContent = 'copiar'; }, 1600); }
+    try { navigator.clipboard.writeText(texto).then(feito, selecionar); } catch (e) { selecionar(); }
+  });
+});
+</script>
+</body>
+</html>

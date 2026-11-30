@@ -3,8 +3,8 @@ name: profills
 description: >-
   Porta de entrada das skills da Profills quando o pedido é vago ou passa
   por mais de uma: "o que eu faço hoje", "minha rotina de conteúdo da
-  semana", "quero começar a postar", "por onde eu começo". Escolhe um
-  playbook e conduz as skills na ordem certa.
+  semana", "quero começar a postar", "por onde eu começo", "como funcionam as
+  skills". Escolhe um playbook e conduz as skills na ordem certa.
 metadata:
   version: 0.1.0
   author: othavio
@@ -46,6 +46,12 @@ Quando o pedido já diz o que ele quer, invoque a skill dona sem playbook. Ela f
 | A aba abriu no outro computador, a extensão do navegador falta | `navegador` |
 
 Concluído quando o pedido foi para a skill dona, ou quando ele é vago ou atravessa mais de uma skill e segue para o passo 2.
+
+## Quando ele pergunta como funciona
+
+"Como funcionam as skills", "me mostra o que dá para fazer", "me ensina a usar": abra `assets/como-funciona.html` desta skill no navegador dele (intenção `abrir-arquivo`). É um passeio de sete paradas: em cada uma, o que ele diz, o que você faz e o que aparece na tela, com exemplos inventados. Diga em uma frase o que abriu e termine pela escolha recomendada do estado dele: a tabela de "Por onde eu começo" do passo 2 diz qual é.
+
+Não leia a página em voz alta nem a resuma no chat. Concluído quando a página abriu, ou, sem navegador para abrir, quando você disse o caminho do arquivo.
 
 ## 2. Escolha um playbook
 
