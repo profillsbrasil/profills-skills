@@ -20,7 +20,7 @@ Nenhuma das duas redes tem tamanho mínimo aqui: abaixo do teto, o tamanho é es
 
 ## Frameworks de carrossel (5)
 
-Os cinco valores, `Value-Stack`, `Problem-Proof`, `Hack-List`, `Rant-Callout` e `Demo-Walkthrough`, são a taxonomia fechada da `acompanhar` (`../acompanhar/references/taxonomias.md`, Framework de carrossel). A tabela de lá traz a estrutura de slides de cada um: leia-a antes de gerar. Escolha o framework pelo que engajou no catálogo da empresa e gere o rascunho já estruturado slide a slide.
+Os cinco valores, `Value-Stack`, `Problem-Proof`, `Hack-List`, `Rant-Callout` e `Demo-Walkthrough`, são a taxonomia fechada da `acompanhar` (`../../acompanhar/references/taxonomias.md`, Framework de carrossel). A tabela de lá traz a estrutura de slides de cada um: leia-a antes de gerar. Escolha o framework pelo que engajou no catálogo da empresa e gere o rascunho já estruturado slide a slide.
 
 Todo carrossel segue a mesma anatomia:
 

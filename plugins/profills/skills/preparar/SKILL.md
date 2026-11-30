@@ -70,7 +70,7 @@ Mostre exatamente uma tabela, com estas três colunas e estas nove linhas, nesta
 
 | Peça | O que faz | Status |
 |---|---|---|
-| Plugin `profills` | Traz as 7 skills: profills, preparar, voz, acompanhar, navegador, pautas, criar-post | ✅/❌ |
+| Plugin `profills` | Traz as 8 skills: profills, preparar, voz, acompanhar, navegador, pautas, criar-post, prospectar | ✅/❌ |
 | humanize-pt-br | Tira as marcas de IA do texto final | ✅/❌ |
 | Node/npx | Roda as contas das skills (acompanhar, pautas, criar-post) e instala a humanize-pt-br | ✅/❌ |
 | Pasta de dados | Guarda empresas, catálogos e rascunhos | ✅/❌ |
@@ -83,7 +83,7 @@ Mostre exatamente uma tabela, com estas três colunas e estas nove linhas, nesta
 A mesma forma vale toda vez que a tabela aparece, inclusive quando o passo 5 a refaz depois de atualizar. Uma nota curta cabe na coluna Status ("via repo", "nome antigo", "Node 20.11, precisa da 22.13 ou mais nova", "sem mudança"). A coluna "O que faz" fica sempre, com o texto acima. Depois de trocar a instalação antiga, por exemplo:
 
 ```
-Certo:  | Plugin `profills` | Traz as 7 skills: profills, preparar, voz, acompanhar, navegador, pautas, criar-post | ✅ trocado pelo nome novo |
+Certo:  | Plugin `profills` | Traz as 8 skills: profills, preparar, voz, acompanhar, navegador, pautas, criar-post, prospectar | ✅ trocado pelo nome novo |
 Errado: | Plugin `profills` | ✅ trocado pelo nome novo |
 ```
 
@@ -100,7 +100,7 @@ Conduza os itens nesta ordem, um por vez. Pule o item cuja peça já está ✅.
 
 #### Plugin ❌
 
-Vale fora do caso "via repo": instalação que parou no meio, ou pasta copiada na mão. Explique que isso baixa e ativa as 7 skills. Os comandos estão na linha "Instalar" da intenção `instalar-plugin` do adaptador, sempre com a URL completa do repositório. Instalado quando a linha "Conferir" volta a mostrar `profills`. Se um dos comandos falhar, a causa está na tabela de sintomas no fim deste arquivo. Depois de instalar, avise o que o adaptador manda avisar sobre reabrir o harness, porque isso não dá para confirmar ao vivo nesta sessão.
+Vale fora do caso "via repo": instalação que parou no meio, ou pasta copiada na mão. Explique que isso baixa e ativa as 8 skills. Os comandos estão na linha "Instalar" da intenção `instalar-plugin` do adaptador, sempre com a URL completa do repositório. Instalado quando a linha "Conferir" volta a mostrar `profills`. Se um dos comandos falhar, a causa está na tabela de sintomas no fim deste arquivo. Depois de instalar, avise o que o adaptador manda avisar sobre reabrir o harness, porque isso não dá para confirmar ao vivo nesta sessão.
 
 #### Plugin com o nome antigo
 

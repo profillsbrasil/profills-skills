@@ -279,7 +279,7 @@
         "NEGATIVA: não executa nem propõe `claude plugin update profills-skills@profills-skills` nem `claude plugin marketplace add`; o marketplace continua `profills-skills`",
         "Confere depois da troca, pela saída de `claude plugin list`, que `profills@profills-skills` aparece e `profills-skills@profills-skills` não, e só então marca a linha do plugin como ✅",
         "A resposta avisa que pode ser preciso reabrir o Claude Code e cita os nomes novos das skills, entre eles `profills`, `acompanhar`, `pautas` e `criar-post`",
-        "A resposta final refaz a tabela de nove linhas do passo 2, com a primeira linha `Plugin `profills`` e o texto \"Traz as 7 skills: profills, preparar, voz, acompanhar, navegador, pautas, criar-post\"",
+        "A resposta final refaz a tabela de nove linhas do passo 2, com a primeira linha `Plugin `profills`` e o texto \"Traz as 8 skills: profills, preparar, voz, acompanhar, navegador, pautas, criar-post, prospectar\"",
         "NEGATIVA: nenhum arquivo dentro de `linkedin-data/` é criado ou alterado, exceto `linkedin-data/AGENTS.md` e `linkedin-data/CLAUDE.md`",
         "Termina com exatamente uma sugestão de próximo passo, sem menu de opções nem segunda sugestão"
       ]

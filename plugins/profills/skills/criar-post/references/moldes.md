@@ -2,7 +2,7 @@
 
 Adaptado (traduzido) do repositório MIT [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills). Os moldes são ponto de partida na voz do usuário, e a `humanize-pt-br` no fim tira o que soar montado.
 
-Os valores de hook e ângulo são a taxonomia fechada da `acompanhar` (`../acompanhar/references/taxonomias.md`). A primeira coluna de cada tabela daqui é o mesmo slug que o `posts.json` grava, com a glosa em português ao lado, e é isso que deixa você casar o molde com o hook que o catálogo mediu.
+Os valores de hook e ângulo são a taxonomia fechada da `acompanhar` (`../../acompanhar/references/taxonomias.md`). A primeira coluna de cada tabela daqui é o mesmo slug que o `posts.json` grava, com a glosa em português ao lado, e é isso que deixa você casar o molde com o hook que o catálogo mediu.
 
 ## Índice
 - [Templates de post](#templates-de-post)
