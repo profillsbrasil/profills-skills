@@ -1,7 +1,7 @@
 {
   "name": "profills",
-  "version": "2.3.0",
-  "description": "Conteúdo e prospecção de LinkedIn e Instagram da Profills: acompanhar → pautas → criar-post, prospectar pelos comentários, com a porta profills, voz, navegador e preparar",
+  "version": "2.4.0",
+  "description": "Conteúdo e prospecção de LinkedIn e Instagram da Profills: acompanhar → pautas → criar-post, prospectar pelos comentários, com a porta profills, identidade, navegador e preparar",
   "author": { "name": "Profills", "email": "dev@profills.com" },
   "repository": "https://github.com/profillsbrasil/profills-skills",
   "license": "MIT",

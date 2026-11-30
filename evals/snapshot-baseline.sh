@@ -4,7 +4,7 @@
 # Acha os três layouts que o histórico tem: skills/<s>/evals, plugins/profills/skills/<s>/evals e evals/<s>.
 # Com plugins/profills/ no ref, o plugin inteiro vai para <destino>/plugin/, para os caminhos que as skills
 # fazem a partir da própria pasta (../../scripts/, ../../docs/harness/) acharem os arquivos daquele ref.
-# Num ref de antes do renomeio de 2026-11-30, monta também as pastas com os nomes novos (ver o fim do script).
+# Num ref de antes dos renomeios de 2026-11-30, monta também as pastas com os nomes novos (ver o fim do script).
 # Imprime a pasta das skills, que é o campo snapshot do runner.
 set -euo pipefail
 repo=$1 ref=$2 destino=$3
@@ -36,10 +36,12 @@ else
 fi
 rm -rf "$tmp"
 
-# Ref de antes do renomeio de 2026-11-30: monta, ao lado das pastas antigas, as pastas com os nomes novos,
+# Ref de antes dos renomeios de 2026-11-30: monta, ao lado das pastas antigas, as pastas com os nomes novos,
 # para o runner achar <snapshot>/<skill nova>/. As antigas ficam, porque as skills daquele ref se invocam e
 # se leem pelos nomes antigos (../profills-setup/scripts/mapa.js). Ref já renomeado não passa por aqui.
-for par in criar-post:profills-post pautas:profills-boletim preparar:profills-setup voz:profills-voz navegador:profills-navegador; do
+# A identidade foi renomeada duas vezes (profills-voz → voz → identidade): o par voz:profills-voz vem antes,
+# para o par identidade:voz achar a voz também num ref do primeiro renomeio.
+for par in criar-post:profills-post pautas:profills-boletim preparar:profills-setup voz:profills-voz navegador:profills-navegador identidade:voz; do
   novo=${par%%:*} antigo=${par#*:}
   if [ ! -e "$pasta_skills/$novo" ] && [ -d "$pasta_skills/$antigo" ]; then
     cp -a "$pasta_skills/$antigo" "$pasta_skills/$novo"

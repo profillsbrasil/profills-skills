@@ -32,7 +32,7 @@ O campo `avisos` não reprova nada. É assunto para levar ao usuário.
 
 | Aviso | O que fazer |
 |---|---|
-| `voz_sem_palavras_banidas` | o `voz.md` passado não tem a seção Palavras banidas, então nenhum termo foi lido e o gate de banidas fica não medido, e não aprovado. Diga isso e ofereça a `voz` para preencher a seção. |
+| `voz_sem_palavras_banidas` | o `voz.md` passado não tem a seção Palavras banidas, então nenhum termo foi lido e o gate de banidas fica não medido, e não aprovado. Diga isso e ofereça a `identidade` para preencher a seção. |
 
 O script não mede duas coisas, e você as faz na mão: o passe de Isso não sou eu do `voz.md`, que é construção e tom e não palavra, e todo o julgamento das seções abaixo.
 

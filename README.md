@@ -53,7 +53,7 @@ A `preparar` confere o que falta, instala a `humanize-pt-br`, cria a pasta de da
 |---|---|
 | `profills` | É a porta de entrada. Quando você não sabe qual skill pedir ("o que eu faço hoje?", "minha rotina da semana", "quero começar a postar"), ela escolhe o roteiro e chama as outras na ordem certa. |
 | `preparar` | Instala e confere tudo, cria a pasta de dados e atualiza a pasta quando as skills mudam. |
-| `voz` | Conversa com você uns 10 minutos e grava o que você vende, para quem e como você fala. Todo post sai dessa voz. |
+| `identidade` | Conversa com você uns 10 minutos e grava a sua identidade: quem você é, o que vende, para quem e o seu jeito de falar e de escrever post. Todo post sai dela. |
 | `acompanhar` | Guarda a lista de empresas que você acompanha e importa a sua planilha de concorrentes. Em cada rodada, escolhe as empresas e as redes pela prioridade, dentro de um limite de páginas que protege a sua conta: 12 empresas só com LinkedIn, menos quando elas têm Instagram. Depois lê no seu navegador os posts recentes de cada empresa da rodada, no LinkedIn e no Instagram, e mostra os números de cada rede separados. Post em outro idioma ganha um resumo em português. |
 | `navegador` | Deixa o seu navegador, com a extensão do assistente, pronto antes de abrir qualquer página, e guia a instalação da extensão quando ela falta. |
 | `pautas` | Responde "o que os concorrentes fizeram?": o que cada empresa postou de novo, quem ficou sem leitura e por quê, e 3 pautas de post. |
@@ -75,7 +75,7 @@ flowchart TD
     pautas --> criar["criar-post<br/>3 a 5 versões na sua voz"]
   end
   pautas -. "pede a coleta quando falta" .-> acompanhar
-  voz["voz<br/>o que você vende e como fala"] --> criar
+  identidade["identidade<br/>quem você é, o que vende e como fala"] --> criar
   acompanhar --> prospectar["prospectar<br/>quem comentou"]
   nav["navegador<br/>extensão no seu navegador logado"] --> acompanhar
   nav --> prospectar
@@ -89,10 +89,10 @@ O [guia de atualização](docs/ATUALIZAR.md#como-funciona-agora) traz também o 
 
 ### O caminho comum
 
-No Claude Code você chama uma skill com `/` (`/voz`); no Codex, com `$` (`$voz`). Nos dois dá para pedir em palavras. Na dúvida, chame a `profills` e diga o que quer.
+No Claude Code você chama uma skill com `/` (`/identidade`); no Codex, com `$` (`$identidade`). Nos dois dá para pedir em palavras. Na dúvida, chame a `profills` e diga o que quer.
 
 1. Instale e rode a `preparar`, como em [Instalar](#instalar).
-2. Grave a sua voz com a `voz` antes do primeiro post. Sem ela, a `criar-post` não escreve, porque o texto sairia com a cara de outra empresa.
+2. Grave a sua identidade com a skill `identidade` antes do primeiro post. Sem ela, a `criar-post` não escreve, porque o texto sairia com a cara de outra empresa.
 3. Pergunte "o que os concorrentes fizeram?". A `pautas` monta a rodada, pede a coleta à `acompanhar` quando falta e grava o boletim com as pautas. Se a rodada anterior ficou pela metade, ela oferece coletar só as empresas que faltam, sem abrir de novo as páginas já lidas.
 4. Peça "gera um post da pauta 2", com o número da pauta que você quiser. A `criar-post` pega essa pauta no boletim mais novo e escreve as versões.
 
@@ -102,7 +102,7 @@ Para achar com quem conversar, peça "quem comentou no meu último post?" ou "qu
 
 ### Abra o assistente dentro da pasta de dados
 
-A pasta `Profills LinkedIn`, na sua pasta pessoal, guarda a lista de empresas, as coletas, os boletins, os rascunhos, a sua voz e os relatórios de prospecção, que ficam só no seu computador. Dentro dela há um `AGENTS.md` que as skills mantêm em dia, com o papel de cada skill e o estado da pasta, e um `CLAUDE.md` de uma linha que faz o Claude Code ler o mesmo arquivo. Abra o assistente dentro dessa pasta, e ele começa a conversa já sabendo o fluxo.
+A pasta `Profills LinkedIn`, na sua pasta pessoal, guarda a lista de empresas, as coletas, os boletins, os rascunhos, a sua identidade e os relatórios de prospecção, que ficam só no seu computador. Dentro dela há um `AGENTS.md` que as skills mantêm em dia, com o papel de cada skill e o estado da pasta, e um `CLAUDE.md` de uma linha que faz o Claude Code ler o mesmo arquivo. Abra o assistente dentro dessa pasta, e ele começa a conversa já sabendo o fluxo.
 
 No Claude Code, no Linux ou no Mac:
 
@@ -142,6 +142,8 @@ codex plugin add profills@profills-skills
 ```
 
 Depois, rode a `preparar`. Quando a versão nova muda o formato dos arquivos, ela atualiza a sua pasta sem perder nada. Antes de mudar, guarda uma cópia do que vai mudar em `Profills LinkedIn/.backup/`, numa pasta com a data do dia. Ela também atualiza a `humanize-pt-br`.
+
+Na versão 2.4, a skill `voz` passou a se chamar `identidade`. A atualização comum já faz a troca, e o arquivo `voz.md` fica onde está, com o mesmo nome. Quem chamava `/voz` agora chama `/identidade`.
 
 #### Se você tem o plugin antigo (instalado antes de 30/11/2026)
 
@@ -191,7 +193,7 @@ Se preferir fazer à mão:
 4. Feche e abra o assistente. As skills novas só aparecem numa conversa nova.
 5. Rode a `preparar` e peça "atualizar". Ela converte a pasta de dados para o formato novo e guarda antes uma cópia em `Profills LinkedIn/.backup/`, numa pasta com a data do dia.
 6. Deixe a `preparar` testar o navegador. Quem trocou de assistente precisa da extensão do assistente novo.
-7. Revise a pasta com a [lista do guia](docs/ATUALIZAR.md#b4-revise-a-pasta-contra-o-padrão-novo): o Instagram de cada empresa, a voz, a pasta `.picker` que sobrou e as notas que citam nomes antigos.
+7. Revise a pasta com a [lista do guia](docs/ATUALIZAR.md#b4-revise-a-pasta-contra-o-padrão-novo): o Instagram de cada empresa, a sua identidade, a pasta `.picker` que sobrou e as notas que citam nomes antigos.
 8. Pergunte "o que eu faço hoje?". A porta `profills` responde com o roteiro.
 
 O que mudou de nome:
@@ -200,7 +202,7 @@ O que mudou de nome:
 |---|---|
 | plugin `profills-skills` | plugin `profills` |
 | `profills-setup` | `preparar` |
-| `profills-voz` | `voz` |
+| `profills-voz` | `identidade` |
 | `profills-radar` e `profills-garimpo` | `acompanhar` |
 | `profills-boletim` | `pautas` |
 | `profills-post` | `criar-post` |

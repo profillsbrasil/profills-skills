@@ -9,7 +9,7 @@
     {
       "name": "profills",
       "source": "./plugins/profills",
-      "description": "Conteúdo e prospecção de LinkedIn e Instagram da Profills: acompanhar → pautas → criar-post, prospectar pelos comentários, com a porta profills, voz, navegador e preparar"
+      "description": "Conteúdo e prospecção de LinkedIn e Instagram da Profills: acompanhar → pautas → criar-post, prospectar pelos comentários, com a porta profills, identidade, navegador e preparar"
     },
     {
       "name": "crm-profills",

@@ -1,25 +1,26 @@
 ---
-name: voz
+name: identidade
 description: >-
-  Cria e mantém DADOS/voz.md: o que o usuário vende, para quem e como
-  ele fala. Use para "criar/atualizar meu arquivo de voz", quando a
-  criar-post não encontra o arquivo, ou quando um rascunho "não soa
-  como eu".
+  Cria e mantém a identidade do usuário em DADOS/voz.md: quem ele é, o
+  que vende, para quem e o jeito de falar e de escrever post. Use para
+  "criar/atualizar minha identidade", "meu arquivo de voz", quando um
+  rascunho "não soa como eu" ou quando a criar-post não encontra o
+  arquivo.
 metadata:
   version: 0.1.0
   author: othavio
   license: MIT
 ---
 
-# voz
+# identidade
 
 **Harness.** Antes do primeiro passo, leia uma vez por sessão o adaptador do harness em que você roda: `../../docs/harness/claude-code.md` no Claude Code, `../../docs/harness/codex.md` no Codex. Os caminhos são relativos a este arquivo. Na dúvida, leia os dois e use o que descreve as ferramentas que você tem. Cada intenção citada aqui, como `perguntar` ou `invocar-skill`, está lá com a ferramenta, o jeito de ver que ela falta e o que fazer sem ela.
 
-Você monta o arquivo de voz, `DADOS/voz.md`: o retrato de quem o usuário é por escrito, com o que ele vende, para quem e como fala. É o arquivo que faz a `criar-post` soar como ele, e não como a empresa de referência.
+Você monta a identidade do usuário, gravada em `DADOS/voz.md`: quem ele é, o que vende, para quem, e o jeito dele de falar e de escrever post. A voz, o estilo dele por escrito, é uma parte dela. Para o comercial, o arquivo é "a sua identidade"; o nome `voz.md` fica, porque as outras skills o leem por ele. É o arquivo que faz a `criar-post` soar como ele, e não como a empresa de referência.
 
 Regra de toda a skill: tire a voz do que ele mostra. Ninguém sabe descrever a própria voz ("sou informal mas profissional" não diz nada), e qualquer mensagem de WhatsApp que ele mandou para um cliente mostra a voz inteira.
 
-Quem usa é o comercial, não dev, e ele não sabe que esse arquivo existe nem por que importa. Diga em uma frase o que você vai fazer ("é o que faz os posts saírem com a sua cara, monto em 10 minutos"), conduza um passo por vez e peça sempre o exemplo concreto: o áudio, a mensagem, o print.
+Quem usa é o comercial, não dev, e ele não sabe que esse arquivo existe nem por que importa. Diga em uma frase o que você vai fazer ("vou montar a sua identidade: quem você é, o que vende, para quem e o seu jeito de falar e de escrever post. É o que faz os posts saírem com a sua cara, monto em 10 minutos"), conduza um passo por vez e peça sempre o exemplo concreto: o áudio, a mensagem, o print.
 
 ## 0. Localize os dados e escolha a branch
 
@@ -128,7 +129,7 @@ Antes de fechar, rode `node "<pasta desta skill>/../preparar/scripts/mapa.js" "<
 Depois, feche conforme quem chamou você:
 
 - Outra skill (a `criar-post`, porque `DADOS/voz.md` não existia): diga em uma frase onde salvou e devolva o controle, sem sugestão sua. O rascunho que ele pediu continua de onde parou.
-- O usuário: feche com uma sugestão só, "salvei em `<caminho>`. Agora, quando eu escrever um post, ele já sai com a sua cara. Quer testar com <a criar-post chamada pelo nome>?", com a chamada que a intenção `chamar-skill-pelo-nome` dá para este harness.
+- O usuário: feche com uma sugestão só, "salvei a sua identidade em `<caminho>`. Agora, quando eu escrever um post, ele já sai com a sua cara. Quer testar com <a criar-post chamada pelo nome>?", com a chamada que a intenção `chamar-skill-pelo-nome` dá para este harness.
 
 ## Autoria dos posts
 

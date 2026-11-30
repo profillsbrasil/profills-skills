@@ -34,7 +34,7 @@ O plugin mudou de nome e as skills passaram a se chamar pelo que fazem. A pasta 
 |---|---|---|
 | plugin `profills-skills` | plugin `profills` | O pacote com as skills |
 | `profills-setup` | `preparar` | Instala, confere e atualiza tudo |
-| `profills-voz` | `voz` | Grava o que você vende e como você fala |
+| `profills-voz` | `identidade` | Grava a sua identidade: quem você é, o que vende, para quem e o seu jeito de falar e de escrever post |
 | `profills-radar` e `profills-garimpo` | `acompanhar` | A lista de empresas e a leitura dos posts delas, numa skill só |
 | `profills-boletim` | `pautas` | O que os concorrentes fizeram e 3 pautas de post |
 | `profills-post` | `criar-post` | Escreve as versões do post |
@@ -56,7 +56,7 @@ flowchart LR
   subgraph Agora["Agora: plugin profills"]
     porta["profills (porta de entrada)"]
     preparar["preparar"]
-    voz["voz"]
+    identidade["identidade"]
     acompanhar["acompanhar"]
     pautas["pautas"]
     criar["criar-post"]
@@ -64,7 +64,7 @@ flowchart LR
     prospectar["prospectar"]
   end
   setup --> preparar
-  vozA --> voz
+  vozA --> identidade
   radar --> acompanhar
   garimpo --> acompanhar
   boletim --> pautas
@@ -107,7 +107,7 @@ flowchart TD
     pautas --> criar["criar-post<br/>3 a 5 versões na sua voz"]
   end
   pautas -. "pede a coleta quando falta" .-> acompanhar
-  voz["voz<br/>o que você vende e como fala"] --> criar
+  identidade["identidade<br/>quem você é, o que vende e como fala"] --> criar
   acompanhar --> prospectar["prospectar<br/>quem comentou"]
 
   nav["navegador<br/>extensão no seu navegador logado"] --> acompanhar
@@ -127,7 +127,7 @@ flowchart LR
   raw --> banco[("indice.db<br/>banco local, refeito das coletas")]
   banco --> pautas["pautas"]
   pautas --> boletins["boletins/<br/>novidades e pautas"]
-  voz["voz"] --> vozmd["voz.md"]
+  identidade["identidade"] --> vozmd["voz.md"]
   boletins --> criar["criar-post"]
   vozmd --> criar
   perfil --> criar
@@ -270,7 +270,7 @@ A Parte A termina aqui. Não tente invocar as skills novas nesta conversa.
 
 #### B1. Confirme que as skills novas carregaram
 
-Você tem de enxergar as skills `preparar`, `acompanhar`, `pautas`, `criar-post`, `voz`, `navegador`, `prospectar` e `profills`. Se enxerga `profills-setup` ou `profills-post`, a troca não aconteceu: volte à Parte A. Se não enxerga nenhuma das duas listas, o programa não foi reaberto.
+Você tem de enxergar as skills `preparar`, `acompanhar`, `pautas`, `criar-post`, `identidade`, `navegador`, `prospectar` e `profills`. Se enxerga `profills-setup` ou `profills-post`, a troca não aconteceu: volte à Parte A. Se não enxerga nenhuma das duas listas, o programa não foi reaberto.
 
 Invoque a skill `preparar` com o pedido "atualizar". Ela mostra uma tabela de nove linhas com o que a máquina tem e o que falta.
 
@@ -320,12 +320,12 @@ A atualização do B2 converte o formato. Esta revisão cuida do que ela não co
 | 2 | A lista de empresas está legível | A `preparar` rodou a conferência da lista e ela voltou sem problema | Peça à `acompanhar` para corrigir a empresa apontada. |
 | 3 | Cada empresa tem o Instagram, quando ela tem um | Em `refs/INDEX.md`, o campo `instagram` de cada linha; `—` quer dizer vazio | Peça à `acompanhar`: "atualiza os dados da <empresa>", uma por vez, ou "importa minha planilha de concorrentes" se a planilha tem a aba de canais. Sem isso, a coleta só lê o LinkedIn dessa empresa. |
 | 4 | As coletas estão na pasta da rede | Existe `catalog/raw/linkedin/` e não sobra pasta de empresa direto em `catalog/raw/` | Rode a `preparar` de novo: ela termina o que faltou. |
-| 5 | A voz existe e está completa | `voz.md` tem a linha `Quem escreve os posts:` e as seções `Palavras banidas`, `Termos permitidos` e `Isso não sou eu` | Peça à `voz`: "atualiza meu arquivo de voz". Sem `voz.md`, peça "cria meu arquivo de voz". |
+| 5 | A identidade existe e está completa | `voz.md`, o arquivo da identidade, tem a linha `Quem escreve os posts:` e as seções `Palavras banidas`, `Termos permitidos` e `Isso não sou eu` | Peça à `identidade`: "atualiza a minha identidade". Sem `voz.md`, peça "cria a minha identidade". |
 | 6 | Os perfis das empresas são do modelo novo | `catalog/<empresa>.md` tem um bloco de números por rede | Não corrija à mão. A próxima coleta da empresa regrava o perfil. |
 | 7 | Sobrou a pasta do picker | Existe `.picker/` na pasta de dados | É resto do comparador antigo e nada mais a lê. Pergunte e, com o sim, apague só essa pasta. |
 | 8 | Os rascunhos antigos | Arquivos em `drafts/` sem a linha `Rede:` | Nada a fazer: rascunho sem rede vale como LinkedIn. |
-| 9 | As notas da equipe citam nome antigo | No fim do `AGENTS.md`, em "Notas da equipe", procure `profills-` | Nota não se apaga nem se reescreve. Acrescente uma linha nova: `- <data>: as skills mudaram de nome: setup virou preparar, radar e garimpo viraram acompanhar, boletim virou pautas, post virou criar-post.` |
-| 10 | Atalho ou anotação da pessoa com o comando antigo | Pergunte se ela guarda em algum lugar `/profills-post`, `/profills-setup` e parecidos | Diga os nomes novos: `/criar-post`, `/preparar`, `/pautas`, `/acompanhar`, `/voz`. |
+| 9 | As notas da equipe citam nome antigo | No fim do `AGENTS.md`, em "Notas da equipe", procure `profills-` | Nota não se apaga nem se reescreve. Acrescente uma linha nova: `- <data>: as skills mudaram de nome: setup virou preparar, radar e garimpo viraram acompanhar, boletim virou pautas, post virou criar-post, voz virou identidade.` |
+| 10 | Atalho ou anotação da pessoa com o comando antigo | Pergunte se ela guarda em algum lugar `/profills-post`, `/profills-setup`, `/voz` e parecidos | Diga os nomes novos: `/criar-post`, `/preparar`, `/pautas`, `/acompanhar`, `/identidade`. O `/profills-voz` e o `/voz` viraram `/identidade`. |
 | 11 | A seleção da rodada é antiga | `selection.md` existe e as linhas não dizem a rede | Nada a apagar. A próxima rodada da `pautas` ou da `acompanhar` monta uma nova. |
 | 12 | A pasta é um repositório git | Existe `.git` na pasta de dados | O `.gitignore` tem de listar `indice.db` e `prospeccao/`. A `preparar` já escreve os dois; se faltar, rode-a de novo. Os relatórios de prospecção trazem dados de pessoas e nunca entram no git. |
 | 13 | O revisor de texto está em dia | A linha `humanize-pt-br` da tabela da `preparar` | A `preparar` atualiza. |

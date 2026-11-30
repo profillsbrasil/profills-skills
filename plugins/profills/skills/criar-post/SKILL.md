@@ -5,7 +5,7 @@ description: >-
   inspirados no catálogo das empresas que ele acompanha.
   Use para "gera um post sobre X", "escreve inspirado no que a Y postou",
   "ideias de post sobre [tema]", "transforma o catálogo em posts". Não use
-  para catalogar (acompanhar) nem para criar a voz (voz).
+  para catalogar (acompanhar) nem para criar a identidade (identidade).
 metadata:
   version: 0.1.0
   author: othavio
@@ -88,10 +88,10 @@ Concluído quando o tema cabe numa frase, a rede (ou as duas) está dita, a refe
 ### 2. Reúna os três insumos
 
 1. O catálogo. Leia `DADOS/catalog/<slug>.md` e o `DADOS/catalog/raw/<rede>/<conta>/<AAAA-MM-DD>/posts.json` da empresa que inspira (no LinkedIn a conta é o slug; no Instagram, o handle da linha dela no índice). De lá vêm os hooks, formatos e ângulos que engajaram e o % de hooks que cabem no corte. Sem o `<slug>.md`, abra o `meta.json` da coleta: o campo `status` (`sem_posts`, `pagina_nao_gerenciada`, `erro_navegacao`) diz por quê. Conte a razão ao usuário em uma frase, ofereça rodar a `acompanhar` e siga só com o tema.
-2. A voz do usuário. Leia `DADOS/voz.md`: identidade, voz, provas, palavras banidas. É a voz que faz o rascunho soar como ele, e não como a empresa de referência. Sem esse arquivo, invoque a skill `voz` (intenção `invocar-skill`) e espere ela gravar o `voz.md` antes de seguir; ela monta o arquivo com o usuário em ~10 minutos, a partir de material real dele. O rascunho só nasce com a voz gravada. Se ele disser que agora não tem tempo, explique em uma frase que sem a voz o post sai genérico, com a cara da empresa de referência em vez da dele, e pare sem gerar rascunho, com uma sugestão: rodar a `voz` quando ele tiver os 10 minutos.
+2. A identidade do usuário. Leia `DADOS/voz.md`: identidade, voz, provas, palavras banidas. É esse arquivo que faz o rascunho soar como ele, e não como a empresa de referência. Sem esse arquivo, invoque a skill `identidade` (intenção `invocar-skill`) e espere ela gravar o `voz.md` antes de seguir; ela monta o arquivo com o usuário em ~10 minutos, a partir de material real dele. O rascunho só nasce com a identidade gravada. Se ele disser que agora não tem tempo, explique em uma frase que sem a identidade o post sai genérico, com a cara da empresa de referência em vez da dele, e pare sem gerar rascunho, com uma sugestão: rodar a `identidade` quando ele tiver os 10 minutos.
 3. O que não copiar. Leia a seção `## Do Not Copy` do dossiê da empresa em `DADOS/refs/<slug>.md`. Seção vazia, ou ainda com o comentário de placeholder, quer dizer "nunca perguntado". Nesse caso, pergunte com opções (intenção `perguntar`) "tem algo da <empresa> que você não quer imitar?", com opções concretas tiradas dos posts dela ("o tom institucional", "os posts de vaga", "o excesso de emoji", "nada a evitar"). Grave a resposta no dossiê, no lugar do comentário, antes de gerar.
 
-Concluído quando os três estão em contexto, cada um lido do disco ou com a ausência resolvida pelo caminho acima. A voz só se resolve com o `DADOS/voz.md` gravado pela `voz`; sem ele, a run termina neste passo, sem nada em `DADOS/drafts/`.
+Concluído quando os três estão em contexto, cada um lido do disco ou com a ausência resolvida pelo caminho acima. A identidade só se resolve com o `DADOS/voz.md` gravado pela `identidade`; sem ele, a run termina neste passo, sem nada em `DADOS/drafts/`.
 
 ### 3. Colete a matéria-prima
 
