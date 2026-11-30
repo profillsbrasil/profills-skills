@@ -1,0 +1,45 @@
+{
+  "data": "2026-08-24",
+  "origens": [
+    { "id": "a", "rede": "linkedin", "tipo": "proprio", "conta": "Seu perfil", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7360000000000000001/", "dia": "2026-08-20", "lidos": 9 },
+    { "id": "b", "rede": "linkedin", "tipo": "concorrente", "conta": "Alfa Envase", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7360000000000000002/", "dia": "2026-08-19", "lidos": 14 },
+    { "id": "c", "rede": "instagram", "tipo": "concorrente", "conta": "Beta Rótulos", "url": "https://www.instagram.com/p/AbCdEfGhIjK/", "dia": "2026-08-21", "lidos": 15 }
+  ],
+  "pessoas": [
+    {
+      "nome": "Ana Fictícia", "rede": "linkedin", "perfil": "https://www.linkedin.com/in/ana-ficticia-exemplo/",
+      "titulo": "Coordenadora de produção na Delta Alimentos", "grau": "2º", "origens": ["b"],
+      "comentarios": ["https://www.linkedin.com/feed/update/urn:li:ugcPost:7360000000000000102/?commentUrn=urn%3Ali%3Acomment%3A%28ugcPost%3A7360000000000000102%2C7360000000000000201%29"],
+      "dia": "2026-08-20", "interesse": "quente",
+      "motivo": "Perguntou o prazo de entrega de uma envasadora para a fábrica dela em Goiás.",
+      "abertura": "Oi, Ana! Vi sua pergunta sobre prazo de entrega no post da Alfa Envase. A gente entrega em Goiás em seis semanas; posso te mandar os detalhes por aqui?",
+      "contatos": [{ "tipo": "site", "valor": "https://www.delta-alimentos-exemplo.com.br", "fonte": "perfil_linkedin" }]
+    },
+    {
+      "nome": "Bruno Teste", "rede": "linkedin", "perfil": "https://www.linkedin.com/in/bruno-teste-exemplo/",
+      "titulo": "Gerente de manutenção na Gama Laticínios", "grau": "3º+", "origens": ["a", "b"],
+      "comentarios": [], "dia": "2026-08-21", "interesse": "morno",
+      "motivo": "Comentou nos dois posts sobre custo de manutenção, sem dizer que está comprando.",
+      "abertura": "Bruno, vi seus comentários sobre manutenção de envasadora. Tem um material curto sobre custo por hora parada que pode te servir; quer?"
+    },
+    {
+      "nome": "carla.exemplo", "rede": "instagram", "perfil": "https://www.instagram.com/carla.exemplo/",
+      "origens": ["c"], "comentarios": ["https://www.instagram.com/p/AbCdEfGhIjK/c/18000000000000001/"],
+      "dia": "2026-08-22", "interesse": "frio",
+      "motivo": "Elogiou a máquina e marcou um colega, sem sinal de compra.",
+      "abertura": "Oi, Carla! Obrigado pelo comentário no post da Beta. Se um dia precisar de envase na sua linha, me chama."
+    },
+    {
+      "nome": "Epsilon Bebidas", "rede": "instagram", "perfil": "https://www.instagram.com/epsilon.bebidas.exemplo/", "empresa": true,
+      "origens": ["c"], "comentarios": ["https://www.instagram.com/p/AbCdEfGhIjK/c/18000000000000002/"],
+      "dia": "2026-08-22", "interesse": "quente",
+      "motivo": "A conta da empresa perguntou se a rotuladora atende garrafa de 2 litros.",
+      "abertura": "Olá, pessoal da Epsilon! Vi a pergunta sobre garrafa de 2 litros. A nossa linha atende; posso mandar a ficha técnica por mensagem?",
+      "contatos": [
+        { "tipo": "link_bio", "valor": "https://epsilon-bebidas-exemplo.com.br", "fonte": "bio_instagram" },
+        { "tipo": "email", "valor": "contato@epsilon-bebidas-exemplo.com.br", "fonte": "botao_contato_instagram" }
+      ]
+    }
+  ],
+  "fora": { "autor_do_post": 2, "voce": 1, "suprimido": 1, "funcionario": 3, "so_reacao": 11, "sensivel": 1 }
+}

@@ -57,6 +57,7 @@ A `preparar` confere o que falta, instala a `humanize-pt-br`, cria a pasta de da
 | `acompanhar` | Guarda a lista de empresas que você acompanha, importa sua planilha de concorrentes e escolhe as empresas e as redes de cada rodada pela prioridade, dentro de um limite de páginas que protege a sua conta (12 empresas só com LinkedIn, menos quando elas têm Instagram). Depois lê os posts recentes de cada empresa da rodada no seu navegador, no LinkedIn e no Instagram, e mostra os números de cada rede separados. Post em outro idioma ganha um resumo em português. |
 | `navegador` | Deixa o seu navegador, com a extensão do assistente, pronto antes de abrir qualquer página, e guia a instalação da extensão quando falta. |
 | `pautas` | Responde "o que os concorrentes fizeram?": o que cada empresa postou de novo, quem ficou sem leitura e por quê, e 3 pautas de post. |
+| `prospectar` | Responde "quem comentou?": lê os comentários dos seus posts e dos posts dos concorrentes que você acompanha, no LinkedIn e no Instagram, e abre no seu navegador um relatório com cada pessoa, o link do perfil, o quanto ela parece interessada e uma sugestão de como puxar conversa, para você copiar. Só lê: quem manda a mensagem é você, pela própria rede. O relatório fica só no seu computador, sem o texto dos comentários, e quem pedir para não ser contatado sai da lista para sempre. |
 | `criar-post` | Escreve de 3 a 5 versões de post na sua voz, para o LinkedIn, para o Instagram ou para os dois, e abre no seu navegador uma página com cada versão do jeito que ela aparece no feed. Você copia a que quiser e diz a letra no chat. Post curto vale: só o limite da rede conta. |
 
 ### O caminho comum
@@ -70,9 +71,11 @@ No Claude Code você chama uma skill com `/` (`/voz`); no Codex, com `$` (`$voz`
 
 Os passos 3 e 4 juntos são a rotina da semana: peça "minha rotina de conteúdo da semana" à `profills`, e ela faz os dois em sequência.
 
+Para achar com quem conversar, peça "quem comentou no meu último post?" ou "quem comentou nos posts da Alfa?". A `prospectar` confirma os posts com você, lê os comentários no seu navegador e abre o relatório. Telefone que apareça num perfil não é para WhatsApp frio: a abordagem é pela própria rede, uma pessoa por vez.
+
 ### Abra o assistente dentro da pasta de dados
 
-A pasta `Profills LinkedIn`, na sua pasta pessoal, guarda a lista de empresas, as coletas, os boletins, os rascunhos e a sua voz. Dentro dela fica um `AGENTS.md` que as skills mantêm em dia, com o papel de cada skill e o estado da pasta, e um `CLAUDE.md` de uma linha que faz o Claude Code ler o mesmo arquivo. Abra o assistente dentro dessa pasta e ele começa a conversa já sabendo o fluxo.
+A pasta `Profills LinkedIn`, na sua pasta pessoal, guarda a lista de empresas, as coletas, os boletins, os rascunhos, a sua voz e os relatórios de prospecção (estes só no seu computador). Dentro dela fica um `AGENTS.md` que as skills mantêm em dia, com o papel de cada skill e o estado da pasta, e um `CLAUDE.md` de uma linha que faz o Claude Code ler o mesmo arquivo. Abra o assistente dentro dessa pasta e ele começa a conversa já sabendo o fluxo.
 
 No Claude Code, no Linux ou Mac:
 

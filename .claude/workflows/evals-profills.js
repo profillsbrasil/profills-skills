@@ -1,7 +1,7 @@
 export const meta = {
   name: 'evals-profills',
   description: 'Roda os evals das skills profills (versão atual × baseline git) em sandbox, nota por asserção e agrega o benchmark',
-  whenToUse: 'Depois de mudar uma skill do plugin profills: Workflow({name: "evals-profills", args: {skills: ["criar-post"], baseline: "main", iteration: 2}}). Sem args roda as 7 contra main.',
+  whenToUse: 'Depois de mudar uma skill do plugin profills: Workflow({name: "evals-profills", args: {skills: ["criar-post"], baseline: "main", iteration: 2}}). Sem args roda as 8 contra main.',
   phases: [
     { title: 'Preparar', detail: 'plano a partir dos evals.json, snapshot do baseline, sandbox por run' },
     { title: 'Rodar', detail: 'skill atual × baseline, Sonnet, sandbox isolado' },
@@ -14,7 +14,7 @@ export const meta = {
 const REPO = '/home/othavio/Work/profills-skills'
 const SKILLS = REPO + '/plugins/profills/skills'
 const EVALS = REPO + '/evals'
-const TODAS = ['profills', 'acompanhar', 'criar-post', 'voz', 'navegador', 'preparar', 'pautas']
+const TODAS = ['profills', 'acompanhar', 'criar-post', 'voz', 'navegador', 'preparar', 'pautas', 'prospectar']
 const skills = (args && args.skills && args.skills.length) ? args.skills : TODAS
 const baseline = (args && args.baseline) || 'main'
 const iteration = (args && args.iteration) || 1

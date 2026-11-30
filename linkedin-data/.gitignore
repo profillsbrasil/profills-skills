@@ -22,3 +22,6 @@ selection.md
 indice.db
 indice.db-wal
 indice.db-shm
+
+# Prospecção (skill prospectar): dado de pessoas, só nesta máquina, nunca no git
+prospeccao/

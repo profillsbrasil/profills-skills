@@ -15,7 +15,7 @@ A ferramenta de shell depende do sistema e do harness (a seção Shell do adapta
 | Versão da pasta? | `cat "<DADOS>/.profills.json"` (erro = versão 1) | `Get-Content "<DADOS>\.profills.json"` (erro = versão 1) |
 | `voz.md` existe? | `test -f "<DADOS>/voz.md"` | `Test-Path "<DADOS>\voz.md"` |
 | Criar `DADOS` | `mkdir -p "<DADOS>/refs" "<DADOS>/catalog/raw/linkedin" "<DADOS>/drafts" "<DADOS>/boletins"` | `New-Item -ItemType Directory -Force "<DADOS>\refs","<DADOS>\catalog\raw\linkedin","<DADOS>\drafts","<DADOS>\boletins"` |
-| Marcar pasta nova como versão 4 | `printf '{"versao_dados": 4, "atualizado_em": "%s"}\n' "$(date +%F)" > "<DADOS>/.profills.json"` | `Set-Content -Path "<DADOS>\.profills.json" -Value ('{"versao_dados": 4, "atualizado_em": "' + (Get-Date -Format yyyy-MM-dd) + '"}')` |
+| Marcar pasta nova como versão 5 | `printf '{"versao_dados": 5, "atualizado_em": "%s"}\n' "$(date +%F)" > "<DADOS>/.profills.json"` | `Set-Content -Path "<DADOS>\.profills.json" -Value ('{"versao_dados": 5, "atualizado_em": "' + (Get-Date -Format yyyy-MM-dd) + '"}')` |
 
 O marcador vale só para pasta **criada agora**, vazia. Pasta que já existia passa pelo `scripts/migrar.js` (passo 4 do `SKILL.md`), que converte o que precisa e grava o marcador por último.
 
@@ -39,9 +39,12 @@ selection.md
 indice.db
 indice.db-wal
 indice.db-shm
+
+# Prospecção (skill prospectar): dado de pessoas, só nesta máquina, nunca no git
+prospeccao/
 ```
 
-Versionados de propósito: `refs/`, `catalog/*.md`, `catalog/raw/**/*.json`, `drafts/`, `voz.md`, `AGENTS.md`, `CLAUDE.md` e `.profills.json`. Ignorado de verdade quando `git check-ignore linkedin-data/selection.md linkedin-data/indice.db` responde os dois caminhos. Fora do repo-fonte (`~/Profills LinkedIn/`) não há git — nada a ignorar.
+Versionados de propósito: `refs/`, `catalog/*.md`, `catalog/raw/**/*.json`, `drafts/`, `voz.md`, `AGENTS.md`, `CLAUDE.md` e `.profills.json`. Ignorado de verdade quando `git check-ignore linkedin-data/selection.md linkedin-data/indice.db linkedin-data/prospeccao/x` responde os três caminhos. Fora do repo-fonte (`~/Profills LinkedIn/`) não há git — nada a ignorar.
 
 ## cmd.exe
 

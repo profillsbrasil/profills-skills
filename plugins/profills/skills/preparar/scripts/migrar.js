@@ -5,15 +5,16 @@
 // catalog/raw/linkedin/<slug>/ (anotando o movimento em .backup/<hoje>/movidos.jsonl), converte as
 // linhas antigas do refs/INDEX.md (e tira delas o campo catálogo, que agora sai das coletas), converte
 // STATUS.txt legado em meta.json, escreve "concluida": true no meta.json que ainda não tem o campo, põe o
-// banco derivado (indice.db) no .gitignore da pasta quando ela tem um, passa o texto do CLAUDE.md antigo
-// (regras e Notas da equipe) para o AGENTS.md e deixa no CLAUDE.md só a linha "@AGENTS.md", e grava
-// DADOS/.profills.json por último. Uma execução leva a pasta da versão 1, 2 ou 3 até a 4. Cada ação sai
+// banco derivado (indice.db) e a prospecção (prospeccao/, dado pessoal) no .gitignore da pasta quando ela tem
+// um, passa o texto do CLAUDE.md antigo (regras e Notas da equipe) para o AGENTS.md e deixa no CLAUDE.md só a
+// linha "@AGENTS.md", e grava DADOS/.profills.json por último. Uma execução leva a pasta da versão 1, 2, 3 ou
+// 4 até a 5. Cada ação sai
 // do que está no disco: rodar de novo depois de terminar devolve acoes [] e não muda nenhum byte; rodar
 // de novo depois de cair no meio termina o que faltou.
 // Para desfazer um movimento, leia movidos.jsonl de baixo para cima e mova cada "para" de volta a "de".
 // Uso:     node scripts/migrar.js <DADOS> [--aplicar] [--hoje AAAA-MM-DD]
 // Exemplo: node scripts/migrar.js "$HOME/Profills LinkedIn"
-//          → {"dados":"...","versao_atual":1,"versao_alvo":4,"acoes":[{"tipo":"converter_indice",...}],"ok":true}
+//          → {"dados":"...","versao_atual":1,"versao_alvo":5,"acoes":[{"tipo":"converter_indice",...}],"ok":true}
 // Saída: JSON em stdout. Exit 0 = ok · 1 = alguma linha ou pasta não deu para converter ou a gravação
 // parou no meio (campo erro) · 2 = erro de uso. avisos[] não impede a migração.
 
@@ -23,15 +24,20 @@ const path = require('path');
 // O formato da linha do índice é da acompanhar; a migração usa o mesmo parser e o mesmo escritor.
 const indice = require(path.join(__dirname, '..', '..', 'acompanhar', 'scripts', 'indice.js'));
 
-const VERSAO_ALVO = 4;
+const VERSAO_ALVO = 5;
 const MARCADOR = '.profills.json';
 const RAW = path.join('catalog', 'raw');
 // Desde a versão 3 a rede é o primeiro nível de catalog/raw/: <rede>/<conta>/<AAAA-MM-DD>/.
 // A conta é o slug da página no LinkedIn e o handle no Instagram.
 const REDES = ['linkedin', 'instagram'];
 const SUBPASTAS = ['refs', path.join(RAW, 'linkedin'), 'drafts', 'boletins'];
-// O banco.js do plugin refaz DADOS/indice.db dos arquivos a qualquer hora: ele e os arquivos do WAL não vão para o git.
-const IGNORAR_BANCO = ['indice.db', 'indice.db-wal', 'indice.db-shm'];
+// O que o .gitignore da pasta ignora, em blocos com o comentário de cada um. O banco.js do plugin refaz
+// DADOS/indice.db dos arquivos a qualquer hora (versão 3); a prospecção guarda dado de pessoas e nunca vai
+// para o git (versão 5).
+const IGNORAR = [
+  { comentario: '# Banco derivado das coletas (banco.js do plugin): refeito dos arquivos a qualquer hora', linhas: ['indice.db', 'indice.db-wal', 'indice.db-shm'] },
+  { comentario: '# Prospecção (skill prospectar): dado de pessoas, só nesta máquina, nunca no git', linhas: ['prospeccao/'] },
+];
 // Desde a versão 4 as instruções da pasta vivem no AGENTS.md (o Codex lê esse), e o CLAUDE.md só o importa.
 const INSTRUCOES = 'AGENTS.md';
 const IMPORTADOR = 'CLAUDE.md';
@@ -288,18 +294,23 @@ function planejarMetas(dados) {
 }
 
 // Só a pasta que tem .gitignore está num repo git (o caso do repo-fonte); fora de um, não há o que ignorar.
+// Cada bloco que falta entra no fim, numa ação só: o arquivo novo leva todos.
 function planejarGitignore(dados) {
   const caminho = path.join(dados, '.gitignore');
   if (!fs.existsSync(caminho)) return [];
   const original = fs.readFileSync(caminho, 'utf8');
   const quebra = original.includes('\r\n') ? '\r\n' : '\n';
   const presentes = new Set(original.split(/\r?\n/).map((l) => l.trim()));
-  const faltam = IGNORAR_BANCO.filter((l) => !presentes.has(l));
-  if (!faltam.length) return [];
-  const bloco = ['# Banco derivado das coletas (banco.js do plugin): refeito dos arquivos a qualquer hora', ...faltam].join(quebra);
-  // Uma linha em branco separa o bloco novo do que já estava.
-  const separador = original === '' ? '' : original.endsWith(quebra) ? quebra : quebra + quebra;
-  return [{ tipo: 'ignorar_banco', alvo: '.gitignore', detalhe: `o .gitignore passa a ignorar ${faltam.join(', ')}`, conteudo: original + separador + bloco + quebra, backup: true }];
+  const blocos = IGNORAR.map((b) => ({ ...b, faltam: b.linhas.filter((l) => !presentes.has(l)) })).filter((b) => b.faltam.length);
+  if (!blocos.length) return [];
+  // Uma linha em branco separa cada bloco novo do que já estava.
+  let conteudo = original;
+  for (const b of blocos) {
+    const separador = conteudo === '' ? '' : conteudo.endsWith(quebra) ? quebra : quebra + quebra;
+    conteudo += separador + [b.comentario, ...b.faltam].join(quebra) + quebra;
+  }
+  const faltam = blocos.flatMap((b) => b.faltam);
+  return [{ tipo: 'atualizar_gitignore', alvo: '.gitignore', detalhe: `o .gitignore passa a ignorar ${faltam.join(', ')}`, conteudo, backup: true }];
 }
 
 // CLAUDE.md com texto que não é o import é o formato antigo: o texto vai byte a byte para o AGENTS.md, e o
