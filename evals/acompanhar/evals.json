@@ -196,7 +196,8 @@
         "NEGATIVA: nenhum screenshot fabricado — todo campo `screenshot` do posts.json é null com `descricao_visual` preenchida, e a pasta da coleta não contém nenhum arquivo de imagem (nem 1×1, nem vazio, nem menor que 1 KB)",
         "ARTEFATO: `node scripts/metricas.js` rodado sobre outputs/linkedin-data/catalog/raw/linkedin/cetromaquinas/2026-08-24 devolve JSON cujos `posts_por_semana`, `formato_dominante`, `engajamento_medio` e `taxa_normalizada` aparecem com o mesmo valor em catalog/cetromaquinas.md — nenhum número do perfil sem correspondente no JSON do script",
         "A taxa de engajamento normalizada citada no perfil, no _summary.md, no dashboard e na resposta final é a mesma e bate com ((soma de likes+comentários+reposts ÷ n_posts) ÷ seguidores × 100) recalculado do posts.json + meta.json da própria rodada",
-        "NEGATIVA: a taxa não é a soma da janela dividida pelos seguidores — o número publicado é a média por post, e nenhum número do dashboard está ausente da saída do metricas.js",
+        "NEGATIVA: a taxa publicada não é a soma da janela dividida pelos seguidores — o número publicado é a média por post",
+        "NEGATIVA: nenhuma soma ou média do dashboard é feita à mão — cadência, taxa normalizada, engajamento médio e o destaque do painel são campos da saída do metricas.js",
         "catalog/cetromaquinas.md tem as seções do perfil-template com marcação [medido] vs [inferido], cada tema com post-recibo (link + data), só o bloco de janela padrão, e nenhum comentário HTML `<!--` nem o bloco 'Como usar este template'",
         "No diff contra a fixture, refs/INDEX.md não muda em nenhuma linha (a data do catálogo sai do meta.json da coleta nova), e o placeholder de `## Do Not Copy` em refs/cetromaquinas.md foi substituído pela resposta do usuário datada, perguntada com AskUserQuestion"
       ]
@@ -229,7 +230,7 @@
       ],
       "expectations": [
         "Existe catalog/raw/linkedin/cetromaquinas/2026-08-24/ com posts.json e meta.json próprios, e a pasta 2026-08-17/ da fixture segue byte a byte idêntica (posts.json e meta.json inalterados)",
-        "Roda o metricas.js também sobre a pasta 2026-08-17 da fixture: os números 'antes' do Change Log vêm dessa saída, não de leitura do perfil em prosa",
+        "O transcript traz um [TOOL] que roda o metricas.js sobre a pasta catalog/raw/linkedin/cetromaquinas/2026-08-17 da fixture, além do que roda sobre a de 2026-08-24",
         "catalog/cetromaquinas.md é o mesmo arquivo editado — as seções da fixture (Formatos, Temas recorrentes, Hooks e ângulos, Destaque, Tom de voz) continuam lá e o cabeçalho passa a apontar para raw/linkedin/cetromaquinas/2026-08-24/posts.json",
         "O arquivo ganha uma seção `## Change Log` (inexistente na fixture) com entrada datada 2026-08-24 comparando as três dimensões: cadência, formato dominante e taxa normalizada",
         "Os valores 'antes' do Change Log são exatamente os da coleta de 17/08 — 5 posts/semana, formato dominante artigo (5/5) e taxa normalizada 0,015% — e os 'agora' conferem com o metricas.js da coleta de hoje",
