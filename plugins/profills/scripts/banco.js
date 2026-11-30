@@ -24,7 +24,7 @@ const { numeroBr, analisaEngajamento } = require(path.join(__dirname, '..', 'ski
 
 const ARQUIVO = 'indice.db';
 // Mudou o schema abaixo: suba a versão. O banco de versão diferente é refeito na próxima chamada.
-const VERSAO_SCHEMA = '2';
+const VERSAO_SCHEMA = '3';
 const LIMITE_PADRAO = 200;
 // Outra sessão gravando segura o banco por alguns ms; sem espera, a segunda daria "database is locked".
 const ESPERA_MS = 10000;
@@ -59,14 +59,17 @@ CREATE TABLE conta (
   handle TEXT NOT NULL,
   UNIQUE (rede, handle)
 );
--- Uma pasta de data. concluida: 1 ou 0 pelo meta.json, null sem meta.json legível (a coleta de 2026-07).
--- catalogo: 1 quando a coleta vira catálogo, pela regra do coleta.js.
+-- Uma pasta de data. tem_meta: 1 quando a pasta tem meta.json, legível ou não. concluida: 1 ou 0 pelo
+-- meta.json, null sem meta.json legível (a coleta de 2026-07). catalogo: 1 quando a coleta vira catálogo,
+-- pela regra do coleta.js. posts: a lista do posts.json como a coleta gravou (JSON), com repetidos e posts
+-- sem chave, para quem precisa do retrato exato da coleta, como o boletim; null sem lista legível.
 CREATE TABLE coleta (
   id INTEGER PRIMARY KEY,
   conta_id INTEGER NOT NULL REFERENCES conta (id),
   data TEXT NOT NULL,
   pasta TEXT NOT NULL,
   status TEXT,
+  tem_meta INTEGER NOT NULL,
   concluida INTEGER,
   catalogo INTEGER NOT NULL,
   seguidores INTEGER,
@@ -74,6 +77,7 @@ CREATE TABLE coleta (
   janela_dias INTEGER,
   nota TEXT,
   erro TEXT,
+  posts TEXT,
   UNIQUE (conta_id, data)
 );
 -- Um post, uma vez por conta, com os campos da coleta mais nova que o viu. id_externo é o post_id, ou a
@@ -296,8 +300,8 @@ function preparar(db) {
     conta: p(`INSERT INTO conta (rede, handle) VALUES (?, ?)
       ON CONFLICT (rede, handle) DO UPDATE SET handle = excluded.handle RETURNING id`),
     contaDe: p('SELECT id FROM conta WHERE rede = ? AND handle = ?'),
-    coleta: p(`INSERT INTO coleta (conta_id, data, pasta, status, concluida, catalogo, seguidores, seguidores_arredondado, janela_dias, nota, erro)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`),
+    coleta: p(`INSERT INTO coleta (conta_id, data, pasta, status, tem_meta, concluida, catalogo, seguidores, seguidores_arredondado, janela_dias, nota, erro, posts)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`),
     post: p(`INSERT INTO post (conta_id, id_externo, url, data, idioma, resumo_pt, texto, formato, framework_carrossel, hook, hook_categoria,
         hook_cabe_no_corte, cta, hashtags, link_externo, artigo_titulo, angulo, gatilho_psicologico, tom, descricao_visual, screenshot)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -341,7 +345,10 @@ function gravarConta(q, conta, avisos) {
     const c = lerColeta(path.join(conta.pasta, data));
     const pasta = pastaRelativa('catalog', 'raw', conta.rede, conta.handle, data);
     const m = c.meta || {};
-    const coletaId = q.coleta.get(contaId, data, pasta, c.status, booleano(c.concluida), c.catalogo ? 1 : 0, inteiro(m.seguidores), booleano(m.seguidores_arredondado), inteiro(m.janela_dias), texto(m.nota), c.erro).id;
+    const coletaId = q.coleta.get(
+      contaId, data, pasta, c.status, c.tem_meta ? 1 : 0, booleano(c.concluida), c.catalogo ? 1 : 0, inteiro(m.seguidores), booleano(m.seguidores_arredondado),
+      inteiro(m.janela_dias), texto(m.nota), c.erro, c.posts ? JSON.stringify(c.posts) : null,
+    ).id;
     if (c.erro) avisos.push({ tipo: 'coleta_com_erro', pasta, detalhe: c.erro });
     const vistos = new Set();
     for (const p of c.posts || []) {
@@ -475,6 +482,15 @@ function consultar(DatabaseSync, dados, sql, limite) {
   return saida;
 }
 
+// Para outro script do plugin, que só lê com SQL próprio: atualiza o banco e devolve a conexão, que quem
+// chamou fecha. É conexão comum, e não a só de leitura do --consultar: fechada a última, o SQLite apaga
+// o -wal e o -shm, que a de só leitura deixaria na pasta. Quem chama confere antes o Node com nodeSuportado.
+function abrirAtualizado(dados) {
+  const DatabaseSync = carregarSqlite();
+  const { arquivo } = atualizar(DatabaseSync, dados);
+  return abrir(DatabaseSync, arquivo).db;
+}
+
 // ---------- argumentos ----------
 
 const USO = 'Uso: node scripts/banco.js <DADOS> [--checar | --refazer | --consultar "<SQL>" [--limite N]]';
@@ -527,6 +543,6 @@ function principal(argv) {
   return fim(atualizar(DatabaseSync, dados, { refazer: acao === 'refazer' }));
 }
 
-module.exports = { nodeSuportado, VERSAO_SCHEMA, ARQUIVO };
+module.exports = { nodeSuportado, abrirAtualizado, VERSAO_SCHEMA, ARQUIVO };
 
 if (require.main === module) principal(process.argv);

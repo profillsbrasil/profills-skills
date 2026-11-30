@@ -84,7 +84,7 @@ const linhasDe = (dados, sql) => consultar(dados, sql, '--limite', '100000').map
 const CONTEUDO = [
   'SELECT slug, nome, arquivo, id_linkedin, setor, pais, prioridade, linkedin, instagram, pesquisa, grupo, alerta FROM empresa ORDER BY slug',
   'SELECT c.rede, c.handle, e.slug FROM conta c LEFT JOIN empresa e ON e.id = c.empresa_id ORDER BY c.rede, c.handle',
-  'SELECT ct.rede, ct.handle, co.data, co.pasta, co.status, co.concluida, co.catalogo, co.seguidores, co.seguidores_arredondado, co.janela_dias, co.nota, co.erro FROM coleta co JOIN conta ct ON ct.id = co.conta_id ORDER BY 1, 2, 3',
+  'SELECT ct.rede, ct.handle, co.data, co.pasta, co.status, co.tem_meta, co.concluida, co.catalogo, co.seguidores, co.seguidores_arredondado, co.janela_dias, co.nota, co.erro, co.posts FROM coleta co JOIN conta ct ON ct.id = co.conta_id ORDER BY 1, 2, 3',
   'SELECT ct.rede, ct.handle, p.id_externo, p.url, p.data, p.idioma, p.resumo_pt, p.texto, p.formato, p.framework_carrossel, p.hook, p.hook_categoria, p.hook_cabe_no_corte, p.cta, p.hashtags, p.link_externo, p.artigo_titulo, p.angulo, p.gatilho_psicologico, p.tom, p.descricao_visual, p.screenshot FROM post p JOIN conta ct ON ct.id = p.conta_id ORDER BY 1, 2, 3',
   'SELECT ct.rede, ct.handle, p.id_externo, co.data, m.likes, m.comentarios, m.reposts, m.compartilhamentos, m.destaque_semana FROM metrica m JOIN post p ON p.id = m.post_id JOIN coleta co ON co.id = m.coleta_id JOIN conta ct ON ct.id = co.conta_id ORDER BY 1, 2, 3, 4',
 ];
@@ -117,6 +117,24 @@ caso('cada coleta guarda status, concluída e catálogo pela regra de coleta.js'
       ['linkedin', 'orfa', '2026-11-01', 'ok', 1, 1],
     ],
   );
+});
+
+caso('a coleta guarda se a pasta tem meta.json e a lista do posts.json como gravada, com repetidos e posts sem chave', () => {
+  const dados = montarDados();
+  const pasta = coletar(dados, 'linkedin', 'beta', '2026-11-08', { meta: { status: 'erro_navegacao', concluida: true } });
+  fs.writeFileSync(path.join(pasta, '..', '2026-11-01', 'meta.json'), '{ quebrado');
+  const linhas = linhasDe(dados, "SELECT co.data, co.tem_meta, co.concluida, co.erro IS NULL, co.posts FROM coleta co JOIN conta ct ON ct.id = co.conta_id WHERE ct.handle IN ('alfa', 'beta', 'orfa') AND ct.rede = 'linkedin' ORDER BY ct.handle, co.data");
+  assert.deepStrictEqual(linhas.map((l) => l.slice(0, 4)), [
+    ['2026-07-14', 0, null, 1],
+    ['2026-11-01', 1, 1, 1],
+    ['2026-11-05', 1, 0, 1],
+    ['2026-11-01', 1, null, 0],
+    ['2026-11-08', 1, 1, 1],
+    ['2026-11-01', 1, 1, 1],
+  ], 'meta.json ilegível tem meta e concluída desconhecida; erro de navegação sem posts.json não é erro de leitura');
+  assert.deepStrictEqual(JSON.parse(linhas[1][4]).map((p) => p.engajamento.likes), ['1,2 mil', 10], 'o engajamento como a coleta gravou');
+  assert.strictEqual(linhas[4][4], null, 'sem posts.json, sem lista');
+  assert.strictEqual(JSON.parse(linhas[5][4]).length, 3, 'o post sem chave fica na lista da coleta');
 });
 
 caso('o último catálogo de cada conta no banco é o mesmo da rodada do indice.js, nas duas redes', () => {
