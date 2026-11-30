@@ -1,7 +1,7 @@
 <!--
-Andaime do boletim. Ao gravar DADOS/boletins/AAAA-MM-DD.md: troque cada <campo> pelo valor do JSON do
-boletim.js, apague as seções de exemplo que não se aplicam e não deixe nenhum comentário HTML no arquivo.
-Cada número é de uma rede: diga qual e nunca some nem compare o LinkedIn com o Instagram.
+Andaime do boletim. Ao gravar DADOS/boletins/AAAA-MM-DD.md, troque cada <campo> pelo valor do JSON do
+boletim.js, apague as seções de exemplo que não se aplicam e tire todos os comentários HTML do arquivo.
+Cada número é de uma rede: diga qual, e mantenha o LinkedIn e o Instagram separados, sem soma nem comparação.
 -->
 # Boletim dos concorrentes — <DD/MM/AAAA>
 
