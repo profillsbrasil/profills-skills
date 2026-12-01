@@ -19,13 +19,21 @@ O plugin acompanha o que os concorrentes e as empresas de referência postam no 
 - O [**Browse**](https://opencode.ai/product/browse), do opencode, que deixa o assistente abrir e ler páginas no seu navegador, com o seu login, sem você passar senha. São duas peças: um programa pequeno no computador, que a `preparar` instala, e a extensão [**opencode browse**](https://chromewebstore.google.com/detail/opencode-browse/mfnicocicmmlkpjnaffgihfjhdgjkdjg) no **mesmo navegador em que o seu LinkedIn e o seu Instagram estão logados** (Chrome, Edge, Brave, Arc, Opera ou Vivaldi). O Browse é o mesmo no Claude Code e no Codex Desktop, não pede conta e só fala com o navegador deste computador.
 - O [Node.js](https://nodejs.org) 22.13 ou mais novo. A versão LTS do site serve.
 
-Se não souber se tem tudo, instale o plugin e rode a `preparar`. Ela confere cada item, guia a instalação do que falta, inclusive a do Browse, e testa o navegador abrindo o LinkedIn e lendo o título da página. O navegador só fica ✅ quando esse teste passa. Depois de instalar o Browse é preciso fechar e abrir o assistente uma vez.
+Você não precisa instalar nada disso à mão: o pedido da seção [Instalar](#instalar) cuida de tudo, menos do assistente em si. Se o plugin já está instalado, rode a `preparar`. Ela confere cada item, guia a instalação do que falta, inclusive a do Browse, e testa o navegador abrindo o LinkedIn e lendo o título da página. O navegador só fica ✅ quando esse teste passa. Depois de instalar o Browse é preciso fechar e abrir o assistente uma vez.
 
 Enquanto o assistente lê páginas, o navegador mostra no alto uma barra dizendo que o "browse" começou a depurar o navegador. Ela é esperada. As páginas abrem em segundo plano, num grupo de abas recolhido, e você pode continuar usando o navegador.
 
 ### Instalar
 
-Abra o terminal: no Windows, o **PowerShell**; no Linux ou no Mac, o terminal normal. No Windows, instale antes o [Git for Windows](https://git-scm.com/downloads/win), que os comandos usam para baixar as skills.
+O jeito mais fácil: abra o seu assistente (o Claude Code ou o app com a aba Codex) e cole este pedido.
+
+```
+Instale as skills da Profills seguindo https://raw.githubusercontent.com/profillsbrasil/profills-skills/main/docs/ATUALIZAR.md
+```
+
+Ele instala o plugin, confere o Node, instala o Browse e abre a página da extensão para você clicar em **Usar no Chrome**. Depois pede para você fechar e abrir o programa uma vez e colar um segundo pedido, que ele mesmo te dá. O que faltar no computador (Git, Node), ele instala ou te mostra onde clicar.
+
+Se preferir fazer à mão, abra o terminal: no Windows, o **PowerShell**; no Linux ou no Mac, o terminal normal. No Windows, instale antes o [Git for Windows](https://git-scm.com/downloads/win), que os comandos usam para baixar as skills.
 
 No **Claude Code**:
 
