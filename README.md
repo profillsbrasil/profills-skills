@@ -252,4 +252,11 @@ Para instalar, cole este pedido no seu agente, no Claude Code, no claude.ai, no 
 Instale o CRM da Profills seguindo https://raw.githubusercontent.com/profillsbrasil/crm-profills-mcp-docs/main/INSTALAR.md
 ```
 
-O agente instala o plugin e pede o seu login no CRM. A doc completa está em [profillsbrasil/crm-profills-mcp-docs](https://github.com/profillsbrasil/crm-profills-mcp-docs).
+O agente instala o plugin e pede o seu login no CRM. Cada vendedor entra com o próprio usuário do CRM. Se mais de uma pessoa usa a mesma conta do Claude, o plugin entra só no Claude Code de cada computador, porque o login feito pela conta valeria para todos:
+
+```
+claude plugin marketplace add https://github.com/profillsbrasil/profills-skills
+claude plugin install crm-profills@profills-skills
+```
+
+Depois, dentro do Claude Code, digite `/mcp`, escolha `plugin:crm-profills:crm-profills` e entre no CRM. A doc completa está em [profillsbrasil/crm-profills-mcp-docs](https://github.com/profillsbrasil/crm-profills-mcp-docs).
