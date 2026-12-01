@@ -1,4 +1,4 @@
-# Atualizar as skills da Profills para a versão 2
+# Atualizar as skills da Profills para a versão 3
 
 Este guia leva uma máquina que tem o plugin antigo (`profills-skills`, de antes de 30/11/2026) até o plugin novo (`profills`), atualiza a pasta de dados e confere o que sobrou do formato antigo. Ele serve também para uma máquina que nunca teve o plugin: nesse caso a Parte A só instala.
 
@@ -81,6 +81,7 @@ Além dos nomes:
 - **Post sem tamanho mínimo.** Só contam o limite da rede e o trecho que aparece antes do "ver mais".
 - **Prospecção.** A `prospectar` lê quem comentou e abre um relatório local com o link do perfil, o interesse de cada pessoa e uma sugestão de abertura. Ela só lê: a mensagem quem manda é você.
 - **Claude Code e Codex Desktop.** O mesmo plugin funciona nos dois.
+- **Navegador pelo Browse.** A partir da versão 3.0, quem abre e lê as páginas é o [Browse](https://opencode.ai/product/browse), do opencode, nos dois assistentes: um programa pequeno no computador e a extensão [opencode browse](https://chromewebstore.google.com/detail/opencode-browse/mfnicocicmmlkpjnaffgihfjhdgjkdjg) no navegador. Ele substitui a extensão Claude (Claude in Chrome) e a extensão ChatGPT, não pede conta e só fala com o navegador deste computador, então a página não abre mais "no outro PC".
 - **Pasta de dados na versão 5.** A `preparar` converte a pasta antiga e guarda uma cópia antes.
 - **Node 22.13 ou mais novo.** As contas das skills passaram a usar um banco local, que precisa dessa versão.
 
@@ -110,7 +111,7 @@ flowchart TD
   identidade["identidade<br/>quem você é, o que vende e como fala"] --> criar
   acompanhar --> prospectar["prospectar<br/>quem comentou"]
 
-  nav["navegador<br/>extensão no seu navegador logado"] --> acompanhar
+  nav["navegador<br/>Browse no seu navegador logado"] --> acompanhar
   nav --> prospectar
 
   criar --> pagina[["Página de variações<br/>você copia e posta à mão"]]
@@ -161,7 +162,8 @@ flowchart TD
   a3 --> a4["A4. Conferir o Node 22.13"]
   a3b --> a4
   a3c --> a4
-  a4 --> reabrir(["Fechar e abrir o programa<br/>e colar o pedido da Parte B"])
+  a4 --> a5["A5. Instalar o Browse<br/>programa, extensão e pareamento"]
+  a5 --> reabrir(["Fechar e abrir o programa<br/>e colar o pedido da Parte B"])
   reabrir --> b1["B1. preparar: a tabela<br/>do que tem e do que falta"]
   b1 --> b2["B2. Atualizar a pasta de dados<br/>com cópia de segurança"]
   b2 --> b3["B3. Testar o navegador"]
@@ -256,11 +258,32 @@ node --version
 
 As skills precisam da 22.13 ou mais nova. Com versão menor, ou sem Node, conduza a instalação da versão LTS de [nodejs.org](https://nodejs.org) por cima da atual e peça um terminal novo antes de conferir de novo. Se a pessoa preferir deixar para depois, avise que a Parte B instala isso antes de qualquer outra coisa.
 
-#### A5. Peça para reabrir
+#### A5. Instale o Browse
+
+O Browse é o que deixa as skills abrirem e lerem páginas no navegador da pessoa. Instale agora, antes de reabrir, para o programa reabrir já com ele. Precisa do Node do passo A4.
+
+1. Confira se já existe: `browse --version`. Se imprime uma versão, rode `browse status` e pule para o item 4 quando a linha da extensão diz conectada.
+2. Instale e registre no assistente em uso:
+
+   ```
+   npx -y @opencode/browse install -a claude
+   ```
+
+   No Codex, troque `claude` por `codex`. O comando copia o programa para a pasta pessoal, registra o servidor `browse` no assistente e abre no navegador padrão a página da extensão.
+3. Peça à pessoa para adicionar a extensão [opencode browse](https://chromewebstore.google.com/detail/opencode-browse/mfnicocicmmlkpjnaffgihfjhdgjkdjg) no navegador em que o LinkedIn e o Instagram dela estão logados (Chrome, Edge, Brave, Arc, Opera ou Vivaldi). Se a página abriu em outro navegador, ela copia o link e abre no certo. Com a extensão adicionada, o comando pareia sozinho. Se não parear, rode `browse pair`, que imprime um código de uso único e espera até 10 minutos: a pessoa abre as opções da extensão, clica em **Pair with a code**, digita o código e clica **Connect**.
+4. Confira com `browse status`: a extensão aparece conectada.
+
+Avise a pessoa de duas coisas: as páginas abrem em segundo plano, num grupo de abas recolhido, e o navegador mostra no alto uma barra dizendo que o "browse" começou a depurar o navegador. A barra é esperada, e **Cancelar** nela desliga a leitura.
+
+Se o Windows bloquear o programa ("Uma política de Controle de Aplicativos bloqueou este arquivo"), o Browse não roda nesse computador. Não desligue a proteção: siga a atualização sem o navegador e avise quem cuida do computador. A identidade e os posts funcionam sem ele; a coleta e a prospecção, não.
+
+A extensão Claude (Claude in Chrome) e a extensão ChatGPT não são mais usadas pelas skills. Podem ficar instaladas.
+
+#### A6. Peça para reabrir
 
 As skills novas só aparecem numa conversa nova. Diga à pessoa:
 
-> Troquei o pacote das skills da Profills pelo novo. Agora feche o programa, abra de novo e cole este pedido:
+> Troquei o pacote das skills da Profills pelo novo e instalei o Browse. Agora feche o programa, abra de novo e cole este pedido:
 >
 > `Continue a atualização da Profills pela Parte B de https://raw.githubusercontent.com/profillsbrasil/profills-skills/main/docs/ATUALIZAR.md`
 
@@ -301,14 +324,9 @@ Pronto quando a linha "Versão da pasta" da tabela está ✅.
 
 #### B3. Teste o navegador
 
-A `preparar` chama a `navegador`, que abre o LinkedIn numa aba, lê o título e fecha. A extensão é a do assistente em uso, instalada no navegador em que o LinkedIn e o Instagram da pessoa estão logados:
+A `preparar` chama a `navegador`, que confere o Browse, abre o LinkedIn numa aba em segundo plano, lê o título e fecha. A linha "Navegador (Browse)" só fica ✅ com o teste passando.
 
-| Assistente | Extensão |
-|---|---|
-| Claude Code | [Claude](https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn) |
-| Codex Desktop | [ChatGPT](https://chromewebstore.google.com/detail/chatgpt/hehggadaopoacecdllhhajmbjkdcmajg), ligada no app em Settings, na seção Computer Use |
-
-Quem trocou de assistente junto com a atualização precisa da extensão do assistente novo. A linha só fica ✅ com o teste passando.
+Se as ferramentas do Browse não aparecem nesta conversa, o passo A5 não foi feito ou o programa não foi reaberto depois dele. A `navegador` conduz a instalação e pede para reabrir mais uma vez. Se o LinkedIn abriu deslogado, a extensão está num navegador e o login em outro: instale e pareie a extensão no navegador certo.
 
 #### B4. Revise a pasta contra o padrão novo
 
@@ -353,7 +371,9 @@ Feche dizendo três coisas: que as skills estão na versão nova, onde ficou a c
 | A `preparar` diz que o Node é antigo | Versão abaixo da 22.13 | Instale a LTS de [nodejs.org](https://nodejs.org) por cima e abra um terminal novo. |
 | A atualização da pasta parou no meio | Arquivo aberto em outro programa, disco cheio ou falta de permissão | Feche o programa que segura o arquivo e rode a `preparar` de novo. Ela termina o que faltou e não repete o que já fez. |
 | A `preparar` aponta uma linha da lista que não consegue converter | A linha antiga está ambígua | Responda o setor, o país ou o endereço certo daquela empresa. Nada é gravado até a linha fechar. |
-| A extensão está instalada, mas o teste não lê a página | Extensão em outro navegador, desligada, ou o LinkedIn deslogado nele | Siga a `navegador`: ela diz qual dos três é e conduz. |
+| O Browse está instalado, mas o teste não lê a página | Extensão em outro navegador, desligada ou sem pareamento, navegador fechado, ou o LinkedIn deslogado nele | Rode `browse status` e siga a `navegador`: ela diz qual é e conduz. |
+| As ferramentas do Browse não aparecem na conversa | O programa foi instalado depois que a conversa começou | Feche e abra o assistente. |
+| O Windows bloqueia o `browse.exe` | Controle Inteligente de Aplicativos: o programa ainda não é assinado | O Browse não roda nesse computador. Não desligue a proteção; avise quem cuida do computador. |
 
 ## Como desfazer
 
@@ -361,6 +381,10 @@ A atualização da pasta guarda em `Profills LinkedIn/.backup/<data>/` uma cópi
 
 Voltar o plugin para o nome antigo não é possível: a versão antiga saiu do marketplace.
 
+Para tirar o Browse: `browse uninstall` no terminal, e depois remover a extensão opencode browse do navegador.
+
 ## O que este guia não verificou
 
 A sequência de troca da instalação antiga vem da documentação dos comandos e não foi rodada numa máquina com o plugin antigo instalado. Se um comando responder diferente do descrito, a tabela [Se algo travar](#se-algo-travar) cobre os casos conhecidos; o que não estiver nela, avise quem mantém o repositório.
+
+Do Browse, foram rodados numa máquina Linux, pelo Claude Code, o programa, o pareamento com o navegador e a leitura do LinkedIn e do Instagram. Não foram rodados o comando `npx -y @opencode/browse install`, a instalação no Windows e no Mac e o Browse dentro do Codex Desktop.

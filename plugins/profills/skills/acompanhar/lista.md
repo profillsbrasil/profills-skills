@@ -68,7 +68,7 @@ O JSON sai em stdout. Exit 0 é ok, 1 é alguma checagem falhando (leia `problem
 
 Para achar o site da empresa, a página dela no LinkedIn, o perfil no Instagram ou uma notícia, use a intenção `buscar-web`. Ela devolve o título, o trecho e o endereço de cada resultado, e muitas vezes isso já basta.
 
-Para abrir e ler uma página (o site da empresa, uma notícia, a página da empresa no LinkedIn), use sempre a extensão do navegador do comercial, nunca fetch:
+Para abrir e ler uma página (o site da empresa, uma notícia, a página da empresa no LinkedIn), use sempre o navegador do comercial, nunca fetch:
 
 1. Antes da primeira página da sessão, invoque a skill `navegador` (intenção `invocar-skill`) e espere o handoff dela, com o navegador e a aba prontos.
 2. Abra e leia cada página pelas intenções `abrir-pagina` e `ler-pagina`.
@@ -76,7 +76,7 @@ Para abrir e ler uma página (o site da empresa, uma notícia, a página da empr
 
 No LinkedIn e no Instagram, só leia: nada de seguir, curtir ou comentar. Abra só a página da empresa, e só quando a busca não trouxe o que falta.
 
-Se o navegador não ficar pronto (a extensão falta e o comercial não quer instalar agora), siga só com o que a busca mostrou e diga em uma frase o que ficou sem ler. O id fica `—`, e o que dependia da página fica `[a confirmar]` na ficha.
+Se o navegador não ficar pronto (ele não está instalado e o comercial não quer instalar agora), siga só com o que a busca mostrou e diga em uma frase o que ficou sem ler. O id fica `—`, e o que dependia da página fica `[a confirmar]` na ficha.
 
 ## Fluxo
 

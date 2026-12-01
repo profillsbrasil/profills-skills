@@ -2,7 +2,8 @@
 // checar-harness.js — confere que as skills falam por intenção e que os dois adaptadores cobrem cada uma
 // (Node >= 18, sem dependência).
 // As skills não citam ferramenta de um harness: escrevem "pergunte com opções (intenção `perguntar`)", e
-// docs/harness/claude-code.md e docs/harness/codex.md dizem o que a intenção é em cada um. Este script
+// docs/harness/claude-code.md e docs/harness/codex.md dizem o que a intenção é em cada um (as de navegação
+// apontam para docs/harness/browse.md, que vale para os dois). Este script
 // falha quando:
 //   - um .md de skill (o SKILL.md, outro .md na raiz da pasta, como os passos da acompanhar, ou um .md de
 //     references/, assets/ ou playbooks/) cita uma ferramenta ou um comando de um harness (tabela
@@ -19,7 +20,8 @@ const path = require('path');
 
 const ADAPTADORES = { 'claude-code': 'docs/harness/claude-code.md', codex: 'docs/harness/codex.md' };
 
-// Cada entrada é o nome de uma peça que só existe num harness. `padrao` acha a citação no texto.
+// Cada entrada é o nome de uma peça que só existe num harness, ou no Browse (o navegador dos dois).
+// `padrao` acha a citação no texto.
 const FERRAMENTAS = [
   { nome: 'AskUserQuestion', harness: 'claude-code', padrao: /\bAskUserQuestion\b/ },
   { nome: 'ToolSearch', harness: 'claude-code', padrao: /\bToolSearch\b/ },
@@ -45,6 +47,9 @@ const FERRAMENTAS = [
   { nome: 'node_repl', harness: 'codex', padrao: /\bnode_repl\b/ },
   { nome: 'exec_command / spawn_agent', harness: 'codex', padrao: /\b(exec_command|spawn_agent|wait_agent)\b/ },
   { nome: 'codex plugin', harness: 'codex', padrao: /\bcodex plugin\b/ },
+  // O Browse é o navegador dos dois harnesses, e a API dele mora em docs/harness/browse.md.
+  { nome: 'Browse (API do execute)', harness: 'browse', padrao: /\bpage\.(evaluate|goto|title|url|screenshot|keyboard|mouse|getByRole|waitForTimeout)\b|\b(snapshot|handoff)\(/ },
+  { nome: 'browse (comando)', harness: 'browse', padrao: /\bbrowse (install|status|pair|uninstall|update|mcp|execute|tabs)\b|@opencode\/browse/ },
 ];
 
 // A chamada de uma skill pelo nome muda entre os harnesses (`/criar-post` no Claude Code, `$criar-post` no

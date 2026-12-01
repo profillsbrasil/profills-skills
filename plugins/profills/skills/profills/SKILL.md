@@ -43,7 +43,7 @@ Quando o pedido já diz o que ele quer, invoque a skill dona sem playbook. Ela f
 | "Cria minha identidade", "meu arquivo de voz", "isso não soa como eu" | `identidade` |
 | "Quem comentou no meu post", "quem comentou nos posts da Y", "leads nos comentários" | `prospectar` |
 | "Instala", "atualiza as skills", "o que está faltando" | `preparar` |
-| A aba abriu no outro computador, a extensão do navegador falta | `navegador` |
+| A página abriu no navegador errado, a extensão do navegador falta | `navegador` |
 
 Concluído quando o pedido foi para a skill dona, ou quando ele é vago ou atravessa mais de uma skill e segue para o passo 2.
 

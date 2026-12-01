@@ -69,7 +69,7 @@ Então confirme numa pergunta com opções (intenção `perguntar`), com três s
 
 Se ele escolher só as Alta, colete-as e diga pelo nome quais ficaram para a próxima sessão. O `selection.md` não muda, e a retomada segue a regra do passo 1.
 
-Com o "pode ir", invoque a skill `navegador` (intenção `invocar-skill`). Ela garante o navegador certo (intenção `navegador-pronto`: no Claude in Chrome o comercial pode ter a extensão em várias máquinas) e trata a máquina sem extensão. A coleta começa no handoff dela: navegador selecionado e aba pronta, com o que o adaptador manda declarar.
+Com o "pode ir", invoque a skill `navegador` (intenção `invocar-skill`). Ela garante o navegador pronto (intenção `navegador-pronto`) e trata a máquina em que ele ainda não está instalado. A coleta começa no handoff dela: navegador selecionado e aba pronta, com o que o adaptador manda declarar.
 
 Concluído quando o comercial ouviu o tamanho da rodada e o tempo estimado, confirmou quais empresas entram nesta sessão, e você tem o id da aba entregue pelo handoff.
 

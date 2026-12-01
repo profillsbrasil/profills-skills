@@ -6,7 +6,7 @@ A coleta usa a extensão do navegador do próprio comercial, no navegador que a 
 
 ## Passos por empresa
 
-1. Comece com o navegador pronto. A `navegador` já rodou (a `coleta.md` a invoca antes da primeira empresa) e entregou no handoff o navegador selecionado e o id de uma aba própria (intenção `navegador-pronto`). Trabalhe nessa aba: no Claude in Chrome, com a conta conectada em mais de um PC, uma aba criada fora do handoff abre no computador errado.
+1. Comece com o navegador pronto. A `navegador` já rodou (a `coleta.md` a invoca antes da primeira empresa) e entregou no handoff o navegador selecionado e o id de uma aba própria (intenção `navegador-pronto`). Trabalhe nessa aba: uma aba criada fora do handoff pode abrir em outro navegador do computador, sem o login dele.
 
 2. Tenha à mão o jeito de rodar JavaScript de leitura na aba (intenção `rodar-js`), que roda os passos 5 e 6. O adaptador diz se é preciso carregar algo antes e se o escopo é só de leitura. Num escopo só de leitura, o JS não clica nem guarda nada entre uma chamada e outra; os dois blocos daqui funcionam assim também, pelo caminho que cada seção descreve.
 
@@ -45,8 +45,8 @@ O id do `componentkey` tem dois tipos, e ler só um pula post. O primeiro byte �
 
 O bloco lê o estado do menu e faz a troca onde os elementos têm `click`; onde não têm, devolve o clique que falta. A opção se acha pelo texto exato, porque o player de vídeo põe outros `[role=menuitem]` na página.
 
-- Onde os elementos têm `click` (Claude in Chrome), o menu abre com `click()` ou com a sequência de eventos de ponteiro, conforme a estrutura, e a primeira tentativa logo depois da carga costuma falhar. Por isso o JS tenta três vezes, com 2 s entre elas, escolhe "Recentes" e confere o rótulo. Uma rodada basta.
-- No escopo só de leitura (Codex Desktop, onde o elemento não tem `click`), o JS espera 2 s, lê o estado e devolve `clicar` com o próximo passo, o `papel` e o `texto` do elemento. São três rodadas: a primeira devolve o gatilho ("Classificar por: …"), a segunda a opção "Recentes", e a terceira confere o rótulo e devolve `ok: true`. Entre uma e outra, clique pela ferramenta (intenção `clicar`) no elemento com esse papel e esse texto, achado na árvore da página (intenção `ler-pagina`). O mesmo `clicar` três vezes seguidas conta como `ok: false`.
+- Onde os elementos têm `click` (o escopo da própria página, que é o do Browse), o menu abre com `click()` ou com a sequência de eventos de ponteiro, conforme a estrutura, e a primeira tentativa logo depois da carga costuma falhar. Por isso o JS tenta três vezes, com 2 s entre elas, escolhe "Recentes" e confere o rótulo. Uma rodada basta.
+- No escopo só de leitura (onde o elemento não tem `click`, como na extensão ChatGPT que o plugin usava até a versão 2.5), o JS espera 2 s, lê o estado e devolve `clicar` com o próximo passo, o `papel` e o `texto` do elemento. São três rodadas: a primeira devolve o gatilho ("Classificar por: …"), a segunda a opção "Recentes", e a terceira confere o rótulo e devolve `ok: true`. Entre uma e outra, clique pela ferramenta (intenção `clicar`) no elemento com esse papel e esse texto, achado na árvore da página (intenção `ler-pagina`). O mesmo `clicar` três vezes seguidas conta como `ok: false`.
 
 ```js
 await (async () => {
@@ -342,7 +342,7 @@ O `dia` do post sai do id (ver Extração). O rótulo relativo só confere a tel
 | Sintoma | Ação |
 |---|---|
 | Ferramenta de navegação ausente ou nenhum navegador conectado | não é erro de página: invoque a `navegador` (intenção `invocar-skill`), que conduz a instalação e a conexão |
-| Comercial diz que a aba abriu em outro computador | navegador errado selecionado: refaça a seleção pela `navegador` (ela atualiza o cache) |
+| Comercial diz que a página abriu no navegador errado | refaça a escolha pela `navegador` |
 | Página pede login ou mostra authwall | a sessão caiu: pare, peça o login e retome quando ele avisar |
 | Página existe mas não tem aba "Publicações" | página não gerenciada: `meta.json` com `"status": "pagina_nao_gerenciada"`, e siga para a próxima empresa |
 | Feed não carrega mais posts ao rolar | chegou ao fim disponível: pare e catalogue o que tem |

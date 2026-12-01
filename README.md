@@ -16,12 +16,12 @@ O plugin acompanha o que os concorrentes e as empresas de referência postam no 
 - Um dos dois assistentes, instalado e com login feito:
   - o [Claude Code](https://claude.com/claude-code), com conta Claude de plano pago (Pro, Max, Team ou Enterprise);
   - ou o app **ChatGPT desktop**, com a aba Codex.
-- A extensão do navegador do seu assistente, instalada no **mesmo navegador em que o seu LinkedIn e o seu Instagram estão logados** (Chrome, Edge, Brave, Opera ou Vivaldi). A coleta abre as páginas nesse navegador, com o seu login, e só lê.
-  - No Claude Code: a extensão [**Claude**](https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn) (Claude in Chrome), da Anthropic.
-  - No Codex Desktop: a extensão [**ChatGPT**](https://chromewebstore.google.com/detail/chatgpt/hehggadaopoacecdllhhajmbjkdcmajg), da OpenAI, ligada no app em **Settings**, na seção **Computer Use**.
+- O [**Browse**](https://opencode.ai/product/browse), do opencode, que deixa o assistente abrir e ler páginas no seu navegador, com o seu login, sem você passar senha. São duas peças: um programa pequeno no computador, que a `preparar` instala, e a extensão [**opencode browse**](https://chromewebstore.google.com/detail/opencode-browse/mfnicocicmmlkpjnaffgihfjhdgjkdjg) no **mesmo navegador em que o seu LinkedIn e o seu Instagram estão logados** (Chrome, Edge, Brave, Arc, Opera ou Vivaldi). O Browse é o mesmo no Claude Code e no Codex Desktop, não pede conta e só fala com o navegador deste computador.
 - O [Node.js](https://nodejs.org) 22.13 ou mais novo. A versão LTS do site serve.
 
-Se não souber se tem tudo, instale o plugin e rode a `preparar`. Ela confere cada item, guia a instalação do que falta, inclusive a da extensão, e testa o navegador abrindo o LinkedIn e lendo o título da página. A extensão só fica ✅ quando esse teste passa.
+Se não souber se tem tudo, instale o plugin e rode a `preparar`. Ela confere cada item, guia a instalação do que falta, inclusive a do Browse, e testa o navegador abrindo o LinkedIn e lendo o título da página. O navegador só fica ✅ quando esse teste passa. Depois de instalar o Browse é preciso fechar e abrir o assistente uma vez.
+
+Enquanto o assistente lê páginas, o navegador mostra no alto uma barra dizendo que o "browse" começou a depurar o navegador. Ela é esperada. As páginas abrem em segundo plano, num grupo de abas recolhido, e você pode continuar usando o navegador.
 
 ### Instalar
 
@@ -55,7 +55,7 @@ A `preparar` confere o que falta, instala a `humanize-pt-br`, cria a pasta de da
 | `preparar` | Instala e confere tudo, cria a pasta de dados e atualiza a pasta quando as skills mudam. |
 | `identidade` | Conversa com você uns 10 minutos e grava a sua identidade: quem você é, o que vende, para quem e o seu jeito de falar e de escrever post. Todo post sai dela. |
 | `acompanhar` | Guarda a lista de empresas que você acompanha e importa a sua planilha de concorrentes. Em cada rodada, escolhe as empresas e as redes pela prioridade, dentro de um limite de páginas que protege a sua conta: 12 empresas só com LinkedIn, menos quando elas têm Instagram. Depois lê no seu navegador os posts recentes de cada empresa da rodada, no LinkedIn e no Instagram, e mostra os números de cada rede separados. Post em outro idioma ganha um resumo em português. |
-| `navegador` | Deixa o seu navegador, com a extensão do assistente, pronto antes de abrir qualquer página, e guia a instalação da extensão quando ela falta. |
+| `navegador` | Deixa o seu navegador pronto, pelo Browse, antes de abrir qualquer página, e guia a instalação do Browse quando ele falta. |
 | `pautas` | Responde "o que os concorrentes fizeram?": o que cada empresa postou de novo, quem ficou sem leitura e por quê, e 3 pautas de post. |
 | `prospectar` | Responde "quem comentou?". Lê os comentários dos seus posts e dos posts dos concorrentes que você acompanha, no LinkedIn e no Instagram, e abre no seu navegador um relatório para você copiar, com cada pessoa, o link do perfil, o quanto ela parece interessada e uma sugestão de como puxar conversa. A skill só lê: quem manda a mensagem é você, pela própria rede. O relatório fica só no seu computador, sem o texto dos comentários, e quem pedir para não ser contatado sai da lista para sempre. |
 | `criar-post` | Escreve de 3 a 5 versões de post na sua voz, para o LinkedIn, para o Instagram ou para os dois, e abre no seu navegador uma página com cada versão do jeito que ela aparece no feed. Você copia a que quiser e diz a letra no chat. Post curto vale: só o limite da rede conta. |
@@ -77,7 +77,7 @@ flowchart TD
   pautas -. "pede a coleta quando falta" .-> acompanhar
   identidade["identidade<br/>quem você é, o que vende e como fala"] --> criar
   acompanhar --> prospectar["prospectar<br/>quem comentou"]
-  nav["navegador<br/>extensão no seu navegador logado"] --> acompanhar
+  nav["navegador<br/>Browse no seu navegador logado"] --> acompanhar
   nav --> prospectar
   criar --> pagina[["Página de variações<br/>você copia e posta à mão"]]
   prospectar --> relatorio[["Relatório local<br/>você aborda pela própria rede"]]
@@ -161,7 +161,7 @@ Ele segue o [guia de atualização](docs/ATUALIZAR.md), que tem o passo a passo 
 flowchart TD
   inicio(["Colar o pedido no assistente"]) --> a1["1. Ver o que está instalado"]
   a1 --> a3["2. Tirar o plugin antigo<br/>e instalar o novo"]
-  a3 --> a4["3. Conferir o Node 22.13"]
+  a3 --> a4["3. Conferir o Node 22.13<br/>e instalar o Browse"]
   a4 --> reabrir(["4. Fechar e abrir o programa"])
   reabrir --> b1["5. preparar: atualizar a pasta de dados<br/>com cópia de segurança"]
   b1 --> b3["6. Testar o navegador"]
@@ -189,10 +189,10 @@ Se preferir fazer à mão:
    ```
 
    O marketplace continua se chamando `profills-skills`. Só o plugin mudou de nome.
-3. Confira o Node com `node --version`. Precisa ser 22.13 ou mais novo; se for menor, instale a LTS de [nodejs.org](https://nodejs.org) por cima.
+3. Confira o Node com `node --version`. Precisa ser 22.13 ou mais novo; se for menor, instale a LTS de [nodejs.org](https://nodejs.org) por cima. Depois instale o Browse, que substituiu a extensão do Claude e a do ChatGPT a partir da versão 3.0: `npx -y @opencode/browse install -a claude` no Claude Code, ou `-a codex` no Codex. O comando abre a página da extensão [opencode browse](https://chromewebstore.google.com/detail/opencode-browse/mfnicocicmmlkpjnaffgihfjhdgjkdjg): adicione-a no navegador em que o seu LinkedIn está logado.
 4. Feche e abra o assistente. As skills novas só aparecem numa conversa nova.
 5. Rode a `preparar` e peça "atualizar". Ela converte a pasta de dados para o formato novo e guarda antes uma cópia em `Profills LinkedIn/.backup/`, numa pasta com a data do dia.
-6. Deixe a `preparar` testar o navegador. Quem trocou de assistente precisa da extensão do assistente novo.
+6. Deixe a `preparar` testar o navegador. Se o Browse ainda não está instalado, ela conduz e pede para reabrir mais uma vez.
 7. Revise a pasta com a [lista do guia](docs/ATUALIZAR.md#b4-revise-a-pasta-contra-o-padrão-novo): o Instagram de cada empresa, a sua identidade, a pasta `.picker` que sobrou e as notas que citam nomes antigos.
 8. Pergunte "o que eu faço hoje?". A porta `profills` responde com o roteiro.
 
