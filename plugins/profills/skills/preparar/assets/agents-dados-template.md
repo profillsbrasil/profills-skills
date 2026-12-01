@@ -12,7 +12,7 @@ Esta pasta guarda o trabalho de LinkedIn e Instagram de um comercial da Profills
 | Criar ou ajustar a identidade ("não soa como eu", "meu arquivo de voz") | `identidade` |
 | Escolher, incluir ou rever as empresas acompanhadas | `acompanhar` |
 | Ver o que as empresas andam postando | `acompanhar` |
-| Navegador não abre, abriu no outro PC, extensão faltando | `navegador` |
+| Navegador não abre, abriu no navegador errado, extensão faltando | `navegador` |
 | Ver o que os concorrentes fizeram desde a última coleta, pautas novas | `pautas` |
 | Escrever um post | `criar-post` |
 | Saber quem comentou nos posts dele ou dos concorrentes, para abordar | `prospectar` |

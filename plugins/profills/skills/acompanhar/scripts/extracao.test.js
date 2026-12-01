@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // extracao.test.js: roda os blocos JS de references/navegacao.md ("## Ordenar por Recentes (JS)" e
 // "## Extração (JS)", do LinkedIn) e de references/navegacao-instagram.md ("## Perfil (JS)" e "## Post (JS)")
-// contra um DOM de fixture, em dois ambientes: o comum (escopo da página, como no Claude in Chrome) e o do
-// Codex Desktop (escopo só de leitura).
+// contra um DOM de fixture, em dois ambientes: o comum (escopo da página, como no Browse) e o só de leitura
+// (o da extensão ChatGPT, que o plugin usava até a versão 2.5; os blocos seguem rodando nele).
 // Uso: node plugins/profills/skills/acompanhar/scripts/extracao.test.js [navegacao.md]   (Node >= 18, sem dependência)
 // O DOM é sintético, montado a partir dos fatos de cada arquivo de navegação, não copiado de página real.
 // O DOM e os dois ambientes vêm de plugins/profills/scripts/dom-de-teste.js.

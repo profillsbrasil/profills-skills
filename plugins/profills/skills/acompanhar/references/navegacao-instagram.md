@@ -4,7 +4,7 @@ O Instagram de uma empresa se coleta pelo mesmo navegador logado do LinkedIn, pe
 
 ## Fatos validados ao vivo
 
-Medidos em 26 e 27/11/2026 pelo Claude in Chrome, numa conta logada com a interface em português, em perfis comerciais (`cetromaquinas`, `natgeo`). Os 15 comentários ao abrir o post foram medidos também no Codex Desktop.
+Medidos em 26 e 27/11/2026 pelo Claude in Chrome, numa conta logada com a interface em português, em perfis comerciais (`cetromaquinas`, `natgeo`). Os 15 comentários ao abrir o post foram medidos também no Codex Desktop. Em 2026-12-01 os blocos Perfil e Post rodaram de novo pelo Browse, o navegador do plugin desde a versão 3.0, num perfil comercial grande, e devolveram os mesmos campos.
 
 | Onde | Fato |
 |---|---|
@@ -19,9 +19,9 @@ Medidos em 26 e 27/11/2026 pelo Claude in Chrome, numa conta logada com a interf
 | `og:description` | "3,959 likes, 27 comments - natgeo no November 27, 2026: \"<legenda>\"." Número em inglês, exato abaixo de dez mil; acima disso ela também arredonda ("24K likes") |
 | Comentários | 15 carregam ao abrir (medido no Claude in Chrome e no Codex Desktop), cada um com o handle em link `/<handle>/`, um `time[datetime]` dentro do link `/p/<código>/c/<id>/` e o texto. A contagem da barra inclui respostas: 2 na barra e 1 comentário carregado no reel da `cetromaquinas` |
 | Reposts e compartilhamentos | Existem no Instagram e são contadores diferentes: 78 reposts e 41 compartilhamentos num reel do `natgeo` |
-| Ferramenta do Claude in Chrome | Bloqueia o código do post no retorno ("[BLOCKED: Base64 encoded data]", e "[BLOCKED: JWT token]" com ponto a cada 4). Com espaço a cada 4 caracteres ele passa |
+| Ferramenta do Claude in Chrome, usada até a versão 2.5 do plugin | Bloqueia o código do post no retorno ("[BLOCKED: Base64 encoded data]", e "[BLOCKED: JWT token]" com ponto a cada 4). Com espaço a cada 4 caracteres ele passa |
 
-Não medido: perfil sem posts, perfil privado, curtidas ocultas pelo dono, legenda acima de 500 caracteres, a interface em inglês e o Codex Desktop rodando os dois blocos.
+Não medido: perfil sem posts, perfil privado, curtidas ocultas pelo dono, legenda acima de 500 caracteres, a interface em inglês e o Browse no Codex Desktop rodando os dois blocos.
 
 ## A coleta abre cada post
 
@@ -52,7 +52,7 @@ Na janela padrão uma conta custa até 6 páginas: o perfil e 5 posts. É isso q
 6. Capture a tela do post (intenção `capturar-tela`) em `screenshots/post-<código>`, pela regra de screenshot do `schema-post.md`.
 7. Feche a aba (intenção `fechar-aba`) só no fim da rodada.
 
-Nenhum passo clica: legenda, contadores e grade estão na página sem clique. Os dois blocos leem sem guardar nada entre chamadas e só usam os globais que o Codex Desktop tem. Por isso rodam iguais nos dois harnesses e não precisam do campo `escopo` nem da linha `TEXTOS` da extração do LinkedIn: um post por página cabe num retorno só.
+Nenhum passo clica: legenda, contadores e grade estão na página sem clique. Os dois blocos leem sem guardar nada entre chamadas e só usam os globais de um escopo só de leitura. Por isso rodam em qualquer escopo e não precisam do campo `escopo` nem da linha `TEXTOS` da extração do LinkedIn: um post por página cabe num retorno só.
 
 ## Perfil (JS)
 
@@ -108,7 +108,7 @@ Nenhum passo clica: legenda, contadores e grade estão na página sem clique. Os
 
 O retorno traz `handle`, `seguidores`, `seguidores_arredondado`, `posts_no_perfil`, `privada`, `sem_posts`, `avisos` e um item por post da grade, na ordem da tela:
 
-- `codigo` vem com espaço a cada 4 caracteres, sem os quais a ferramenta do Claude in Chrome o bloqueia. Tire os espaços antes de montar o endereço.
+- `codigo` vem com espaço a cada 4 caracteres. O espaço contornava um bloqueio do Claude in Chrome, que o plugin usava até a versão 2.5, e o bloco segue assim. Tire os espaços antes de montar o endereço.
 - `formato` é `reel`, `carrossel` ou `imagem`, pelo ícone; `null` em post fixado que não é reel, porque o ícone de fixado esconde o tipo. Na página do post o formato sai de novo, e vale o de lá.
 - `fixado` marca post fixado no topo.
 - `dia_alt` é a data do texto alternativo, só em imagem e carrossel. Serve para escolher o que abrir; a data gravada é a do post.

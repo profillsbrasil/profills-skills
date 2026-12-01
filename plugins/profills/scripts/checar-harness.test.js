@@ -70,6 +70,16 @@ caso('reference com ferramenta do Codex e do Claude in Chrome: falha nas duas', 
   assert.deepStrictEqual(saida.ferramentas_cruas.map((f) => [f.linha, f.harness]), [[1, 'codex'], [2, 'claude-code']]);
 });
 
+caso('reference com a API ou o comando do Browse: falha nas duas linhas', () => {
+  const raiz = montar({
+    skill: `# Teste\n\n${LEITURA}\n`,
+    reference: 'Leia com `page.evaluate(bloco)`.\nInstale com `npx -y @opencode/browse install`.\nA extensão browse fica no navegador.\n',
+  });
+  const { codigo, saida } = rodar(raiz);
+  assert.strictEqual(codigo, 1);
+  assert.deepStrictEqual(saida.ferramentas_cruas.map((f) => [f.linha, f.harness]), [[1, 'browse'], [2, 'browse']]);
+});
+
 caso('intenção usada sem linha no adaptador do Codex: falha e diz onde falta', () => {
   const raiz = montar({ skill: `# Teste\n\n${LEITURA}\n\nUse as intenções \`perguntar\` e \`rolar\`.\n`, claude: ['perguntar', 'rolar'], codex: ['perguntar'] });
   const { codigo, saida } = rodar(raiz);

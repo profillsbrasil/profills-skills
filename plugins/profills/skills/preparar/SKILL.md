@@ -2,7 +2,7 @@
 name: preparar
 description: >-
   Instala, atualiza e confere o ambiente profills: plugin de skills,
-  humanize-pt-br, Node, a extensão do navegador e a pasta de dados DADOS. Use para instalar ou
+  humanize-pt-br, Node, o navegador (Browse) e a pasta de dados DADOS. Use para instalar ou
   configurar as skills da Profills numa máquina nova, "atualizar as
   skills", "o que está faltando", ou quando outra skill não encontra
   DADOS ou a encontra numa versão antiga.
@@ -52,12 +52,12 @@ Rode as checagens de `references/shell.md` e monte o quadro inteiro antes de fal
 | Versão da pasta | `versao_dados` lido de `DADOS/.profills.json`: 5 é ✅, e arquivo ausente ou número menor é ❌. Sem pasta `DADOS`, fica ❌ e se resolve junto com ela. |
 | Lista de empresas | `node "<pasta desta skill>/../acompanhar/scripts/indice.js" "<DADOS>/refs"`: o `n_empresas` da saída é o número de empresas do índice. Índice ausente ou sem linha conta como 0. Sem Node ou sem pasta `DADOS`, fica `—` e se resolve junto com eles. |
 | `DADOS/voz.md` | Existe ou não. |
-| Extensão do navegador | Só a detecção da intenção `navegador-pronto`, sem abrir aba. Ferramenta ausente, ferramenta que não responde ou nenhum navegador conectado é ❌. Extensão que responde com navegador conectado é `a testar`. |
+| Navegador (Browse) | Só a detecção da intenção `navegador-pronto`, sem abrir aba. Ferramenta ausente, programa que não responde ou nenhum navegador conectado é ❌. Browse que responde com navegador conectado é `a testar`. |
 | unslop | Opcional: fica `—` até o usuário pedir por nome. |
 
 O Node mínimo é a 22.13 porque o banco de consultas das skills (`scripts/banco.js` do plugin) usa o SQLite que vem no Node, e ele só existe a partir dessa versão.
 
-A extensão só vira ✅ no teste real do passo 3, que abre uma aba no navegador dele e por isso não roda em silêncio.
+O navegador só vira ✅ no teste real do passo 3, que abre uma aba no navegador dele e por isso não roda em silêncio.
 
 O plugin tem dois casos que a linha "Conferir" não decide sozinha:
 
@@ -77,7 +77,7 @@ Mostre exatamente uma tabela, com estas três colunas e estas nove linhas, nesta
 | Versão da pasta | Deixa a pasta no formato que estas skills leem | ✅/❌ |
 | Lista de empresas | As empresas que você acompanha no LinkedIn | N empresas / vazia / — |
 | Identidade | Quem você é, o que vende, para quem e o seu jeito de falar e de escrever post | ✅/❌ |
-| Extensão do navegador | Deixa as skills lerem o LinkedIn e o Instagram no seu navegador, com o seu login | ✅/❌/a testar |
+| Navegador (Browse) | Deixa as skills lerem o LinkedIn e o Instagram no seu navegador, com o seu login | ✅/❌/a testar |
 | unslop (opcional) | Corta clichês de IA — redundante com a humanize-pt-br | ✅/— |
 
 A mesma forma vale toda vez que a tabela aparece, inclusive quando o passo 5 a refaz depois de atualizar. Uma nota curta cabe na coluna Status ("via repo", "nome antigo", "Node 20.11, precisa da 22.13 ou mais nova", "sem mudança"). A coluna "O que faz" fica sempre, com o texto acima. Depois de trocar a instalação antiga, por exemplo:
@@ -90,7 +90,7 @@ Errado: | Plugin `profills` | ✅ trocado pelo nome novo |
 Concluído quando as nove linhas estão preenchidas. Depois da tabela:
 
 - Tudo ✅: diga isso em uma frase e vá ao passo 6, sem rodar comando de instalação. A lista de empresas não entra nessa conta: lista vazia é o começo da lista.
-- Tudo ✅ menos a extensão em `a testar`: vá direto ao item Extensão do navegador do passo 3.
+- Tudo ✅ menos o navegador em `a testar`: vá direto ao item Navegador (Browse) do passo 3.
 - Só a versão da pasta em ❌: vá direto ao passo 4.
 - Qualquer outro ❌: passo 3.
 
@@ -143,24 +143,25 @@ Só entra quando o usuário pedir por nome. Pergunte com opções (intenção `p
 1. "Seguir só com a humanize-pt-br", a recomendada, porque as duas brigam na regra de travessão.
 2. "Instalar a unslop mesmo assim". Os comandos e o aviso estão em `references/instalacao.md`.
 
-#### Extensão do navegador
+#### Navegador (Browse)
 
 Vale com a peça em ❌ ou `a testar`, e vem por último porque é o único item que abre o navegador dele.
 
 1. Diga antes, em uma frase, o que vai acontecer: "agora vou conferir se eu consigo ler páginas no seu navegador; vou abrir o LinkedIn numa aba, ler só o título e fechar".
-2. Invoque a `navegador` (intenção `invocar-skill`) pedindo o teste real. Ela detecta a extensão do harness em que você roda, conduz a instalação de `references/instalacao.md` dela quando falta (Claude in Chrome no Claude Code, extensão ChatGPT no Codex Desktop) e termina no "teste real" desse arquivo.
+2. Invoque a `navegador` (intenção `invocar-skill`) pedindo o teste real. Ela detecta o Browse, conduz a instalação de `references/instalacao.md` dela quando falta (o programa, a extensão no navegador e o pareamento) e termina no "teste real" desse arquivo. A instalação precisa do Node: com o Node em ❌, o navegador fica para depois dele.
 3. Marque a linha pelo que ela devolver:
 
-| A `navegador` devolveu | Linha da extensão |
+| A `navegador` devolveu | Linha do navegador |
 |---|---|
 | O teste passou: o título lido por dado estruturado e a URL ainda em `linkedin.com/feed` | ✅, e só neste caso |
-| LinkedIn deslogado nesse navegador | ❌ "extensão funciona, falta entrar no LinkedIn neste navegador" |
+| Instalou agora, e as ferramentas só entram numa conversa nova | ❌ "instalado, falta fechar e abrir" |
+| LinkedIn deslogado nesse navegador | ❌ "o Browse funciona, falta entrar no LinkedIn neste navegador" |
 | O teste falhou | ❌ com o passo que travou |
-| Ele quis deixar para depois | ❌ "fica para depois", e você diz em uma frase que a identidade e os posts funcionam sem ela, mas coletar o que as empresas postam precisa dela |
+| Ele quis deixar para depois | ❌ "fica para depois", e você diz em uma frase que a identidade e os posts funcionam sem ele, mas coletar o que as empresas postam precisa dele |
 
-Extensão para depois não é pendência aberta: o fecho segue normal.
+Navegador para depois e navegador que falta reabrir não são pendência aberta: o fecho segue normal.
 
-Concluído quando cada linha ❌ ou `a testar` da tabela virou ✅, virou uma decisão do usuário ("deixar o Node para depois", "a extensão fica para depois") ou ficou pendente. Linha pendente tem a causa da tabela de sintomas dita ao usuário e o comando que ele repete depois de resolver, como instalar o Git e rodar de novo os dois comandos do plugin.
+Concluído quando cada linha ❌ ou `a testar` da tabela virou ✅, virou uma decisão do usuário ("deixar o Node para depois", "o navegador fica para depois") ou ficou pendente. Linha pendente tem a causa da tabela de sintomas dita ao usuário e o comando que ele repete depois de resolver, como instalar o Git e rodar de novo os dois comandos do plugin.
 
 ### 4. Atualizar a pasta
 
@@ -240,10 +241,12 @@ Com pendência aberta, a ação que destrava é a única coisa que a resposta pe
 - Certo: "Falta uma coisa para as skills funcionarem: instalar o Git for Windows (https://git-scm.com/downloads/win). Depois, abra um terminal novo e repita os dois comandos do plugin."
 - Errado: o mesmo fecho seguido de "e, para começar a lista, peça à `acompanhar` para importar sua planilha", ou de "depois a gente grava a sua identidade".
 
-Duas orientações podem vir antes da sugestão sem contar como segunda sugestão:
+Três orientações podem vir antes da sugestão sem contar como segunda sugestão, e depois delas a abertura do tutorial:
 
 - Quando `DADOS` é `~/Profills LinkedIn/` e o `<DADOS>/AGENTS.md` existe, diga em uma frase que, daqui em diante, ele deve abrir o assistente dentro dessa pasta, para começar já sabendo o fluxo das skills e o estado da pasta. Mostre o caminho no formato do sistema dele (`/home/nome/Profills LinkedIn` no Linux, `/Users/nome/Profills LinkedIn` no Mac, `C:\Users\NOME\Profills LinkedIn` no Windows) e o jeito de abrir que a intenção `instrucoes-da-pasta` dá para este harness. Quando `DADOS` é a `linkedin-data/` de um repo, como no repo-fonte, não diga nada disso.
 - Quando a linha "Lista de empresas" da tabela mostrou 0 empresas e não há pendência aberta, diga em uma frase que dá para começar a lista por uma planilha de concorrentes, se ele tiver uma, pedindo à `acompanhar` "importa minha planilha de concorrentes". Com `—` nessa linha, a lista não foi lida, e a frase não entra.
+
+- Quando a linha do navegador ficou em "instalado, falta fechar e abrir", diga em uma frase que ler páginas só funciona depois de fechar e abrir o assistente, e que na volta ele pede "testa o navegador".
 
 - Quando o usuário chamou você, não há pendência aberta e esta rodada instalou ou atualizou alguma coisa, abra o tutorial das skills no navegador dele (intenção `abrir-arquivo`). O arquivo é `../profills/assets/como-funciona.html`, a partir da pasta desta skill, com a seção do caso:
 
@@ -267,4 +270,4 @@ Concluído quando o usuário recebeu uma sugestão só (ou o controle voltou à 
 | `npx: command not found` (ou `'npx' não é reconhecido`) | Node.js ausente | Instalar a LTS de nodejs.org, abrir um terminal novo e repetir |
 | `command -v` ou `mkdir -p` dá erro de sintaxe | A ferramenta de shell é PowerShell, não Bash | Usar a forma PowerShell de `references/shell.md` |
 | Skill nova não aparece depois de instalar | A sessão atual não recarregou o plugin | Linha "Skill nova não aparece" da intenção `instalar-plugin` do adaptador |
-| Extensão instalada, mas o teste real não lê a página | Extensão em outro navegador, desligada, ou não conectada a esta conversa | "Se travar" da parte do harness em `navegador/references/instalacao.md` |
+| Browse instalado, mas o teste real não lê a página | Extensão em outro navegador, desligada ou sem pareamento, ou conversa aberta antes da instalação | "Se travar" de `navegador/references/instalacao.md` |

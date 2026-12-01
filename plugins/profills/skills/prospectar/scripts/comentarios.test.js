@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // comentarios.test.js: roda os blocos "## Comentários (JS)" de references/comentarios-linkedin.md e
-// references/comentarios-instagram.md contra um DOM de fixture, no ambiente comum (Claude in Chrome) e no do
-// Codex Desktop (escopo só de leitura, sem click, sem gravar em window).
+// references/comentarios-instagram.md contra um DOM de fixture, no ambiente comum (escopo da página, como no Browse) e no só de
+// leitura (sem click, sem gravar em window: o da extensão ChatGPT, usada até a versão 2.5).
 // Uso: node plugins/profills/skills/prospectar/scripts/comentarios.test.js   (Node >= 18, sem dependência)
 // O DOM é montado dos fatos medidos de cada reference; pessoas e empresas são fictícias.
 

@@ -116,7 +116,7 @@ O bloco não guarda nada entre chamadas nem clica, então roda igual nos dois ha
 
 O retorno traz o post, o que ficou de fora e um item por comentário listado, na ordem da tela:
 
-- `perfil` vem com `_` a cada 4 dígitos nas sequências longas, porque a ferramenta do Claude in Chrome bloqueia número comprido. Tire os `_` antes de gravar: link do LinkedIn não tem `_`.
+- `perfil` vem com `_` a cada 4 dígitos nas sequências longas, contorno de um bloqueio do Claude in Chrome, que o plugin usava até a versão 2.5. Tire os `_` antes de gravar: link do LinkedIn não tem `_`.
 - O link do comentário é `https://www.linkedin.com/feed/update/urn:li:<tipo do thread>:<id do thread>/?commentUrn=urn%3Ali%3Acomment%3A%28<tipo do thread>%3A<id do thread>%2C<comentario_id>%29`, com os ids sem `_` (formato inferido: o endereço não foi aberto).
 - `fora` conta quantos ficaram de fora e por quê. O texto deles não volta, nem para você nem para o relatório. `funcionario` é título com um nome de `EMPRESA`; `so_reacao` é comentário só com parabéns, emoji ou marcação de alguém.
 - `empresa: true` diz que quem comentou foi uma página de empresa, e ela entra no relatório como empresa.
