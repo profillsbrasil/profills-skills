@@ -1,12 +1,14 @@
 # Atualizar as skills da Profills para a versão 3
 
-Este guia leva uma máquina que tem o plugin antigo (`profills-skills`, de antes de 30/11/2026) até o plugin novo (`profills`), atualiza a pasta de dados e confere o que sobrou do formato antigo. Ele serve também para uma máquina que nunca teve o plugin: nesse caso a Parte A só instala.
+Este guia leva uma máquina que tem o plugin antigo (`profills-skills`, de antes de 30/11/2026) até o plugin novo (`profills`), atualiza a pasta de dados e confere o que sobrou do formato antigo. Ele serve também para uma máquina que nunca teve o plugin: nesse caso a Parte A instala tudo do zero.
 
 Para usar, cole este pedido no assistente, no Claude Code ou no Codex Desktop:
 
 ```
 Atualize as skills da Profills seguindo https://raw.githubusercontent.com/profillsbrasil/profills-skills/main/docs/ATUALIZAR.md
 ```
+
+Numa máquina nova, o pedido é o mesmo com "Instale" no lugar de "Atualize".
 
 O assistente faz o trabalho. Você responde às perguntas dele e, uma vez no meio, fecha e abre o programa.
 
@@ -256,7 +258,7 @@ Se o `uninstall` ou o `remove` responder que o plugin não existe, ele já saiu:
 node --version
 ```
 
-As skills precisam da 22.13 ou mais nova. Com versão menor, ou sem Node, conduza a instalação da versão LTS de [nodejs.org](https://nodejs.org) por cima da atual e peça um terminal novo antes de conferir de novo. Se a pessoa preferir deixar para depois, avise que a Parte B instala isso antes de qualquer outra coisa.
+As skills precisam da 22.13 ou mais nova. Com versão menor, ou sem Node, instale você a versão LTS. No Windows: `winget install -e --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements`, avisando antes que o Windows vai pedir permissão numa janela e que a pessoa clica **Sim**. No Mac com Homebrew: `brew install node`. Se o comando não existir ou falhar, a pessoa baixa a LTS de [nodejs.org](https://nodejs.org) e instala com as opções padrão. Depois de instalar, a sua sessão de shell continua sem enxergar o Node até o programa reabrir: nos passos seguintes chame o `npx` pelo caminho inteiro (no Windows, `& "C:\Program Files\nodejs\npx.cmd"` no PowerShell). Se a pessoa preferir deixar para depois, avise que a Parte B instala isso antes de qualquer outra coisa.
 
 #### A5. Instale o Browse
 
@@ -266,11 +268,11 @@ O Browse é o que deixa as skills abrirem e lerem páginas no navegador da pesso
 2. Instale e registre no assistente em uso:
 
    ```
-   npx -y @opencode/browse install -a claude
+   npx -y @opencode/browse install -a claude --wait-seconds 540
    ```
 
-   No Codex, troque `claude` por `codex`. O comando copia o programa para a pasta pessoal, registra o servidor `browse` no assistente e abre no navegador padrão a página da extensão.
-3. Peça à pessoa para adicionar a extensão [opencode browse](https://chromewebstore.google.com/detail/opencode-browse/mfnicocicmmlkpjnaffgihfjhdgjkdjg) no navegador em que o LinkedIn e o Instagram dela estão logados (Chrome, Edge, Brave, Arc, Opera ou Vivaldi). Se a página abriu em outro navegador, ela copia o link e abre no certo. Com a extensão adicionada, o comando pareia sozinho. Se não parear, rode `browse pair`, que imprime um código de uso único e espera até 10 minutos: a pessoa abre as opções da extensão, clica em **Pair with a code**, digita o código e clica **Connect**.
+   No Codex, troque `claude` por `codex`. Rode com tempo limite de 10 minutos na ferramenta de shell. O comando copia o programa para a pasta pessoal, registra o servidor `browse` no assistente, abre no navegador padrão a página da extensão e espera até 9 minutos ela conectar. Enquanto ele espera você não consegue falar com a pessoa, então diga antes de rodar, numa mensagem só, o que ela vai fazer: "vai abrir uma página da Chrome Web Store; clique no botão azul **Usar no Chrome** e depois em **Adicionar extensão**. Não precisa me avisar".
+3. A pessoa adiciona a extensão [opencode browse](https://chromewebstore.google.com/detail/opencode-browse/mfnicocicmmlkpjnaffgihfjhdgjkdjg) no navegador em que o LinkedIn e o Instagram dela estão logados (Chrome, Edge, Brave, Arc, Opera ou Vivaldi). Se a página abriu em outro navegador, ela copia o link e abre no certo. Com a extensão adicionada, o comando conecta sozinho e termina. Se ele terminou antes (`Not connected yet`), rode o mesmo comando de novo. Se ainda assim não conectar, rode `browse pair`, que imprime um código de uso único e espera até 10 minutos: a pessoa abre as opções da extensão, clica em **Pair with a code**, digita o código e clica **Connect**.
 4. Confira com `browse status`: a extensão aparece conectada.
 
 Avise a pessoa de duas coisas: as páginas abrem em segundo plano, num grupo de abas recolhido, e o navegador mostra no alto uma barra dizendo que o "browse" começou a depurar o navegador. A barra é esperada, e **Cancelar** nela desliga a leitura.
@@ -363,7 +365,7 @@ Feche dizendo três coisas: que as skills estão na versão nova, onde ficou a c
 | Sintoma | Causa | O que fazer |
 |---|---|---|
 | `install` ou `add` não acha o plugin `profills` | O marketplace da máquina ainda está na versão antiga | No Claude Code, `claude plugin marketplace update profills-skills`. No Codex, `codex plugin marketplace upgrade`. Se continuar, remova e adicione o marketplace: `claude plugin marketplace remove profills-skills` e depois o `marketplace add` com a URL completa (no Codex, os mesmos subcomandos com `codex`). |
-| `marketplace add` falha com `git` não encontrado | Git ausente, comum no Windows | Instale o [Git for Windows](https://git-scm.com/downloads/win), abra um terminal novo e repita. |
+| `marketplace add` falha com `git` não encontrado | Git ausente, comum no Windows | Rode `winget install -e --id Git.Git --accept-source-agreements --accept-package-agreements` (a pessoa clica **Sim** na janela de permissão). Sem `winget`, ela instala o [Git for Windows](https://git-scm.com/downloads/win). Depois, abra um terminal novo e repita. |
 | `marketplace add` falha com `Permission denied (publickey)` | Foi usada a forma curta `profillsbrasil/profills-skills` | Repita com a URL completa, começando por `https://`. |
 | O comando `codex` não existe no terminal | O app não instalou o comando | Instale o plugin pelo próprio app, em Plugins. |
 | Depois de reabrir, as skills ainda são as antigas | A troca não terminou, ou só um dos dois assistentes foi trocado | Rode o comando do A1 no assistente em uso e refaça o A3. |
@@ -387,4 +389,4 @@ Para tirar o Browse: `browse uninstall` no terminal, e depois remover a extensã
 
 A sequência de troca da instalação antiga vem da documentação dos comandos e não foi rodada numa máquina com o plugin antigo instalado. Se um comando responder diferente do descrito, a tabela [Se algo travar](#se-algo-travar) cobre os casos conhecidos; o que não estiver nela, avise quem mantém o repositório.
 
-Do Browse, foram rodados numa máquina Linux, pelo Claude Code, o programa, o pareamento com o navegador e a leitura do LinkedIn e do Instagram. Não foram rodados o comando `npx -y @opencode/browse install`, a instalação no Windows e no Mac e o Browse dentro do Codex Desktop.
+Do Browse, foram rodados numa máquina Linux o programa, a leitura do LinkedIn e do Instagram pelo Claude Code, uma página de teste pelo Codex CLI e o `npx -y @opencode/browse install` numa pasta pessoal vazia, até o ponto em que ele pede a extensão. Não foram rodados a espera até uma extensão recém-adicionada conectar, a instalação no Windows e no Mac e o Browse dentro do app Codex Desktop.

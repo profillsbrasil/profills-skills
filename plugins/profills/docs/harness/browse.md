@@ -87,9 +87,10 @@ O roteiro para o comercial está em `skills/navegador/references/instalacao.md`.
 | Passo | Comando |
 |---|---|
 | Conferir | `browse --version` no terminal imprime a versão; `browse status` mostra o programa, os agentes registrados, a extensão e as abas |
-| Instalar e registrar no harness | `npx -y @opencode/browse install -a <agente>`, com `claude` no Claude Code e `codex` no Codex. Copia o programa para `~/.local/bin/browse` (no Windows, `%USERPROFILE%\.local\bin\browse.exe`), registra o servidor `browse` no harness e abre a página da extensão ou a do pareamento no navegador padrão |
+| Instalar e registrar no harness | `npx -y @opencode/browse install -a <agente> --wait-seconds 540`, com `claude` no Claude Code e `codex` no Codex, rodado com tempo limite de 10 minutos na ferramenta de shell. Copia o programa para `~/.local/bin/browse` (no Windows, `%USERPROFILE%\.local\bin\browse.exe`), registra o servidor `browse` no harness, abre a página da extensão (ou a do pareamento, se ela já existe) no navegador padrão e espera a extensão conectar. Sem o `--wait-seconds` a espera é de 90 segundos, pouco para quem nunca instalou uma extensão. Enquanto o comando espera, você não consegue falar com o comercial: diga antes de rodar tudo o que ele vai fazer na página |
+| O comando terminou sem conectar (`Not connected yet`) | Rode o mesmo comando de novo depois que o comercial disser que adicionou a extensão. Com a extensão no navegador, ele abre a página de pareamento e conecta sozinho |
 | Sem o `npx` | No PowerShell do Windows: `irm https://opencode.ai/browse/install.ps1 \| iex`. No Linux e no Mac: `curl -fsSL https://opencode.ai/browse/install \| bash`. Depois, `browse install -a <agente>` |
-| Registrar em mais um harness | `browse install -a codex`, ou `-a claude`, com o programa já instalado |
+| Registrar em mais um harness | `browse install -a codex`, ou `-a claude`, com o programa já instalado. Com a extensão já pareada ele termina na hora |
 | Parear à mão | `browse pair` imprime um código de uso único (`XXXX-XXXX`, vale 10 minutos) e fica esperando: rode com tempo limite de 10 minutos. O comercial abre **Extensões**, **browse**, **Opções**, **Pair with a code**, digita o código em **Pairing code** e clica **Connect** |
 | Ver os navegadores pareados | `browse pair --list` |
 | Tirar | `browse uninstall`, e depois remover a extensão do navegador |
@@ -98,7 +99,7 @@ O `npx` vem com o Node, que o plugin já exige. O Browse se atualiza sozinho, e 
 
 Depois de instalar, o harness precisa reabrir para enxergar as ferramentas: fechar e abrir o Claude Code, ou fechar e abrir o app Codex Desktop. Avise antes que a conversa fecha, e diga a frase que ele repete na volta.
 
-Evidência: os comandos, as pastas e o pareamento são do README do Browse. Nesta máquina o programa veio pelo script do Linux, e rodaram `browse status`, `browse execute`, `browse tabs` e `browse install -a codex`, que registrou o servidor no Codex e achou o navegador já pareado. O `npx … install`, a instalação do zero com a página da extensão, o `browse pair` e a instalação no Windows e no Mac não foram rodados.
+Evidência: os comandos, as pastas e o pareamento são do README do Browse, e a espera de 90 segundos e o `--wait-seconds` (de 1 a 3600) são do código dele (`install.rs`). Na máquina do dono, em 2026-12-01: `browse status`, `browse execute` e `browse tabs`; `browse install -a codex`, que registrou o servidor no Codex e achou o navegador já pareado; e o `npx -y @opencode/browse install -a claude` numa pasta pessoal vazia, que copiou o programa, gravou o servidor no `.claude.json` dela e imprimiu o link da extensão. Não foram rodados a espera até a extensão nova conectar, o `browse pair` e a instalação no Windows e no Mac.
 
 ### Se travar
 
