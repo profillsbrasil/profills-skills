@@ -20,7 +20,7 @@ Deixa o ambiente pronto antes de qualquer skill do pipeline rodar. O usuário fi
 
 Esta skill é a dona da regra; as outras quatro (radar, garimpo, post, voz) carregam a regra abaixo, literal, seguida da instrução de invocar esta skill:
 
-> Se o diretório atual está num repo git com `linkedin-data/` na raiz (`git rev-parse --show-toplevel`), `DADOS` é essa pasta; senão é `~/Profills LinkedIn/`.
+> Se o diretório atual está num repo git com `linkedin-data/` na raiz (`git rev-parse --show-toplevel`), `DADOS` é essa pasta; senão é `~/Profills/profills-agente/`.
 
 Quando nenhuma das duas existe, é por isso que você foi invocada — quem decide onde criar é o item `DADOS` do passo 3.
 
@@ -78,7 +78,7 @@ Nesta ordem, um item por vez:
   npx skills add othavi0/skills --skill humanize-pt-br -g -y -a claude-code
   ```
   Instalada quando `~/.claude/skills/humanize-pt-br/SKILL.md` existe.
-- **`DADOS` ❌**: crie onde o sinal do passo 1 mandar — dentro do repo-fonte (`plugins/profills/skills/preparar/SKILL.md` no toplevel), a pasta é `linkedin-data/` na raiz do repo; fora dele, é `~/Profills LinkedIn/` (no Windows, `C:\Users\NOME\Profills LinkedIn`). O comando por shell e o `.gitignore` do caso repo-fonte estão em `references/shell.md`. Pronta quando o `ls` (ou `Get-ChildItem`) da pasta, rodado depois de criar, mostra `refs/`, `catalog/raw/` e `drafts/` — "já resolvi" só depois de ver essa saída —, o usuário ouviu o caminho no formato do sistema dele e — no repo-fonte — `git check-ignore linkedin-data/selection.md` responde o caminho.
+- **`DADOS` ❌**: crie onde o sinal do passo 1 mandar — dentro do repo-fonte (`plugins/profills/skills/preparar/SKILL.md` no toplevel), a pasta é `linkedin-data/` na raiz do repo; fora dele, é `~/Profills/profills-agente/` (no Windows, `C:\Users\NOME\Profills\profills-agente`). O comando por shell e o `.gitignore` do caso repo-fonte estão em `references/shell.md`. Pronta quando o `ls` (ou `Get-ChildItem`) da pasta, rodado depois de criar, mostra `refs/`, `catalog/raw/` e `drafts/` — "já resolvi" só depois de ver essa saída —, o usuário ouviu o caminho no formato do sistema dele e — no repo-fonte — `git check-ignore linkedin-data/selection.md` responde o caminho.
 - **unslop**: só entra quando o usuário pedir por nome. Aí `AskUserQuestion` com o conflito na mesa — **"Seguir só com a humanize-pt-br"** (recomendada: as duas brigam na regra de travessão) ou **"Instalar a unslop mesmo assim"** (comandos e o aviso em `references/instalacao.md`).
 
 Concluído quando cada linha ❌ da tabela virou ✅ ou virou uma decisão que o usuário tomou ("deixar o Node para depois").

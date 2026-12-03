@@ -22,7 +22,9 @@ Esta skill deixa o ambiente pronto antes de qualquer skill do pipeline rodar. Qu
 
 Esta skill é a dona da regra. As outras seis (`profills`, `acompanhar`, `criar-post`, `identidade`, `pautas` e `prospectar`) copiam o texto abaixo, literal, na linha que começa por `**Pasta de dados (`DADOS`)**`:
 
-> se o diretório atual está num repo git com `linkedin-data/` na raiz (`git rev-parse --show-toplevel`), `DADOS` é essa pasta; senão é `~/Profills LinkedIn/`. Se nenhuma das duas existe, ou se `DADOS/.profills.json` falta ou traz `versao_dados` menor que 5, invoque a skill `preparar` — ela cria ou atualiza a pasta e confere o resto da instalação.
+> se o diretório atual está num repo git com `linkedin-data/` na raiz (`git rev-parse --show-toplevel`), `DADOS` é essa pasta; senão é `~/Profills/profills-agente/`. Se nenhuma das duas existe, inclusive quando só existe a pasta antiga `~/Profills LinkedIn/`, ou se `DADOS/.profills.json` falta ou traz `versao_dados` menor que 5, invoque a skill `preparar` sem criar pasta nenhuma — ela cria, muda de lugar ou atualiza a pasta e confere o resto da instalação.
+
+A `~/Profills/` é a pasta-mãe da Profills em todo computador. Ao lado da `profills-agente` pode haver a `profills-secretaria`, de outro produto, que esta skill não toca. Até a versão 3.0 do plugin, a pasta de dados ficava em `~/Profills LinkedIn/`. O item Pasta no lugar antigo do passo 3 a leva inteira para o lugar novo.
 
 `DADOS/.profills.json` guarda `{"versao_dados": 5, "atualizado_em": "AAAA-MM-DD"}`. Pasta sem esse arquivo é da versão 1. O passo 4 leva uma pasta de qualquer versão anterior até a 5 sem perder nada, e a tabela do item 2 dele diz como contar cada mudança ao comercial.
 
@@ -35,7 +37,8 @@ Linux e Mac usam Bash. Windows usa Git Bash ou PowerShell. O `references/shell.m
 Escolha a porta de entrada:
 
 - Outra skill invocou você (`profills`, `acompanhar`, `criar-post`, `identidade`, `pautas` ou `prospectar`). Resolva só a pasta: o diagnóstico completo fica para quando o usuário chamar a skill pelo nome.
-  - `DADOS` não existia: vá direto ao item `DADOS` ❌ do passo 3, crie a pasta já com `boletins/` e o marcador da versão 5, anuncie o caminho e siga para o passo 6.
+  - `DADOS` não existia, nem a pasta antiga `~/Profills LinkedIn/`: vá direto ao item `DADOS` ❌ do passo 3, crie a pasta já com `boletins/` e o marcador da versão 5, anuncie o caminho e siga para o passo 6.
+  - `DADOS` não existia, mas a pasta antiga existe: faça o item Pasta no lugar antigo do passo 3. Sem Node, conduza antes o item Node/npx ❌. Com a pasta movida, siga pelo caso de baixo se ela for de uma versão antiga, ou vá ao passo 6.
   - `DADOS` existe, mas é antiga (sem `.profills.json`, com `versao_dados` menor que 5, ou a skill que chamou recebeu `formato_antigo` do `indice.js`): faça o passo 4 inteiro e siga para o passo 6. Sem Node, conduza o item Node/npx ❌ do passo 3 antes do passo 4. Com o Node pendente ou o `migrar.js` sem `ok: true`, o passo 6 manda ficar com o usuário em vez de devolver o controle.
 - O usuário chamou você ("instala", "configura", "atualiza", "o que está faltando"): comece no passo 1. Vale também quando a `profills` passou adiante um pedido dele de começar do zero, como "por onde eu começo" numa máquina nova.
 
@@ -48,8 +51,8 @@ Rode as checagens de `references/shell.md` e monte o quadro inteiro antes de fal
 | Plugin `profills` | A linha "Conferir" da intenção `instalar-plugin` do adaptador. Os dois casos que ela sozinha não decide estão logo abaixo da tabela. |
 | humanize-pt-br | ✅ quando `~/.claude/skills/humanize-pt-br/SKILL.md` ou `~/.agents/skills/humanize-pt-br/SKILL.md` existe. |
 | Node/npx | `command -v npx` (Bash) ou `Get-Command npx` (PowerShell), e a versão, `node -p process.versions.node`. ✅ só com `npx` presente e Node 22.13 ou mais novo. Na linha 23, o mínimo é a 23.4. Versão menor é ❌, com a versão na nota: "Node 20.11, precisa da 22.13 ou mais nova". |
-| Pasta `DADOS` | Resolvida pela regra acima, com `refs/`, `catalog/raw/linkedin/`, `drafts/` e `boletins/` dentro. |
-| Versão da pasta | `versao_dados` lido de `DADOS/.profills.json`: 5 é ✅, e arquivo ausente ou número menor é ❌. Sem pasta `DADOS`, fica ❌ e se resolve junto com ela. |
+| Pasta `DADOS` | Resolvida pela regra acima, com `refs/`, `catalog/raw/linkedin/`, `drafts/` e `boletins/` dentro. Fora do repo, confira também a pasta antiga (`references/shell.md`). Só a antiga existe: ❌ com a nota "no lugar antigo", e as linhas de baixo leem a antiga. As duas existem: a peça segue a nova, com a nota "a antiga ficou ao lado". |
+| Versão da pasta | `versao_dados` lido de `DADOS/.profills.json`: 5 é ✅, e arquivo ausente ou número menor é ❌. Sem pasta nenhuma, fica ❌ e se resolve junto com ela. |
 | Lista de empresas | `node "<pasta desta skill>/../acompanhar/scripts/indice.js" "<DADOS>/refs"`: o `n_empresas` da saída é o número de empresas do índice. Índice ausente ou sem linha conta como 0. Sem Node ou sem pasta `DADOS`, fica `—` e se resolve junto com eles. |
 | `DADOS/voz.md` | Existe ou não. |
 | Navegador (Browse) | Só a detecção da intenção `navegador-pronto`, sem abrir aba. Ferramenta ausente, programa que não responde ou nenhum navegador conectado é ❌. Browse que responde com navegador conectado é `a testar`. |
@@ -94,6 +97,8 @@ Concluído quando as nove linhas estão preenchidas. Depois da tabela:
 - Só a versão da pasta em ❌: vá direto ao passo 4.
 - Qualquer outro ❌: passo 3.
 
+Com a nota "a antiga ficou ao lado", diga também, em uma frase, que a pasta antiga continua no lugar dela, que as skills usam só a nova e que você não junta as duas: se ele quiser trazer algo da antiga, ele pede. Mostre os dois caminhos no formato do sistema dele.
+
 ### 3. Instalar o que falta
 
 Conduza os itens nesta ordem, um por vez. Pule o item cuja peça já está ✅.
@@ -123,9 +128,36 @@ Com o Node pendente, a `humanize-pt-br` fica de fora, a versão da pasta fica pe
 
 Vale com npx disponível. Explique que isso traz a skill que tira as marcas de IA dos rascunhos. O comando e o arquivo que prova a instalação estão na intenção `instalar-skill-externa` do adaptador. Instalada quando esse arquivo existe.
 
+#### Pasta no lugar antigo
+
+Vale com a peça da pasta de dados em ❌ "no lugar antigo": existe a `~/Profills LinkedIn/` e não existe a `~/Profills/profills-agente/`. A pasta muda de lugar inteira, com tudo dentro, e o `scripts/mover-pasta.js` desta skill faz isso de uma vez: ela fica inteira num lugar ou no outro, nunca pela metade, e nada é sobrescrito. Ele precisa do Node. Sem ele, vale o Node pendente: a pasta fica onde está até o Node entrar.
+
+1. Rode `node "<pasta desta skill>/scripts/mover-pasta.js"` no diretório da conversa, sem `cd` antes: o script confere se o assistente está aberto dentro da pasta antiga. A saída é JSON com `antiga`, `nova`, `situacao`, `dados` (a pasta que vale agora) e `ok`.
+2. Siga pela `situacao`:
+
+   | `situacao` | O que fazer |
+   |---|---|
+   | `a_mover` | Diga em uma frase que vai mudar a pasta de dados de lugar, sem perder nada, e rode o mesmo comando com `--aplicar`. |
+   | `aberto_dentro` | O assistente está aberto dentro da pasta antiga, e ela não muda de lugar com ele lá. Diga em uma frase que a pasta de dados vai para um lugar novo e que, para isso, ele fecha o assistente, abre de novo na pasta pessoal (`~`, ou `C:\Users\NOME` no Windows, do jeito que a intenção `instrucoes-da-pasta` dá para este harness) e pede "atualizar as skills". Não crie a pasta nova. |
+   | `as_duas` | A nova apareceu depois do diagnóstico: siga a nota "a antiga ficou ao lado" do passo 2. |
+   | `no_lugar` ou `nenhuma` | A pasta mudou desde o diagnóstico: refaça a linha da pasta de dados. |
+
+3. Com `--aplicar`, a saída volta `situacao: movida`. Diga em uma frase onde a pasta está agora, com o caminho no formato do sistema dele, e que daqui em diante ele abre o assistente nela: "Mudei a sua pasta de dados de lugar, com tudo o que tinha: agora ela fica em `C:\Users\NOME\Profills\profills-agente`, e é nela que você abre o assistente daqui em diante." Depois, `DADOS` é a pasta nova, e a pasta segue o diagnóstico: versão antiga vai ao passo 4.
+4. Saída com o campo `erro` quer dizer que a pasta não mudou: ela continua inteira no lugar antigo, que é o `dados` da saída. Conte ao comercial pela `causa`:
+
+   | `causa` | O que dizer e fazer |
+   |---|---|
+   | `em_uso` | No Windows, um programa está com um arquivo da pasta aberto. "Um programa está usando um arquivo da sua pasta de dados: feche planilhas, documentos, janelas do Explorador de Arquivos e outros terminais que estejam nessa pasta e me avise." Depois rode de novo com `--aplicar`. Se repetir, peça para reiniciar o computador e abrir só o assistente, na pasta pessoal, antes de pedir de novo. |
+   | `sem_permissao` ou `disco_cheio` | Diga o motivo em uma frase, conduza o conserto (liberar espaço, a permissão da pasta pessoal) e rode de novo com `--aplicar`. |
+   | `outro_disco` ou `outra` | Não mova à mão nem copie. Diga que a pasta continua no lugar antigo, sem perda, e mostre o `erro` para ele mandar a quem cuida das skills na Profills. |
+
+   Rodar de novo termina o movimento: a nova rodada parte do que está no disco.
+
+Concluído quando a saída voltou `situacao: movida` e o comercial ouviu o caminho novo. Sem isso, a pasta que não mudou de lugar é pendência aberta: as outras skills chamariam você de novo, porque a pasta nova não existe.
+
 #### `DADOS` ❌
 
-1. Decida o lugar pelo sinal do passo 1. Dentro do repo-fonte (`plugins/profills/skills/preparar/SKILL.md` no toplevel), a pasta é `linkedin-data/` na raiz do repo. Fora dele, é `~/Profills LinkedIn/`, que no Windows é `C:\Users\NOME\Profills LinkedIn`.
+1. Decida o lugar pelo sinal do passo 1. Dentro do repo-fonte (`plugins/profills/skills/preparar/SKILL.md` no toplevel), a pasta é `linkedin-data/` na raiz do repo. Fora dele, é `~/Profills/profills-agente/`, que no Windows é `C:\Users\NOME\Profills\profills-agente`. A criação faz também a pasta-mãe `Profills` quando ela falta.
 2. Crie a pasta e grave o marcador da versão com os comandos do seu shell em `references/shell.md`. No repo-fonte, crie também o `.gitignore` de lá. Pasta nova nasce na versão 5, sem passar pelo passo 4.
 3. Com o Node presente, rode `node "<pasta desta skill>/scripts/mapa.js" "<DADOS>"`. Ele cria `<DADOS>/AGENTS.md`, o arquivo de instruções que o assistente lê quando é aberto dentro da pasta (intenção `instrucoes-da-pasta`), com as regras, o papel de cada skill e o estado da pasta. Ele cria também o `<DADOS>/CLAUDE.md`, que só importa o `AGENTS.md`.
 4. Rode `ls` (ou `Get-ChildItem`) na pasta e diga ao usuário o caminho no formato do sistema dele.
@@ -226,13 +258,13 @@ Concluído quando você refez a tabela do passo 2 inteira, com as três colunas 
 
 O fecho depende de quem chamou você.
 
-Outra skill invocou você: assim que a pasta existe e está na versão atual, devolva o controle a ela, e o pedido original do usuário continua de onde parou. Com a versão da pasta pendente (Node pendente, ou `migrar.js` sem `ok: true`), fique com o usuário. Se você devolvesse, a skill que chamou leria a lista antiga, receberia `formato_antigo` e chamaria você de novo, em laço. Diga em uma frase que o pedido original espera a pasta ficar pronta e conduza o que falta: a instalação do Node (passo 3) ou o conserto da linha (passo 4, item 5).
+Outra skill invocou você: assim que a pasta existe e está na versão atual, devolva o controle a ela, e o pedido original do usuário continua de onde parou. Com a pasta que não mudou de lugar ou com a versão da pasta pendente (Node pendente, ou `migrar.js` sem `ok: true`), fique com o usuário. Se você devolvesse, a skill que chamou não acharia a pasta nova, ou leria a lista antiga e receberia `formato_antigo`, e chamaria você de novo, em laço. Diga em uma frase que o pedido original espera a pasta ficar pronta e conduza o que falta: a instalação do Node (passo 3), a mudança de lugar (item Pasta no lugar antigo do passo 3) ou o conserto da linha (passo 4, item 5).
 
 O usuário chamou você: a resposta termina com exatamente uma sugestão. Ela é a da primeira linha desta tabela que vale:
 
 | Situação | A única sugestão |
 |---|---|
-| Pendência aberta: Git ausente, plugin que não instalou ou Node pendente | A ação que destrava a pendência, com o comando a repetir depois. Com mais de uma, a primeira desta ordem: Git ausente (bloqueia o plugin: instalar o Git e repetir os dois comandos do plugin), plugin que não instalou, Node pendente. |
+| Pendência aberta: Git ausente, plugin que não instalou, Node pendente ou pasta que não mudou de lugar | A ação que destrava a pendência, com o comando a repetir depois. Com mais de uma, a primeira desta ordem: Git ausente (bloqueia o plugin: instalar o Git e repetir os dois comandos do plugin), plugin que não instalou, Node pendente, pasta que não mudou de lugar (a ação da `situacao` ou da `causa` do item Pasta no lugar antigo). |
 | `DADOS/voz.md` não existe | A `identidade`, chamada pelo nome como a intenção `chamar-skill-pelo-nome` diz. Em uma frase: é a conversa que grava a identidade dele neste PC, com quem ele é, o que vende, para quem e o jeito dele de falar e de escrever post. |
 | `DADOS/voz.md` existe | A `criar-post`, chamada do mesmo jeito. Em uma frase: o setup deste PC está pronto, agora a gente faz um post pra ele ver como funciona. Sem catálogo, a `criar-post` segue só com o tema. |
 
@@ -243,7 +275,7 @@ Com pendência aberta, a ação que destrava é a única coisa que a resposta pe
 
 Três orientações podem vir antes da sugestão sem contar como segunda sugestão, e depois delas a abertura do tutorial:
 
-- Quando `DADOS` é `~/Profills LinkedIn/` e o `<DADOS>/AGENTS.md` existe, diga em uma frase que, daqui em diante, ele deve abrir o assistente dentro dessa pasta, para começar já sabendo o fluxo das skills e o estado da pasta. Mostre o caminho no formato do sistema dele (`/home/nome/Profills LinkedIn` no Linux, `/Users/nome/Profills LinkedIn` no Mac, `C:\Users\NOME\Profills LinkedIn` no Windows) e o jeito de abrir que a intenção `instrucoes-da-pasta` dá para este harness. Quando `DADOS` é a `linkedin-data/` de um repo, como no repo-fonte, não diga nada disso.
+- Quando `DADOS` é `~/Profills/profills-agente/` e o `<DADOS>/AGENTS.md` existe, diga em uma frase que, daqui em diante, ele deve abrir o assistente dentro dessa pasta, para começar já sabendo o fluxo das skills e o estado da pasta. Se a pasta mudou de lugar nesta rodada, diga que é nela, e não mais na antiga. Mostre o caminho no formato do sistema dele (`/home/nome/Profills/profills-agente` no Linux, `/Users/nome/Profills/profills-agente` no Mac, `C:\Users\NOME\Profills\profills-agente` no Windows) e o jeito de abrir que a intenção `instrucoes-da-pasta` dá para este harness. Quando `DADOS` é a `linkedin-data/` de um repo, como no repo-fonte, não diga nada disso.
 - Quando a linha "Lista de empresas" da tabela mostrou 0 empresas e não há pendência aberta, diga em uma frase que dá para começar a lista por uma planilha de concorrentes, se ele tiver uma, pedindo à `acompanhar` "importa minha planilha de concorrentes". Com `—` nessa linha, a lista não foi lida, e a frase não entra.
 
 - Quando a linha do navegador ficou em "instalado, falta fechar e abrir", diga em uma frase que ler páginas só funciona depois de fechar e abrir o assistente, e que na volta ele pede "testa o navegador".
@@ -253,7 +285,7 @@ Três orientações podem vir antes da sugestão sem contar como segunda sugest�
   | O que esta rodada fez | Seção | O que dizer, em uma frase |
   |---|---|---|
   | Instalou o plugin ou criou a pasta de dados pela primeira vez | `#comecar` | "Abri no seu navegador um tutorial com os primeiros passos e as frases prontas para copiar." |
-  | Atualizou o plugin (passo 5) ou a pasta (passo 4) de quem já usava | `#novidades` | "Abri no seu navegador um resumo do que mudou e de como pedir cada coisa agora." |
+  | Atualizou o plugin (passo 5), a pasta (passo 4) ou mudou a pasta de lugar, de quem já usava | `#novidades` | "Abri no seu navegador um resumo do que mudou e de como pedir cada coisa agora." |
 
   Rodada que só conferiu, com tudo já pronto e sem mudança, não abre nada. Se o navegador não abrir, diga o caminho do arquivo. Não resuma o tutorial no chat.
 

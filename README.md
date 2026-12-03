@@ -53,7 +53,7 @@ codex plugin add profills@profills-skills
 
 Feche e abra o app. Numa conversa da aba Codex, digite `$preparar` ou peça "configura as skills da Profills". Se o comando `codex` não existir no seu terminal, instale pelo próprio app, em **Plugins**.
 
-A `preparar` confere o que falta, instala a `humanize-pt-br`, cria a pasta de dados `Profills LinkedIn` na sua pasta pessoal, testa o navegador e diz o próximo passo.
+A `preparar` confere o que falta, instala a `humanize-pt-br`, cria a pasta de dados `Profills/profills-agente` na sua pasta pessoal, testa o navegador e diz o próximo passo.
 
 ### As skills
 
@@ -110,23 +110,25 @@ Para achar com quem conversar, peça "quem comentou no meu último post?" ou "qu
 
 ### Abra o assistente dentro da pasta de dados
 
-A pasta `Profills LinkedIn`, na sua pasta pessoal, guarda a lista de empresas, as coletas, os boletins, os rascunhos, a sua identidade e os relatórios de prospecção, que ficam só no seu computador. Dentro dela há um `AGENTS.md` que as skills mantêm em dia, com o papel de cada skill e o estado da pasta, e um `CLAUDE.md` de uma linha que faz o Claude Code ler o mesmo arquivo. Abra o assistente dentro dessa pasta, e ele começa a conversa já sabendo o fluxo.
+A pasta `profills-agente`, dentro da pasta `Profills` da sua pasta pessoal (`C:\Users\NOME\Profills\profills-agente` no Windows), guarda a lista de empresas, as coletas, os boletins, os rascunhos, a sua identidade e os relatórios de prospecção, que ficam só no seu computador. A pasta `Profills` é a mesma em todo computador da Profills e pode guardar, ao lado, a pasta de outro produto, como a `profills-secretaria`. Dentro da `profills-agente` há um `AGENTS.md` que as skills mantêm em dia, com o papel de cada skill e o estado da pasta, e um `CLAUDE.md` de uma linha que faz o Claude Code ler o mesmo arquivo. Abra o assistente dentro dessa pasta, e ele começa a conversa já sabendo o fluxo.
 
 No Claude Code, no Linux ou no Mac:
 
 ```
-cd ~/"Profills LinkedIn"
+cd ~/Profills/profills-agente
 claude
 ```
 
 No Claude Code, no Windows (PowerShell):
 
 ```
-cd "$HOME\Profills LinkedIn"
+cd "$HOME\Profills\profills-agente"
 claude
 ```
 
-No Codex Desktop, abra a pasta `Profills LinkedIn` como o projeto da conversa.
+No Codex Desktop, abra a pasta `profills-agente`, dentro de `Profills`, como o projeto da conversa.
+
+Até a versão 3.0 do plugin, a pasta de dados era a `Profills LinkedIn`, direto na pasta pessoal. A `preparar` a muda para o lugar novo, inteira, na primeira vez que roda depois de atualizar, e diz onde ela ficou. Para isso o assistente tem de estar aberto fora da pasta antiga: se ele estiver dentro dela, a `preparar` pede para você fechar e abrir de novo na pasta pessoal. Se as duas pastas existirem, as skills usam só a nova e não juntam as duas.
 
 ### Importar uma planilha de concorrentes
 
@@ -149,13 +151,13 @@ codex plugin remove profills@profills-skills
 codex plugin add profills@profills-skills
 ```
 
-Depois, rode a `preparar`. Quando a versão nova muda o formato dos arquivos, ela atualiza a sua pasta sem perder nada. Antes de mudar, guarda uma cópia do que vai mudar em `Profills LinkedIn/.backup/`, numa pasta com a data do dia. Ela também atualiza a `humanize-pt-br`.
+Depois, rode a `preparar`. Quando a sua pasta de dados ainda é a `Profills LinkedIn`, ela a muda para `Profills/profills-agente` com tudo dentro. Quando a versão nova muda o formato dos arquivos, ela atualiza a sua pasta sem perder nada. Antes de mudar, guarda uma cópia do que vai mudar em `profills-agente/.backup/`, numa pasta com a data do dia. Ela também atualiza a `humanize-pt-br`.
 
 Na versão 2.4, a skill `voz` passou a se chamar `identidade`. A atualização comum já faz a troca, e o arquivo `voz.md` fica onde está, com o mesmo nome. Quem chamava `/voz` agora chama `/identidade`.
 
 #### Se você tem o plugin antigo (instalado antes de 30/11/2026)
 
-Até essa data o plugin se chamava `profills-skills` e as skills tinham outros nomes. A atualização comum acima não serve: o plugin antigo saiu do marketplace, e é preciso trocá-lo pelo novo. A pasta de dados continua no mesmo lugar e nada dela se perde.
+Até essa data o plugin se chamava `profills-skills` e as skills tinham outros nomes. A atualização comum acima não serve: o plugin antigo saiu do marketplace, e é preciso trocá-lo pelo novo. A pasta de dados muda para `Profills/profills-agente`, na sua pasta pessoal, e nada dela se perde.
 
 O jeito mais simples é deixar o assistente fazer. Cole este pedido no Claude Code ou no Codex Desktop:
 
@@ -198,8 +200,8 @@ Se preferir fazer à mão:
 
    O marketplace continua se chamando `profills-skills`. Só o plugin mudou de nome.
 3. Confira o Node com `node --version`. Precisa ser 22.13 ou mais novo; se for menor, instale a LTS de [nodejs.org](https://nodejs.org) por cima. Depois instale o Browse, que substituiu a extensão do Claude e a do ChatGPT a partir da versão 3.0: `npx -y @opencode/browse install -a claude` no Claude Code, ou `-a codex` no Codex. O comando abre a página da extensão [opencode browse](https://chromewebstore.google.com/detail/opencode-browse/mfnicocicmmlkpjnaffgihfjhdgjkdjg): adicione-a no navegador em que o seu LinkedIn está logado.
-4. Feche e abra o assistente. As skills novas só aparecem numa conversa nova.
-5. Rode a `preparar` e peça "atualizar". Ela converte a pasta de dados para o formato novo e guarda antes uma cópia em `Profills LinkedIn/.backup/`, numa pasta com a data do dia.
+4. Feche o assistente e abra de novo na sua pasta pessoal, fora da pasta de dados. As skills novas só aparecem numa conversa nova.
+5. Rode a `preparar` e peça "atualizar". Ela muda a pasta de dados para `Profills/profills-agente`, converte a pasta para o formato novo e guarda antes uma cópia em `profills-agente/.backup/`, numa pasta com a data do dia.
 6. Deixe a `preparar` testar o navegador. Se o Browse ainda não está instalado, ela conduz e pede para reabrir mais uma vez.
 7. Revise a pasta com a [lista do guia](docs/ATUALIZAR.md#b4-revise-a-pasta-contra-o-padrão-novo): o Instagram de cada empresa, a sua identidade, a pasta `.picker` que sobrou e as notas que citam nomes antigos.
 8. Pergunte "o que eu faço hoje?". A porta `profills` responde com o roteiro.

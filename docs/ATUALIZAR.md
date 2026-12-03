@@ -30,7 +30,7 @@ Dois fatos que evitam erro:
 
 ## O que mudou
 
-O plugin mudou de nome e as skills passaram a se chamar pelo que fazem. A pasta de dados continua no mesmo lugar.
+O plugin mudou de nome e as skills passaram a se chamar pelo que fazem. A partir da versão 3.1, a pasta de dados fica em `Profills/profills-agente`, na pasta pessoal, e não mais em `Profills LinkedIn`: a `preparar` a muda de lugar com tudo dentro.
 
 | Antes | Agora | O que faz |
 |---|---|---|
@@ -85,6 +85,7 @@ Além dos nomes:
 - **Claude Code e Codex Desktop.** O mesmo plugin funciona nos dois.
 - **Navegador pelo Browse.** A partir da versão 3.0, quem abre e lê as páginas é o [Browse](https://opencode.ai/product/browse), do opencode, nos dois assistentes: um programa pequeno no computador e a extensão [opencode browse](https://chromewebstore.google.com/detail/opencode-browse/mfnicocicmmlkpjnaffgihfjhdgjkdjg) no navegador. Ele substitui a extensão Claude (Claude in Chrome) e a extensão ChatGPT, não pede conta e só fala com o navegador deste computador, então a página não abre mais "no outro PC".
 - **Pasta de dados na versão 5.** A `preparar` converte a pasta antiga e guarda uma cópia antes.
+- **Pasta de dados num lugar novo.** A partir da versão 3.1, ela fica em `Profills/profills-agente`, na pasta pessoal (`C:\Users\NOME\Profills\profills-agente` no Windows). A pasta `Profills` é a mesma em todo computador da Profills e guarda, ao lado, a pasta de outros produtos, como a `profills-secretaria`. A `preparar` leva a `Profills LinkedIn` para lá inteira, sem copiar nem juntar nada.
 - **Node 22.13 ou mais novo.** As contas das skills passaram a usar um banco local, que precisa dessa versão.
 
 ## Como funciona agora
@@ -285,7 +286,7 @@ A extensão Claude (Claude in Chrome) e a extensão ChatGPT não são mais usada
 
 As skills novas só aparecem numa conversa nova. Diga à pessoa:
 
-> Troquei o pacote das skills da Profills pelo novo e instalei o Browse. Agora feche o programa, abra de novo e cole este pedido:
+> Troquei o pacote das skills da Profills pelo novo e instalei o Browse. Agora feche o programa, abra de novo na sua pasta pessoal, e não dentro da pasta `Profills LinkedIn`, e cole este pedido:
 >
 > `Continue a atualização da Profills pela Parte B de https://raw.githubusercontent.com/profillsbrasil/profills-skills/main/docs/ATUALIZAR.md`
 
@@ -301,14 +302,15 @@ Invoque a skill `preparar` com o pedido "atualizar". Ela mostra uma tabela de no
 
 #### B2. Atualize a pasta de dados
 
-A pasta de dados fica em `Profills LinkedIn`, na pasta pessoal da pessoa (`~/Profills LinkedIn/`, ou `C:\Users\NOME\Profills LinkedIn` no Windows). A `preparar` sabe achá-la.
+A pasta de dados fica em `profills-agente`, dentro da pasta `Profills` da pasta pessoal da pessoa (`~/Profills/profills-agente/`, ou `C:\Users\NOME\Profills\profills-agente` no Windows). Até a versão 3.0 ela ficava em `Profills LinkedIn`, direto na pasta pessoal (`~/Profills LinkedIn/`, ou `C:\Users\NOME\Profills LinkedIn`). A `preparar` acha as duas.
 
 Siga a `preparar` até o fim. Na pasta antiga ela faz, nesta ordem:
 
-1. Simula a atualização e lista o que vai mudar, sem mudar nada.
-2. Explica à pessoa o que vai mudar, antes de aplicar.
-3. Guarda uma cópia do que vai reescrever em `Profills LinkedIn/.backup/<data de hoje>/`.
-4. Aplica. O que muda numa pasta antiga:
+1. Muda a pasta de lugar, de `Profills LinkedIn` para `Profills/profills-agente`, inteira e de uma vez, e diz à pessoa onde ela ficou. Se as duas já existem, ela não junta nada: segue com a nova e avisa que a antiga continua lá. Se o assistente está aberto dentro da pasta antiga, ela pede para fechar e abrir de novo na pasta pessoal. No Windows, se um programa está com um arquivo da pasta aberto, ela pede para fechá-lo e tenta de novo. Enquanto não muda, a pasta continua inteira no lugar antigo.
+2. Simula a atualização e lista o que vai mudar, sem mudar nada.
+3. Explica à pessoa o que vai mudar, antes de aplicar.
+4. Guarda uma cópia do que vai reescrever em `profills-agente/.backup/<data de hoje>/`.
+5. Aplica. O que muda numa pasta antiga:
 
    | Mudança | O que é |
    |---|---|
@@ -318,7 +320,7 @@ Siga a `preparar` até o fim. Na pasta antiga ela faz, nesta ordem:
    | As instruções da pasta passam para o `AGENTS.md` | O Claude e o Codex leem o mesmo arquivo. As notas da equipe vão junto, sem mudar uma letra. O `CLAUDE.md` fica só com a linha `@AGENTS.md`. |
    | A pasta fica marcada como versão 5 | No arquivo `.profills.json`. |
 
-5. Confere a lista de empresas e refaz o resumo da pasta.
+6. Confere a lista de empresas e refaz o resumo da pasta.
 
 Se a `preparar` parar com um problema numa linha da lista (uma empresa com o setor e o país grudados, um colchete a mais no nome), ela não grava nada e pergunta à pessoa o dado certo daquela empresa. Responda, e ela tenta de novo.
 
@@ -358,7 +360,7 @@ Peça à pessoa para dizer "o que eu faço hoje?". A porta `profills` tem de res
 
 Se a `preparar` ainda não abriu o tutorial das skills, abra você: é o arquivo `assets/como-funciona.html` da skill `profills`, na seção `#novidades`, que mostra o que mudou e a frase pronta para cada pedido. Não o leia em voz alta: deixe a pessoa olhar e pergunte se ficou alguma dúvida.
 
-Feche dizendo três coisas: que as skills estão na versão nova, onde ficou a cópia da pasta antiga (`.backup/<data>/`) e qual é o próximo passo que você recomenda, um só.
+Feche dizendo três coisas: que as skills estão na versão nova, onde ficou a pasta de dados e a cópia do que mudou nela (`profills-agente/.backup/<data>/`), e qual é o próximo passo que você recomenda, um só. Diga também que daqui em diante ela abre o assistente na pasta nova.
 
 ## Se algo travar
 
@@ -371,6 +373,7 @@ Feche dizendo três coisas: que as skills estão na versão nova, onde ficou a c
 | Depois de reabrir, as skills ainda são as antigas | A troca não terminou, ou só um dos dois assistentes foi trocado | Rode o comando do A1 no assistente em uso e refaça o A3. |
 | As skills aparecem duas vezes | O plugin antigo e o novo estão instalados juntos | Tire o antigo: `claude plugin uninstall profills-skills@profills-skills` ou `codex plugin remove profills-skills@profills-skills`. |
 | A `preparar` diz que o Node é antigo | Versão abaixo da 22.13 | Instale a LTS de [nodejs.org](https://nodejs.org) por cima e abra um terminal novo. |
+| A pasta de dados não muda de lugar | O assistente está aberto dentro da `Profills LinkedIn`, ou, no Windows, um programa está com um arquivo dela aberto | Feche o assistente e abra de novo na pasta pessoal, ou feche o programa (planilha, documento, janela do Explorador, outro terminal nessa pasta), e rode a `preparar` de novo. A pasta fica inteira no lugar antigo até mudar. |
 | A atualização da pasta parou no meio | Arquivo aberto em outro programa, disco cheio ou falta de permissão | Feche o programa que segura o arquivo e rode a `preparar` de novo. Ela termina o que faltou e não repete o que já fez. |
 | A `preparar` aponta uma linha da lista que não consegue converter | A linha antiga está ambígua | Responda o setor, o país ou o endereço certo daquela empresa. Nada é gravado até a linha fechar. |
 | O Browse está instalado, mas o teste não lê a página | Extensão em outro navegador, desligada ou sem pareamento, navegador fechado, ou o LinkedIn deslogado nele | Rode `browse status` e siga a `navegador`: ela diz qual é e conduz. |
@@ -379,7 +382,7 @@ Feche dizendo três coisas: que as skills estão na versão nova, onde ficou a c
 
 ## Como desfazer
 
-A atualização da pasta guarda em `Profills LinkedIn/.backup/<data>/` uma cópia de cada arquivo que reescreveu e um registro das pastas que moveu (`movidos.jsonl`). Para voltar uma pasta ao que era, peça ao assistente: "desfaz a atualização da pasta de dados usando a cópia de `.backup`". Ele devolve as pastas movidas, da última para a primeira, e restaura os arquivos copiados.
+A atualização da pasta guarda em `profills-agente/.backup/<data>/` uma cópia de cada arquivo que reescreveu e um registro das pastas que moveu (`movidos.jsonl`). Para voltar uma pasta ao que era, peça ao assistente: "desfaz a atualização da pasta de dados usando a cópia de `.backup`". Ele devolve as pastas movidas, da última para a primeira, e restaura os arquivos copiados.
 
 Voltar o plugin para o nome antigo não é possível: a versão antiga saiu do marketplace.
 
@@ -390,3 +393,5 @@ Para tirar o Browse: `browse uninstall` no terminal, e depois remover a extensã
 A sequência de troca da instalação antiga vem da documentação dos comandos e não foi rodada numa máquina com o plugin antigo instalado. Se um comando responder diferente do descrito, a tabela [Se algo travar](#se-algo-travar) cobre os casos conhecidos; o que não estiver nela, avise quem mantém o repositório.
 
 Do Browse, foram rodados numa máquina Linux o programa, a leitura do LinkedIn e do Instagram pelo Claude Code, uma página de teste pelo Codex CLI e o `npx -y @opencode/browse install` numa pasta pessoal vazia, até o ponto em que ele pede a extensão. Não foram rodados a espera até uma extensão recém-adicionada conectar, a instalação no Windows e no Mac e o Browse dentro do app Codex Desktop.
+
+A mudança da pasta de dados para `Profills/profills-agente` foi rodada só no Linux, pelos testes do `mover-pasta.js`. No Windows não foi rodada: a falha com um arquivo aberto em outro programa, ou com o assistente aberto dentro da pasta antiga, vem do comportamento conhecido do Windows, não de um teste.

@@ -9,7 +9,7 @@
 //          node scripts/banco.js <DADOS> --checar                 # diz se está velho, sem gravar
 //          node scripts/banco.js <DADOS> --refazer                # refaz do zero
 //          node scripts/banco.js <DADOS> --consultar "<SQL>" [--limite N]
-// Exemplo: node scripts/banco.js "$HOME/Profills LinkedIn" --consultar "SELECT count(*) AS n FROM post"
+// Exemplo: node scripts/banco.js "$HOME/Profills/profills-agente" --consultar "SELECT count(*) AS n FROM post"
 //          → {"acao":"consultar","linhas":[{"n":12}],"n_linhas":1,"truncado":false,"ok":true,...}
 // Saída: JSON em stdout. Exit 0 = ok · 1 = Node antigo, consulta recusada ou SQL inválido (campo
 // problemas) · 2 = erro de uso.

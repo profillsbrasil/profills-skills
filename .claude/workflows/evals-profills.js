@@ -65,7 +65,7 @@ const runPrompt = (e, cfg) => {
   return [
     abertura,
     'SANDBOX — regras absolutas:',
-    '- Diretório de trabalho: ' + runDir + '/repo (repo git com linkedin-data/ na raiz). Caminhos absolutos a partir dele. NUNCA leia nem escreva em ' + REPO + '/linkedin-data, em ~/Profills LinkedIn, em ~/.config nem em ~/.claude; o que a skill mandar gravar em ~/.config vai em ' + runDir + '/repo/config/ (diga isso no transcript).',
+    '- Diretório de trabalho: ' + runDir + '/repo (repo git com linkedin-data/ na raiz). Caminhos absolutos a partir dele. NUNCA leia nem escreva em ' + REPO + '/linkedin-data, em ~/Profills LinkedIn, em ~/Profills, em ~/.config nem em ~/.claude (script com a opção --home roda com --home ' + runDir + '/repo/home-sandbox); o que a skill mandar gravar em ~/.config vai em ' + runDir + '/repo/config/ (diga isso no transcript).',
     '- A data de hoje neste caso é ' + HOJE + ': use-a em toda data que gravar e passe --hoje ' + HOJE + ' aos scripts da skill que aceitam a flag.',
     '- O disco do sandbox já reflete o estado inicial do caso dentro de repo/. O "(Contexto: ...)" do pedido vence para tudo o que está fora do sandbox (~/.claude, ~/.agents, comandos claude/npx, tools) e para o que o usuário responde. Não invente estado além disso.',
     '- AskUserQuestion indisponível: escreva no transcript a pergunta exata, as opções e a recomendada, marcada [PERGUNTA], e siga com a recomendada (ou com a resposta que o contexto já dá).',
