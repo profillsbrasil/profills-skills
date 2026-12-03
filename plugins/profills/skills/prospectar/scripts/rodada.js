@@ -5,7 +5,7 @@
 // banco.js do plugin atualiza antes), diz quantas páginas a rodada ainda pode abrir hoje e lista os relatórios
 // com mais de RETENCAO_DIAS dias. Não navega, não apaga nada e só grava o banco derivado.
 // Uso:     node scripts/rodada.js <DADOS> [--dias 30] [--hoje AAAA-MM-DD]
-// Exemplo: node scripts/rodada.js "$HOME/Profills LinkedIn"
+// Exemplo: node scripts/rodada.js "$HOME/Profills/profills-agente"
 //          → {"fontes":{...},"suprimidos":{...},"concorrentes":[{"empresa":"Alfa Envase","rede":"linkedin","url":…,"comentarios":14}],"limites":{...},"antigos":[],"ok":true}
 // Saída: JSON em stdout. Exit 0 = ok · 1 = Node antigo, fontes.md ou suprimidos.md com linha ilegível (campo
 // problemas) · 2 = erro de uso.

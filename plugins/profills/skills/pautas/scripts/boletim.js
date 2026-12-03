@@ -9,7 +9,7 @@
 // a cobertura agregada das contas e a soma dos posts novos; engajamento de redes diferentes nunca se soma.
 // Só grava o banco derivado: rodar duas vezes no mesmo estado dá a mesma saída.
 // Uso:     node scripts/boletim.js <DADOS> [--hoje AAAA-MM-DD]
-// Exemplo: node scripts/boletim.js "$HOME/Profills LinkedIn" --hoje 2026-08-24
+// Exemplo: node scripts/boletim.js "$HOME/Profills/profills-agente" --hoje 2026-08-24
 //          → {"acao":"boletim","rodada":{"data":"2026-08-24","faltam_coletar":[]},"empresas":[{"nome":…,"cobertura":…,"contas":[…]}],"cobertura":{...},"ok":true}
 //          rodada.situacao diz o que fazer com a seleção: de_hoje, anterior_por_terminar, anterior_sem_boletim, anterior_com_boletim.
 // Saída: JSON em stdout. Exit 0 = ok · 1 = Node antigo, índice, seleção ou coleta com data depois de hoje impedem o boletim (campo problemas) · 2 = erro de uso.

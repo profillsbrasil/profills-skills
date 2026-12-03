@@ -13,7 +13,7 @@
 // de novo depois de cair no meio termina o que faltou.
 // Para desfazer um movimento, leia movidos.jsonl de baixo para cima e mova cada "para" de volta a "de".
 // Uso:     node scripts/migrar.js <DADOS> [--aplicar] [--hoje AAAA-MM-DD]
-// Exemplo: node scripts/migrar.js "$HOME/Profills LinkedIn"
+// Exemplo: node scripts/migrar.js "$HOME/Profills/profills-agente"
 //          → {"dados":"...","versao_atual":1,"versao_alvo":5,"acoes":[{"tipo":"converter_indice",...}],"ok":true}
 // Saída: JSON em stdout. Exit 0 = ok · 1 = alguma linha ou pasta não deu para converter ou a gravação
 // parou no meio (campo erro) · 2 = erro de uso. avisos[] não impede a migração.

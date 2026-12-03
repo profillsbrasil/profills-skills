@@ -9,7 +9,7 @@
 // grava nada (nem o AGENTS.md) e manda rodar o migrar.js, que leva o texto para o AGENTS.md.
 // Idempotente: no mesmo estado não grava nada, e a data "Estado em" só muda quando o mapa muda.
 // Uso:     node scripts/mapa.js <DADOS> [--hoje AAAA-MM-DD]
-// Exemplo: node scripts/mapa.js "$HOME/Profills LinkedIn"
+// Exemplo: node scripts/mapa.js "$HOME/Profills/profills-agente"
 //          → {"arquivo":".../AGENTS.md","criado":false,"fixo_atualizado":false,"mapa_atualizado":true,"import_claude":"ok","mapa":{...},"ok":true}
 // Saída: JSON em stdout. Exit 0 = ok (problema no índice entra no mapa, não falha) · 1 = não deu
 // para gravar, os marcadores estão quebrados ou o CLAUDE.md está no formato antigo (campo erro) · 2 = erro de uso.

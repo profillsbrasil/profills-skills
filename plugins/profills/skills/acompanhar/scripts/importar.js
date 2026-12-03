@@ -7,7 +7,7 @@
 // Qualquer dúvida sobre o dado (célula vazia ou ilegível, mesmo nome com outra página) vira problema
 // com o ID e a linha da planilha, e nada é gravado. Idempotente: rodar de novo não muda nenhum byte.
 // Uso:     node scripts/importar.js <planilha.xlsx> <DADOS>/refs [--aplicar] [--pular <ID>]... [--hoje AAAA-MM-DD]
-// Exemplo: node scripts/importar.js concorrentes.xlsx "$HOME/Profills LinkedIn/refs"
+// Exemplo: node scripts/importar.js concorrentes.xlsx "$HOME/Profills/profills-agente/refs"
 //          → {"novas":[...],"ja_existem":[],"sem_linkedin":[...],"perfil_pessoal":[...],"problemas":[],"ok":true}
 // Saída: JSON em stdout. Exit 0 = ok · 1 = há problemas[] (nada gravado) · 2 = erro de uso, arquivo que não é .xlsx ou planilha corrompida.
 
