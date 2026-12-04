@@ -341,7 +341,7 @@ function pagina(dados) {
 <p>Dados públicos lidos na rede, nos posts abaixo, para contato comercial individual. O texto dos comentários não foi guardado: fica a leitura e o link.</p>
 <ul class="origens">${origens}</ul>
 ${fora ? `<p class="fora">Ficaram de fora ${esc(fora)}.</p>` : ''}
-<p class="regra">Aborde pela própria rede, à mão, uma pessoa por vez, dizendo onde viu o comentário. Telefone de perfil não é para WhatsApp frio. Quem pedir para não ser contatado sai da lista: diga no chat.</p></header>
+<p class="regra">Aborde pela própria rede, uma pessoa por vez, dizendo onde viu o comentário. Se preferir, peça no chat e o assistente manda a mensagem que você aprovar. Telefone de perfil não é para WhatsApp frio. Quem pedir para não ser contatado sai da lista: diga no chat.</p></header>
 <main>${tabela}</main>
 </div>
 <script>(${navegador.toString()})();</script>

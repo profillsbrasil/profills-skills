@@ -4,10 +4,11 @@ description: >-
   Gera 3-5 rascunhos de post de LinkedIn ou Instagram na voz do usuário,
   inspirados no catálogo das empresas que ele acompanha.
   Use para "gera um post sobre X", "escreve inspirado no que a Y postou",
-  "ideias de post sobre [tema]", "transforma o catálogo em posts". Não use
+  "ideias de post sobre [tema]", "transforma o catálogo em posts", "publica
+  ou agenda esse post". Não use
   para catalogar (acompanhar) nem para criar a identidade (identidade).
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   author: othavio
   license: MIT
 ---
@@ -29,7 +30,7 @@ Quem usa esta skill é o comercial, que não é dev. Ele pode não saber o que e
 - Mostre o post como ele vai ficar. Cada opção é um card no formato do feed da rede, numa página que abre no navegador dele (`references/pagina-variacoes.md`). Ele bate o olho, copia no card e entende o que vai publicar.
 - Pergunte com opções (intenção `perguntar`), em linguagem simples, com a opção recomendada e o porquê. Ofereça as escolhas prontas: qual ângulo, mais curto, outro gancho.
 - Preencha os `[campos]` do rascunho (nome, número, quem fez) com o dado real dele antes de finalizar. Eles ficam no rascunho de propósito: você pergunta com jeito e completa junto com ele.
-- Feche cada resposta com uma sugestão de próximo passo ("quer que eu ajuste o tom?", "monto a ideia da foto?"), até o post estar pronto para colar.
+- Feche cada resposta com uma sugestão de próximo passo ("quer que eu ajuste o tom?", "monto a ideia da foto?"), até o post estar pronto. Com o post pronto, ofereça publicar ou agendar por ele (passo 10).
 
 ## As palavras da resposta
 
@@ -185,6 +186,18 @@ Concluído quando cada arquivo existe no disco no formato acima, o script devolv
 Pedidos de iteração ("encurta o B", "troca o gancho", "deixa mais direto") mexem só no trecho afetado. Mude o texto da variação no `variacoes.json`, rode o script e reabra a página. Se a variação já foi salva no passo 8, reescreva o arquivo dela em `DADOS/drafts/`, no mesmo caminho.
 
 Concluído quando a página mostra o ajuste, o arquivo em `DADOS/drafts/` bate com o texto do `variacoes.json` e o `checar-formato.js` volta `ok: true` no arquivo reescrito.
+
+### 10. Publique ou agende, se ele pedir
+
+Com o post salvo, a última sugestão é esta: "quer que eu publique ou agende para você?". Ele também pode pedir depois, em outra conversa ("agenda o post da farinha para segunda às 8h"): ache o arquivo em `DADOS/drafts/` pelo tema e siga daqui.
+
+1. Leia `../navegador/references/agir.md`, que tem as regras de toda ação na conta dele, e siga-o.
+2. Junte o que a ação pede: o arquivo de `DADOS/drafts/` de cada rede, a conta (o perfil dele ou a página da empresa), a data e a hora, e as imagens na ordem. O que ele já disse não se pergunta de novo; o que falta, pergunte de uma vez (intenção `perguntar`). No Instagram o post pede a mídia: sem imagem, peça os arquivos.
+3. Rode o `checar-formato.js` no arquivo. Com `ok: false`, conserte com ele antes (passo 9): post reprovado não sai.
+4. Prepare o navegador (intenção `invocar-skill`, skill `navegador`) e publique ou agende pelo "Como" do `agir.md`. O texto é o que vem depois da cerca `---` do arquivo, sem retoque.
+5. Depois de conferir na tela, acrescente ao arquivo, antes da cerca, a linha de contexto `Publicado: <AAAA-MM-DD HH:MM> · <link>` ou `Agendado: <AAAA-MM-DD HH:MM> · <conta>`.
+
+Concluído quando a tela da rede mostra o post publicado ou na fila de agendados, o arquivo tem a linha `Publicado:` ou `Agendado:`, e ele recebeu o link ou a data confirmada. Se a rede parou a ação, concluído quando ele sabe o que saiu e o que não saiu.
 
 ## Restrições de formato
 

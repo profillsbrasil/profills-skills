@@ -48,7 +48,7 @@ const FERRAMENTAS = [
   { nome: 'exec_command / spawn_agent', harness: 'codex', padrao: /\b(exec_command|spawn_agent|wait_agent)\b/ },
   { nome: 'codex plugin', harness: 'codex', padrao: /\bcodex plugin\b/ },
   // O Browse é o navegador dos dois harnesses, e a API dele mora em docs/harness/browse.md.
-  { nome: 'Browse (API do execute)', harness: 'browse', padrao: /\bpage\.(evaluate|goto|title|url|screenshot|keyboard|mouse|getByRole|waitForTimeout)\b|\b(snapshot|handoff)\(/ },
+  { nome: 'Browse (API do execute)', harness: 'browse', padrao: /\bpage\.(evaluate|goto|title|url|screenshot|keyboard|mouse|getByRole|getByLabel|locator|waitForTimeout)\b|\bsetInputFiles\b|\b(snapshot|handoff)\(/ },
   { nome: 'browse (comando)', harness: 'browse', padrao: /\bbrowse (install|status|pair|uninstall|update|mcp|execute|tabs)\b|@opencode\/browse/ },
 ];
 

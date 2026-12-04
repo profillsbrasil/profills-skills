@@ -17,6 +17,8 @@ Cada linha da tabela traz a ferramenta, como saber que ela falta, o que fazer se
 | `ler-pagina` | Linha `ler-pagina` do [`browse.md`](browse.md) | Vai para `navegador-pronto` | Verificado |
 | `rodar-js` | Linha `rodar-js` do [`browse.md`](browse.md): `page.evaluate` dentro do `mcp__browse__execute`, no escopo da própria página | Sem ela, leia com `ler-pagina` e registre na nota que a leitura foi à mão | Verificado em páginas reais do LinkedIn e do Instagram em 2026-12-01 |
 | `clicar` | Linha `clicar` do [`browse.md`](browse.md) | Vai para `navegador-pronto` | Verificado na ferramenta |
+| `preencher` | Linha `preencher` do [`browse.md`](browse.md) | Vai para `navegador-pronto` | Verificado numa página de teste; nas redes, não medido |
+| `anexar-arquivo` | Linha `anexar-arquivo` do [`browse.md`](browse.md). Copie antes os arquivos para a pasta do Browse com a ferramenta `Bash` | Não anexou: entregue ao comercial o caminho dos arquivos, na ordem, e ele anexa na tela aberta | Verificado numa página de teste no Linux; nas redes, não medido |
 | `rolar` | Linha `rolar` do [`browse.md`](browse.md) | Clique em "Exibir mais resultados" (intenção `clicar`); sem isso, pare a coleta com o que carregou | Verificado |
 | `capturar-tela` | Linha `capturar-tela` do [`browse.md`](browse.md). Copie o arquivo da pasta temporária para o destino com a ferramenta `Bash` | Falhou ou não gravou: `screenshot: null`, como manda a tabela de erros da `navegacao.md` | Verificado no Linux |
 | `fechar-aba` | Linha `fechar-aba` do [`browse.md`](browse.md), só nas abas que a sessão abriu | — | Verificado |

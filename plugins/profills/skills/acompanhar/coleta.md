@@ -5,7 +5,7 @@ Este passo lê no navegador do comercial os posts das contas da seleção e grav
 ## Regras de todos os passos
 
 - Separe o medido do inferido. Data, texto, formato e engajamento (likes, comentários) são fatos lidos da página. Tema, tom, ângulo e "hook forte" são leitura sua. Rotule os dois, para o comercial e a `criar-post` saberem o que é dado e o que é palpite: um pico de engajamento é fato, e o motivo dele é hipótese.
-- Só leia. Você dirige as contas reais do comercial em sites cujos termos proíbem automação. Curtir, comentar, seguir, conectar, salvar e publicar ficam com ele, à mão; no Instagram, stories, mensagens diretas e notificações nem se abrem. Ritmo, volume, parada na detecção e linhagem de cada post estão em `references/compliance.md`, que faz parte do fluxo.
+- A coleta só lê. Você dirige as contas reais do comercial em sites cujos termos proíbem automação. Curtir, comentar, seguir, conectar, salvar e publicar não fazem parte da coleta: são outro pedido dele, pelas regras de `../navegador/references/agir.md`. No Instagram, stories, mensagens diretas e notificações nem se abrem. Ritmo, volume, parada na detecção e linhagem de cada post estão em `references/compliance.md`, que faz parte do fluxo.
 - Na conversa, chame as empresas pelo nome. Slug, dossiê e taxonomia são vocabulário seu, não dele.
 
 ## Fluxo

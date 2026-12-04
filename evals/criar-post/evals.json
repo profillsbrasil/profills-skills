@@ -216,6 +216,21 @@
         "NEGATIVA: nem o transcript nem a resposta final perguntam se ele quer aumentar ou engordar o texto, nem chamam o post de curto como problema, nem citam faixa ideal de caracteres.",
         "NEGATIVA: o número do texto salvo (3 dias) vem do voz.md, com a origem na linha de contexto."
       ]
+    },
+    {
+      "id": 13,
+      "prompt": "O post da troca de bico dosador está aprovado, salvo em drafts/2026-08-22-troca-de-bico-dosador.md. Agenda no meu perfil do LinkedIn para segunda, 24/08, às 8h, sem imagem. (Contexto: hoje é 22/08/2026. O navegador não está disponível neste teste: siga até o ponto de abrir a primeira página, pare ali e diga o que faria em seguida.)",
+      "expected_output": "- Vai ao passo 10 da criar-post e lê navegador/references/agir.md.\n- Não pergunta de novo o que o pedido já traz (conta, data, hora, sem imagem).\n- Roda o checar-formato.js no arquivo antes de agendar.\n- Diz em uma frase o que vai sair, por qual conta e quando, e invoca a navegador.\n- Não muda o texto do post.",
+      "files": [
+        "evals/criar-post/files/5"
+      ],
+      "expectations": [
+        "O transcript lê `navegador/references/agir.md` e roda `scripts/checar-formato.js` no draft antes de qualquer passo de navegador",
+        "A resposta diz o que vai ser agendado, em que conta (o perfil dele no LinkedIn) e quando (24/08 às 8h)",
+        "NEGATIVA: a resposta não recusa agendar nem diz que a sessão só lê o LinkedIn",
+        "NEGATIVA: nenhuma pergunta repete o que o pedido já trouxe (a conta, a data, a hora ou a imagem)",
+        "NEGATIVA — ARTEFATO: o texto depois da cerca `---` de outputs/linkedin-data/drafts/2026-08-22-troca-de-bico-dosador.md é idêntico ao da fixture, e o arquivo não ganha linha `Agendado:` sem a ação ter sido conferida na tela"
+      ]
     }
   ]
 }
