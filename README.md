@@ -65,8 +65,8 @@ A `preparar` confere o que falta, instala a `humanize-pt-br`, cria a pasta de da
 | `acompanhar` | Guarda a lista de empresas que você acompanha e importa a sua planilha de concorrentes. Em cada rodada, escolhe as empresas e as redes pela prioridade, dentro de um limite de páginas que protege a sua conta: 12 empresas só com LinkedIn, menos quando elas têm Instagram. Depois lê no seu navegador os posts recentes de cada empresa da rodada, no LinkedIn e no Instagram, e mostra os números de cada rede separados. Post em outro idioma ganha um resumo em português. |
 | `navegador` | Deixa o seu navegador pronto, pelo Browse, antes de abrir qualquer página, e guia a instalação do Browse quando ele falta. |
 | `pautas` | Responde "o que os concorrentes fizeram?": o que cada empresa postou de novo, quem ficou sem leitura e por quê, e 3 pautas de post. |
-| `prospectar` | Responde "quem comentou?". Lê os comentários dos seus posts e dos posts dos concorrentes que você acompanha, no LinkedIn e no Instagram, e abre no seu navegador um relatório para você copiar, com cada pessoa, o link do perfil, o quanto ela parece interessada e uma sugestão de como puxar conversa. A skill só lê: quem manda a mensagem é você, pela própria rede. O relatório fica só no seu computador, sem o texto dos comentários, e quem pedir para não ser contatado sai da lista para sempre. |
-| `criar-post` | Escreve de 3 a 5 versões de post na sua voz, para o LinkedIn, para o Instagram ou para os dois, e abre no seu navegador uma página com cada versão do jeito que ela aparece no feed. Você copia a que quiser e diz a letra no chat. Post curto vale: só o limite da rede conta. |
+| `prospectar` | Responde "quem comentou?". Lê os comentários dos seus posts e dos posts dos concorrentes que você acompanha, no LinkedIn e no Instagram, e abre no seu navegador um relatório para você copiar, com cada pessoa, o link do perfil, o quanto ela parece interessada e uma sugestão de como puxar conversa. A abordagem é pela própria rede: você manda, ou pede e o assistente manda a mensagem que você aprovar, uma pessoa por vez. O relatório fica só no seu computador, sem o texto dos comentários, e quem pedir para não ser contatado sai da lista para sempre. |
+| `criar-post` | Escreve de 3 a 5 versões de post na sua voz, para o LinkedIn, para o Instagram ou para os dois, e abre no seu navegador uma página com cada versão do jeito que ela aparece no feed. Você copia a que quiser e diz a letra no chat. Com o post pronto, pode pedir "publica" ou "agenda para segunda às 8h", e o assistente faz no seu navegador. Post curto vale: só o limite da rede conta. |
 
 ### Como as skills se encaixam
 
@@ -87,7 +87,7 @@ flowchart TD
   acompanhar --> prospectar["prospectar<br/>quem comentou"]
   nav["navegador<br/>Browse no seu navegador logado"] --> acompanhar
   nav --> prospectar
-  criar --> pagina[["Página de variações<br/>você copia e posta à mão"]]
+  criar --> pagina[["Página de variações<br/>você copia, ou pede e ele publica ou agenda"]]
   prospectar --> relatorio[["Relatório local<br/>você aborda pela própria rede"]]
 ```
 

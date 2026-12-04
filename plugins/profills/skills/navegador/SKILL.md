@@ -7,7 +7,7 @@ description: >-
   falta ou não responde. A acompanhar e a prospectar invocam antes da
   primeira página; a preparar, para o teste.
 metadata:
-  version: 0.3.0
+  version: 0.4.0
   author: othavio
   license: MIT
 ---
@@ -40,6 +40,6 @@ Toda página abre no navegador do próprio comercial, o mesmo em que o LinkedIn 
 
 Mexa só nas abas que esta sessão abriu, pelo id exato, e feche-as pela intenção `fechar-aba` quando o trabalho acabar. As abas abrem em segundo plano, num grupo recolhido: o comercial não vê a página aparecer, e isso é esperado. Diga a ele onde olhar se quiser acompanhar. Na primeira aba da sessão, avise também da barra de depuração que o navegador mostra, como manda o `browse.md`.
 
-## Só leitura
+## Ler e agir
 
-O navegador é do comercial, com as contas dele. O trabalho é abrir página e ler; curtir, comentar, conectar, publicar e mandar mensagem ficam com ele. Diante de login pedido, captcha ou aviso de "atividade incomum", pare e devolva a aba ao comercial pelo jeito que o `browse.md` descreve, sem tentar contornar.
+O navegador é do comercial, com as contas dele. Abrir página e ler é o trabalho de sempre. Publicar, agendar, curtir, comentar, seguir, conectar e mandar mensagem a sessão faz quando ele pede na conversa, pelas regras de `references/agir.md`: leia o arquivo antes da primeira ação. Diante de login pedido, captcha ou aviso de "atividade incomum", pare e devolva a aba ao comercial pelo jeito que o `browse.md` descreve, sem tentar contornar.

@@ -74,7 +74,7 @@ Para abrir e ler uma página (o site da empresa, uma notícia, a página da empr
 2. Abra e leia cada página pelas intenções `abrir-pagina` e `ler-pagina`.
 3. Quando a pesquisa acabar, feche as abas que você abriu (intenção `fechar-aba`).
 
-No LinkedIn e no Instagram, só leia: nada de seguir, curtir ou comentar. Abra só a página da empresa, e só quando a busca não trouxe o que falta.
+No LinkedIn e no Instagram, a lista só lê: seguir, curtir ou comentar não fazem parte dela. Abra só a página da empresa, e só quando a busca não trouxe o que falta.
 
 Se o navegador não ficar pronto (ele não está instalado e o comercial não quer instalar agora), siga só com o que a busca mostrou e diga em uma frase o que ficou sem ler. O id fica `—`, e o que dependia da página fica `[a confirmar]` na ficha.
 

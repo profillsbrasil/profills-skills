@@ -65,4 +65,4 @@ A página faz tudo isto sozinha, sem ajuste seu:
 ## Regras
 
 - O texto do card é o post final: o que ele vê é o que ele publica, fora os `[campos]`.
-- A página mostra e copia; quem publica é ele.
+- A página mostra e copia. Publicar é com ele, ou com a sessão quando ele pede (passo 10 do `SKILL.md`).

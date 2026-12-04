@@ -81,7 +81,8 @@ Além dos nomes:
 - **Instagram.** A lista de empresas guarda o Instagram de cada uma, a coleta lê as duas redes e o post sai para o LinkedIn, para o Instagram ou para os dois. Os números de cada rede nunca se somam.
 - **Página de variações.** As versões do post abrem numa página no navegador, do jeito que aparecem no feed, com um botão Copiar em cada uma. Você diz a letra no chat. O "picker" antigo, que abria um programinha local, saiu.
 - **Post sem tamanho mínimo.** Só contam o limite da rede e o trecho que aparece antes do "ver mais".
-- **Prospecção.** A `prospectar` lê quem comentou e abre um relatório local com o link do perfil, o interesse de cada pessoa e uma sugestão de abertura. Ela só lê: a mensagem quem manda é você.
+- **Prospecção.** A `prospectar` lê quem comentou e abre um relatório local com o link do perfil, o interesse de cada pessoa e uma sugestão de abertura. A mensagem você manda, ou pede e o assistente manda a que você aprovar.
+- **Publicar e agendar.** A partir da versão 3.2, o assistente publica ou agenda o post pronto quando você pede, e também curte, comenta, segue, conecta e manda mensagem a pedido seu. Antes ele só lia as duas redes.
 - **Claude Code e Codex Desktop.** O mesmo plugin funciona nos dois.
 - **Navegador pelo Browse.** A partir da versão 3.0, quem abre e lê as páginas é o [Browse](https://opencode.ai/product/browse), do opencode, nos dois assistentes: um programa pequeno no computador e a extensão [opencode browse](https://chromewebstore.google.com/detail/opencode-browse/mfnicocicmmlkpjnaffgihfjhdgjkdjg) no navegador. Ele substitui a extensão Claude (Claude in Chrome) e a extensão ChatGPT, não pede conta e só fala com o navegador deste computador, então a página não abre mais "no outro PC".
 - **Pasta de dados na versão 5.** A `preparar` converte a pasta antiga e guarda uma cópia antes.
@@ -117,7 +118,7 @@ flowchart TD
   nav["navegador<br/>Browse no seu navegador logado"] --> acompanhar
   nav --> prospectar
 
-  criar --> pagina[["Página de variações<br/>você copia e posta à mão"]]
+  criar --> pagina[["Página de variações<br/>você copia, ou pede e ele publica ou agenda"]]
   prospectar --> relatorio[["Relatório local<br/>você aborda pela própria rede"]]
 ```
 
