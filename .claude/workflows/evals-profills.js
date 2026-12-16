@@ -11,7 +11,7 @@ export const meta = {
 }
 
 // ---- parâmetros -----------------------------------------------------------
-const REPO = '/home/othavio/Work/profills-skills'
+const REPO = '/home/othavio/Projects/profills/profills-skills'
 const SKILLS = REPO + '/plugins/profills/skills'
 const EVALS = REPO + '/evals'
 const TODAS = ['profills', 'acompanhar', 'criar-post', 'identidade', 'navegador', 'preparar', 'pautas', 'prospectar']
