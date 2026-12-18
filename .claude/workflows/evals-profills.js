@@ -61,7 +61,7 @@ const plano = await agent([
   'Rode o comando abaixo exatamente como está, sem mudar nada nele, e devolva no StructuredOutput o JSON que ele imprime, campo por campo. Não leia nem prepare mais nada.',
   'Se ele sair com erro: evals, sem_baseline, skills_com_casos e ignorados vazios, snapshot vazio, contagem toda zero e a saída de erro no campo erro.',
   comandoPlano,
-].join('\n'), { label: 'preparar', phase: 'Preparar', schema: PLAN, model: 'sonnet', effort: 'low' })
+].join('\n'), { label: 'preparar', phase: 'Preparar', schema: PLAN, model: 'opus', effort: 'low' })
 if (!plano || plano.erro) throw new Error('preparação falhou' + (plano ? ': ' + plano.erro : ''))
 log(plano.evals.length + ' evals preparados; baseline ' + baseline)
 if (seco || !plano.evals.length) return { iteration: IT, baseline, workspace: WS, seco, contagem: plano.contagem, casos: plano.evals.map(e => e.skill + '#' + e.id) }
@@ -116,6 +116,6 @@ const agg = await agent([
   'SOMENTE LEITURA fora de ' + WS + '.' + (baseTerminou.length ? ' Primeiro guarde no cache o baseline que terminou, com este comando exatamente: ' + ['node', q(EVALS + '/plano.js'), 'guardar', '--ws', q(WS), '--iteracao', iteration, '--terminou', q(baseTerminou.join(','))].join(' ') : ''),
   'Para cada skill em ' + JSON.stringify(plano.skills_com_casos) + ': cd ' + SC + ' && python -m scripts.aggregate_benchmark ' + WS + '/<skill>/' + IT + ' --skill-name <skill>; depois python ' + SC + '/eval-viewer/generate_review.py ' + WS + '/<skill>/' + IT + ' --skill-name <skill> --benchmark ' + WS + '/<skill>/' + IT + '/benchmark.json --static ' + WS + '/viewer-<skill>-' + IT + '.html' + (iteration > 1 ? ' --previous-workspace ' + WS + '/<skill>/iteration-' + (iteration - 1) : '') + ' (sem ponto no fim dos caminhos).',
   'O benchmark.json usa as configs em ordem alfabética: atual = primária, baseline = comparação, então delta positivo = melhora. Depois monte, lendo os grading.json de ' + WS + '/<skill>/' + IT + ' (só os casos desta rodada), uma tabela markdown skill | atual (passou/total, %) | baseline (passou/total, %) com linha TOTAL, mais a lista das asserções que a versão atual falhou (skill, eval, texto curto) e a lista dos evals marcados eval_fraco. Grave em ' + WS + '/resumo-' + IT + '.md e devolva a tabela e os caminhos dos viewers.',
-].join('\n'), { label: 'agregar', phase: 'Agregar', schema: AGG, model: 'sonnet' })
+].join('\n'), { label: 'agregar', phase: 'Agregar', schema: AGG, model: 'opus', effort: 'low' })
 
 return { iteration: IT, baseline, workspace: WS, contagem: plano.contagem, resumo: agg ? agg.tabela_md : null, viewers: agg ? agg.viewers : [], sem_grade: semGrade, por_eval: ok.map(r => ({ eval: r.skill + '#' + r.id, atual: r.grade ? r.grade.passou_atual : null, baseline: r.grade ? r.grade.passou_baseline : null, n: r.grade ? r.grade.n : null, fraco: r.grade ? r.grade.eval_fraco : null })) }
