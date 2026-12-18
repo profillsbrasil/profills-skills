@@ -1,9 +1,9 @@
 export const meta = {
   name: 'evals-profills',
   description: 'Roda os evals das skills profills (versão atual × baseline git) em sandbox, nota por asserção e agrega o benchmark',
-  whenToUse: 'Depois de mudar uma skill do plugin profills: Workflow({name: "evals-profills", args: {skills: ["criar-post"], baseline: "main", iteration: 2}}). Sem args roda as 8 contra main.',
+  whenToUse: 'Depois de mudar uma skill do plugin profills: Workflow({name: "evals-profills", args: {skills: ["criar-post"], baseline: "main", iteration: 2}}). Roda só os casos que o diff contra o baseline toca e reaproveita o baseline em cache; todos: true roda todos os casos das skills pedidas (sem skills, as 8); seco: true só conta os agentes.',
   phases: [
-    { title: 'Preparar', detail: 'plano a partir dos evals.json, snapshot do baseline, sandbox por run' },
+    { title: 'Preparar', detail: 'evals/plano.js: casos tocados pelo diff, snapshot do baseline, sandbox por run, baseline em cache' },
     { title: 'Rodar', detail: 'skill atual × baseline, Sonnet, sandbox isolado' },
     { title: 'Notar', detail: 'grader Opus por eval com as expectations do evals.json' },
     { title: 'Agregar', detail: 'aggregate_benchmark + viewer estático por skill' },
@@ -22,15 +22,25 @@ const WS = (args && args.ws) || (REPO + '/../profills-evals-workspace')
 const SC = (args && args.sc) || '/home/othavio/.claude/plugins/marketplaces/claude-plugins-official/plugins/skill-creator/skills/skill-creator'
 const IT = 'iteration-' + iteration
 const HOJE = (args && args.hoje) || '2026-08-24' // data congelada: fixtures e expectations usam datas literais
+const todos = !!(args && args.todos) // sem ele, só os casos que o diff toca (ver evals/plano.js)
+const seco = !!(args && args.seco)   // só conta os agentes que a rodada usaria, sem rodar nenhum além do preparar
+const MODELO_RUN = 'sonnet'
+const VERSAO_PROMPT_RUN = 'v1' // entra na chave do cache do baseline: suba quando o runPrompt mudar
 
 // ---- schemas ----------------------------------------------------------------
+const N = { type: 'integer' }
 const PLAN = { type: 'object', properties: {
   evals: { type: 'array', items: { type: 'object', properties: {
-    skill: { type: 'string' }, id: { type: 'integer' }, name: { type: 'string' }, dir: { type: 'string' },
-  }, required: ['skill', 'id', 'name', 'dir'] } },
+    skill: { type: 'string' }, id: N, name: { type: 'string' }, dir: { type: 'string' }, base_em_cache: { type: 'boolean' },
+  }, required: ['skill', 'id', 'name', 'dir', 'base_em_cache'] } },
   snapshot: { type: 'string' },
-  sem_baseline: { type: 'array', items: { type: 'string' }, description: 'skills pedidas sem pasta no snapshot' },
-}, required: ['evals', 'snapshot', 'sem_baseline'] }
+  sem_baseline: { type: 'array', items: { type: 'string' } },
+  skills_com_casos: { type: 'array', items: { type: 'string' } },
+  ignorados: { type: 'array', items: { type: 'string' } },
+  contagem: { type: 'object', properties: { casos: N, casos_pedidos: N, base_em_cache: N, total: N, antes_desta_mudanca: N },
+    required: ['casos', 'casos_pedidos', 'base_em_cache', 'total', 'antes_desta_mudanca'] },
+  erro: { type: 'string' },
+}, required: ['evals', 'snapshot', 'sem_baseline', 'skills_com_casos', 'ignorados', 'contagem'] }
 const RUN = { type: 'object', properties: {
   transcript: { type: 'string' }, arquivos_em_outputs: { type: 'integer' }, terminou: { type: 'boolean' },
 }, required: ['transcript', 'arquivos_em_outputs', 'terminou'] }
@@ -87,8 +97,8 @@ const gradePrompt = (e) => [
 phase('Rodar')
 const resultados = await pipeline(
   plano.evals,
-  e => parallel(['atual', 'baseline'].map(cfg => () =>
-    agent(runPrompt(e, cfg), { label: 'run:' + e.skill + '#' + e.id + (cfg === 'atual' ? ':atual' : ':base'), phase: 'Rodar', schema: RUN, model: 'sonnet' })
+  e => parallel((e.base_em_cache ? ['atual'] : ['atual', 'baseline']).map(cfg => () =>
+    agent(runPrompt(e, cfg), { label: 'run:' + e.skill + '#' + e.id + (cfg === 'atual' ? ':atual' : ':base'), phase: 'Rodar', schema: RUN, model: MODELO_RUN })
   )).then(rs => ({ e, runs: rs })),
   ({ e, runs }) => agent(gradePrompt(e), { label: 'grade:' + e.skill + '#' + e.id, phase: 'Notar', schema: GRADE, model: 'opus' })
     .then(g => ({ skill: e.skill, id: e.id, runs_ok: runs.filter(Boolean).length, grade: g }))
@@ -100,8 +110,9 @@ if (semGrade.length) log('grader null: ' + semGrade.join(', '))
 // ---- fase 3: agregar -------------------------------------------------------
 phase('Agregar')
 const agg = await agent([
-  'SOMENTE LEITURA fora de ' + WS + '. Para cada skill em ' + JSON.stringify(skills) + ': cd ' + SC + ' && python -m scripts.aggregate_benchmark ' + WS + '/<skill>/' + IT + ' --skill-name <skill>; depois python ' + SC + '/eval-viewer/generate_review.py ' + WS + '/<skill>/' + IT + ' --skill-name <skill> --benchmark ' + WS + '/<skill>/' + IT + '/benchmark.json --static ' + WS + '/viewer-<skill>-' + IT + '.html' + (iteration > 1 ? ' --previous-workspace ' + WS + '/<skill>/iteration-' + (iteration - 1) : '') + ' (sem ponto no fim dos caminhos).',
-  'O benchmark.json usa as configs em ordem alfabética: atual = primária, baseline = comparação, então delta positivo = melhora. Depois monte, lendo os grading.json, uma tabela markdown skill | atual (passou/total, %) | baseline (passou/total, %) com linha TOTAL, mais a lista das asserções que a versão atual falhou (skill, eval, texto curto) e a lista dos evals marcados eval_fraco. Grave em ' + WS + '/resumo-' + IT + '.md e devolva a tabela e os caminhos dos viewers.',
+  'SOMENTE LEITURA fora de ' + WS + '. Primeiro guarde no cache o baseline que rodou: node ' + REPO + '/evals/plano.js guardar --ws ' + WS + '.',
+  'Para cada skill em ' + JSON.stringify(plano.skills_com_casos) + ': cd ' + SC + ' && python -m scripts.aggregate_benchmark ' + WS + '/<skill>/' + IT + ' --skill-name <skill>; depois python ' + SC + '/eval-viewer/generate_review.py ' + WS + '/<skill>/' + IT + ' --skill-name <skill> --benchmark ' + WS + '/<skill>/' + IT + '/benchmark.json --static ' + WS + '/viewer-<skill>-' + IT + '.html' + (iteration > 1 ? ' --previous-workspace ' + WS + '/<skill>/iteration-' + (iteration - 1) : '') + ' (sem ponto no fim dos caminhos).',
+  'O benchmark.json usa as configs em ordem alfabética: atual = primária, baseline = comparação, então delta positivo = melhora. Depois monte, lendo os grading.json de ' + WS + '/<skill>/' + IT + ' (só os casos desta rodada), uma tabela markdown skill | atual (passou/total, %) | baseline (passou/total, %) com linha TOTAL, mais a lista das asserções que a versão atual falhou (skill, eval, texto curto) e a lista dos evals marcados eval_fraco. Grave em ' + WS + '/resumo-' + IT + '.md e devolva a tabela e os caminhos dos viewers.',
 ].join('\n'), { label: 'agregar', phase: 'Agregar', schema: AGG, model: 'sonnet' })
 
-return { iteration: IT, baseline, workspace: WS, resumo: agg ? agg.tabela_md : null, viewers: agg ? agg.viewers : [], sem_grade: semGrade, por_eval: ok.map(r => ({ eval: r.skill + '#' + r.id, atual: r.grade ? r.grade.passou_atual : null, baseline: r.grade ? r.grade.passou_baseline : null, n: r.grade ? r.grade.n : null, fraco: r.grade ? r.grade.eval_fraco : null })) }
+return { iteration: IT, baseline, workspace: WS, contagem: c, resumo: agg ? agg.tabela_md : null, viewers: agg ? agg.viewers : [], sem_grade: semGrade, por_eval: ok.map(r => ({ eval: r.skill + '#' + r.id, atual: r.grade ? r.grade.passou_atual : null, baseline: r.grade ? r.grade.passou_baseline : null, n: r.grade ? r.grade.n : null, fraco: r.grade ? r.grade.eval_fraco : null })) }
