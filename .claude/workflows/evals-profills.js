@@ -103,16 +103,17 @@ const resultados = await pipeline(
     agent(runPrompt(e, cfg), { label: 'run:' + e.skill + '#' + e.id + (cfg === 'atual' ? ':atual' : ':base'), phase: 'Rodar', schema: RUN, model: MODELO_RUN })
   )).then(rs => ({ e, runs: rs })),
   ({ e, runs }) => agent(gradePrompt(e), { label: 'grade:' + e.skill + '#' + e.id, phase: 'Notar', schema: GRADE, model: 'opus' })
-    .then(g => ({ skill: e.skill, id: e.id, runs_ok: runs.filter(Boolean).length, grade: g }))
+    .then(g => ({ skill: e.skill, id: e.id, runs_ok: runs.filter(Boolean).length, base_terminou: !e.base_em_cache && !!(runs[1] && runs[1].terminou), grade: g }))
 )
 const ok = resultados.filter(Boolean)
 const semGrade = ok.filter(r => !r.grade).map(r => r.skill + '#' + r.id)
 if (semGrade.length) log('grader null: ' + semGrade.join(', '))
+const baseTerminou = ok.filter(r => r.base_terminou).map(r => r.skill + '#' + r.id)
 
 // ---- fase 3: agregar -------------------------------------------------------
 phase('Agregar')
 const agg = await agent([
-  'SOMENTE LEITURA fora de ' + WS + '. Primeiro guarde no cache o baseline que rodou: node ' + REPO + '/evals/plano.js guardar --ws ' + WS + '.',
+  'SOMENTE LEITURA fora de ' + WS + '.' + (baseTerminou.length ? ' Primeiro guarde no cache o baseline que terminou, com este comando exatamente: ' + ['node', q(EVALS + '/plano.js'), 'guardar', '--ws', q(WS), '--iteracao', iteration, '--terminou', q(baseTerminou.join(','))].join(' ') : ''),
   'Para cada skill em ' + JSON.stringify(plano.skills_com_casos) + ': cd ' + SC + ' && python -m scripts.aggregate_benchmark ' + WS + '/<skill>/' + IT + ' --skill-name <skill>; depois python ' + SC + '/eval-viewer/generate_review.py ' + WS + '/<skill>/' + IT + ' --skill-name <skill> --benchmark ' + WS + '/<skill>/' + IT + '/benchmark.json --static ' + WS + '/viewer-<skill>-' + IT + '.html' + (iteration > 1 ? ' --previous-workspace ' + WS + '/<skill>/iteration-' + (iteration - 1) : '') + ' (sem ponto no fim dos caminhos).',
   'O benchmark.json usa as configs em ordem alfabética: atual = primária, baseline = comparação, então delta positivo = melhora. Depois monte, lendo os grading.json de ' + WS + '/<skill>/' + IT + ' (só os casos desta rodada), uma tabela markdown skill | atual (passou/total, %) | baseline (passou/total, %) com linha TOTAL, mais a lista das asserções que a versão atual falhou (skill, eval, texto curto) e a lista dos evals marcados eval_fraco. Grave em ' + WS + '/resumo-' + IT + '.md e devolva a tabela e os caminhos dos viewers.',
 ].join('\n'), { label: 'agregar', phase: 'Agregar', schema: AGG, model: 'sonnet' })

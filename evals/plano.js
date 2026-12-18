@@ -5,7 +5,9 @@
 // Uso:
 //   node evals/plano.js [--skills a,b] [--baseline main] [--iteracao N] [--ws <pasta>] [--hoje AAAA-MM-DD]
 //                       [--modelo sonnet] [--versao-prompt v1] [--todos] [--seco]
-//   node evals/plano.js guardar --ws <pasta>    (copia para o cache as execuções do baseline que terminaram)
+//   node evals/plano.js guardar --ws <pasta> [--iteracao N --terminou skill#id,...]
+//       (marca como terminadas as execuções do baseline listadas, as que o agente devolveu com terminou: true,
+//        e copia para o cache as marcadas)
 //
 // Casos: por padrão, só os que o diff toca, do merge-base com o baseline até a árvore de trabalho (inclusive
 // arquivo novo fora do git). Mudou a pasta da skill: todos os casos dela. Mudou plugins/profills fora de skills/,
@@ -34,7 +36,7 @@ function uso(msg) {
 
 function lerArgs(argv) {
   const a = { comando: 'plano', skills: TODAS, baseline: 'main', iteracao: 1, ws: path.join(REPO, '..', 'profills-evals-workspace'),
-    hoje: '2026-08-24', modelo: 'sonnet', versaoPrompt: 'v1', todos: false, seco: false };
+    hoje: '2026-08-24', modelo: 'sonnet', versaoPrompt: 'v1', todos: false, seco: false, terminou: [] };
   const resto = [...argv];
   if (resto[0] === 'guardar') { a.comando = 'guardar'; resto.shift(); }
   while (resto.length) {
@@ -50,6 +52,7 @@ function lerArgs(argv) {
     else if (k === '--hoje') a.hoje = v;
     else if (k === '--modelo') a.modelo = v;
     else if (k === '--versao-prompt') a.versaoPrompt = v;
+    else if (k === '--terminou') a.terminou = v.split(',').filter(Boolean);
     else uso('opção desconhecida ' + k);
   }
   return a;
@@ -120,20 +123,24 @@ function montarSandbox(runDir, caso) {
   execFileSync('git', ['init', '-q', repo]);
 }
 
-// Execução do baseline que terminou: transcript com a resposta final.
-function terminou(outputs) {
-  const t = path.join(outputs, 'transcript.md');
-  return fs.existsSync(t) && fs.readFileSync(t, 'utf8').includes('## Resposta final');
-}
+// Execução do baseline que terminou: o agente devolveu terminou: true e o workflow a marcou pelo guardar --terminou.
+// O transcript sozinho não basta: ele é gravado antes da cópia dos arquivos para outputs/.
+const marcador = (e) => path.join(e.dir, 'baseline', '.terminou');
 
-function guardar(ws) {
+function guardar(a) {
   const guardados = [];
-  if (!fs.existsSync(ws)) return guardados;
-  for (const n of fs.readdirSync(ws).filter((n) => /^plano-.*\.json$/.test(n))) {
-    for (const e of JSON.parse(fs.readFileSync(path.join(ws, n), 'utf8')).evals) {
-      const destino = path.join(ws, 'cache-base', e.chave, 'outputs');
+  if (!fs.existsSync(a.ws)) return guardados;
+  const planoDaIteracao = path.join(a.ws, 'plano-iteration-' + a.iteracao + '.json');
+  if (a.terminou.length && fs.existsSync(planoDaIteracao)) {
+    for (const e of JSON.parse(fs.readFileSync(planoDaIteracao, 'utf8')).evals) {
+      if (a.terminou.includes(e.skill + '#' + e.id)) fs.writeFileSync(marcador(e), '');
+    }
+  }
+  for (const n of fs.readdirSync(a.ws).filter((n) => /^plano-.*\.json$/.test(n))) {
+    for (const e of JSON.parse(fs.readFileSync(path.join(a.ws, n), 'utf8')).evals) {
+      const destino = path.join(a.ws, 'cache-base', e.chave, 'outputs');
       const origem = path.join(e.dir, 'baseline', 'outputs');
-      if (e.base_em_cache || fs.existsSync(destino) || !terminou(origem)) continue;
+      if (e.base_em_cache || fs.existsSync(destino) || !fs.existsSync(marcador(e))) continue;
       const tmp = destino + '.tmp-' + process.pid;
       fs.rmSync(tmp, { recursive: true, force: true });
       fs.cpSync(origem, tmp, { recursive: true });
@@ -147,7 +154,7 @@ function guardar(ws) {
 function planejar(a) {
   const it = 'iteration-' + a.iteracao;
   // Antes de apagar as pastas desta iteração, guarda o baseline que a rodada anterior deixou pronto.
-  const guardados = a.seco ? [] : guardar(a.ws);
+  const guardados = a.seco ? [] : guardar(a);
   fs.mkdirSync(a.ws, { recursive: true });
   const snapDir = path.join(a.ws, 'snapshot-' + a.baseline.replace(/[^a-zA-Z0-9]/g, '_'));
   const snapshot = execFileSync('bash', [path.join(REPO, 'evals', 'snapshot-baseline.sh'), REPO, a.baseline, snapDir], { encoding: 'utf8' })
@@ -204,5 +211,5 @@ function planejar(a) {
 }
 
 const a = lerArgs(process.argv.slice(2));
-const saida = a.comando === 'guardar' ? { guardados: guardar(a.ws) } : planejar(a);
+const saida = a.comando === 'guardar' ? { guardados: guardar(a) } : planejar(a);
 process.stdout.write(JSON.stringify(saida, null, 2) + '\n');

@@ -80,9 +80,12 @@ const mudarCaso = (id, campo, valor) => {
   assert.deepStrictEqual(plano('--skills', 'pautas', '--seco').evals.map((e) => e.base_em_cache), [false]);
   assert.deepStrictEqual(JSON.parse(sh('node', 'evals/plano.js', 'guardar', '--ws', ws)).guardados, []);
 
-  // O baseline terminou: a rodada seguinte, sem mudança nova, não o roda de novo e copia a saída dele.
+  // Transcript com a resposta final não basta: o agente pode ter sido cortado antes de copiar os arquivos.
   fs.writeFileSync(path.join(dir, 'baseline', 'outputs', 'transcript.md'), 'passos\n## Resposta final\nfeito\n');
-  assert.deepStrictEqual(JSON.parse(sh('node', 'evals/plano.js', 'guardar', '--ws', ws)).guardados, ['pautas#2']);
+  assert.deepStrictEqual(JSON.parse(sh('node', 'evals/plano.js', 'guardar', '--ws', ws)).guardados, []);
+
+  // O agente do baseline devolveu terminou: a rodada seguinte, sem mudança nova, não o roda de novo e copia a saída dele.
+  assert.deepStrictEqual(JSON.parse(sh('node', 'evals/plano.js', 'guardar', '--ws', ws, '--iteracao', '1', '--terminou', 'pautas#2')).guardados, ['pautas#2']);
   const segunda = plano('--skills', 'pautas', '--iteracao', '2');
   assert.deepStrictEqual(casos(segunda), ['pautas#2']);
   assert.strictEqual(segunda.contagem.base, 0);
