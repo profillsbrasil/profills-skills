@@ -54,15 +54,17 @@ const AGG = { type: 'object', properties: {
 
 // ---- fase 0: preparar --------------------------------------------------------
 phase('Preparar')
+const q = (s) => "'" + String(s).replace(/'/g, "'\\''") + "'"
+const comandoPlano = ['node', q(EVALS + '/plano.js'), '--baseline', q(baseline), '--iteracao', iteration, '--ws', q(WS), '--hoje', q(HOJE),
+  '--modelo', q(MODELO_RUN), '--versao-prompt', q(VERSAO_PROMPT_RUN), '--skills', q(skills.join(',')), ...(todos ? ['--todos'] : []), ...(seco ? ['--seco'] : [])].join(' ')
 const plano = await agent([
-  'Prepare o workspace de evals. Repo: ' + REPO + ' (SOMENTE LEITURA, exceto o que está descrito abaixo, tudo fora do repo). Workspace: ' + WS + '.',
-  '1. Snapshot do baseline: bash ' + EVALS + '/snapshot-baseline.sh ' + REPO + ' ' + baseline + ' <pasta>, com <pasta> = ' + WS + '/snapshot-' + baseline.replace(/[^a-zA-Z0-9]/g, '_') + '. O script acha as skills e os evals em qualquer layout do histórico e, num ref de antes dos renomeios de 2026-11-30, monta também as pastas com os nomes novos (acompanhar junta a radar e a garimpo, identidade sai da voz ou da profills-voz). A linha que ele imprime (a pasta das skills) é o campo snapshot. Cada skill de ' + JSON.stringify(skills) + ' sem <snapshot>/<skill>/SKILL.md vai no campo sem_baseline (a skill não existia naquele ref).',
-  '2. Para cada skill em ' + JSON.stringify(skills) + ', leia ' + EVALS + '/<skill>/evals.json. Para cada eval: name = "eval-<id>-" + slug ascii de até 40 chars do prompt; dir = ' + WS + '/<skill>/' + IT + '/<name>. Crie dir com eval_metadata.json {eval_id, eval_name, prompt, expected_output, assertions: expectations ou []}.',
-  '3. Em cada dir, para cfg em [atual, baseline]: mkdir <dir>/<cfg>/outputs, <dir>/<cfg>/run-1 e <dir>/<cfg>/repo; copie ' + REPO + '/linkedin-data para <dir>/<cfg>/repo/linkedin-data; se o eval tem files, copie o conteúdo de cada pasta listada (relativa a ' + REPO + ') POR CIMA de <dir>/<cfg>/repo (sobrescrevendo); depois git init -q <dir>/<cfg>/repo. Se a fixture pede ausência de arquivo (existe um arquivo .apagar listando caminhos), apague-os.',
-  '4. Devolva o plano completo no StructuredOutput.',
-].join('\n'), { label: 'preparar', phase: 'Preparar', schema: PLAN, model: 'sonnet' })
-if (!plano) throw new Error('preparação falhou')
+  'Rode o comando abaixo exatamente como está, sem mudar nada nele, e devolva no StructuredOutput o JSON que ele imprime, campo por campo. Não leia nem prepare mais nada.',
+  'Se ele sair com erro: evals, sem_baseline, skills_com_casos e ignorados vazios, snapshot vazio, contagem toda zero e a saída de erro no campo erro.',
+  comandoPlano,
+].join('\n'), { label: 'preparar', phase: 'Preparar', schema: PLAN, model: 'sonnet', effort: 'low' })
+if (!plano || plano.erro) throw new Error('preparação falhou' + (plano ? ': ' + plano.erro : ''))
 log(plano.evals.length + ' evals preparados; baseline ' + baseline)
+if (seco || !plano.evals.length) return { iteration: IT, baseline, workspace: WS, seco, contagem: plano.contagem, casos: plano.evals.map(e => e.skill + '#' + e.id) }
 
 // ---- fase 1+2: rodar e notar (pipeline por eval) --------------------------------
 const semBaseline = (skill) => (plano.sem_baseline || []).includes(skill)

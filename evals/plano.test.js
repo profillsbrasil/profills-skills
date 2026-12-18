@@ -20,6 +20,25 @@ sh('git', 'branch', 'base');
 
 const plano = (...extra) => JSON.parse(sh('node', 'evals/plano.js', '--baseline', 'base', '--ws', ws, ...extra));
 const casos = (p) => p.evals.map((e) => e.skill + '#' + e.id);
+
+// Roda o workflow evals-profills com agentes de mentira: o preparar roda o comando do prompt no clone; os outros só contam.
+const fonteWorkflow = fs.readFileSync(path.join(__dirname, '..', '.claude', 'workflows', 'evals-profills.js'), 'utf8').replace(/^export /m, '');
+const repoWorkflow = fonteWorkflow.match(/const REPO = '([^']+)'/)[1];
+const AsyncFunction = Object.getPrototypeOf(async () => {}).constructor;
+async function workflow(args) {
+  const agentes = [];
+  let planoDoPreparar;
+  const agent = async (prompt, opts) => {
+    agentes.push(opts.label);
+    if (opts.label !== 'preparar') return null;
+    const cmd = prompt.split('\n').pop().split(repoWorkflow).join(repo);
+    planoDoPreparar = JSON.parse(execFileSync('bash', ['-c', cmd], { cwd: repo, encoding: 'utf8' }));
+    return planoDoPreparar;
+  };
+  const rodar = new AsyncFunction('args', 'agent', 'phase', 'log', 'pipeline', 'parallel', fonteWorkflow);
+  const saida = await rodar({ ws, baseline: 'base', ...args }, agent, () => {}, () => {}, null, null);
+  return { saida, agentes, plano: planoDoPreparar };
+}
 const evalsPautas = path.join(repo, 'evals', 'pautas', 'evals.json');
 const mudarCaso = (id, campo, valor) => {
   const j = JSON.parse(fs.readFileSync(evalsPautas, 'utf8'));
@@ -27,7 +46,7 @@ const mudarCaso = (id, campo, valor) => {
   fs.writeFileSync(evalsPautas, JSON.stringify(j, null, 2));
 };
 
-try {
+(async () => { try {
   // Sem mudança nenhuma, a rodada padrão não tem caso; --todos tem todos.
   const parado = plano('--seco');
   assert.deepStrictEqual(casos(parado), []);
@@ -35,6 +54,17 @@ try {
   const todos = plano('--seco', '--todos', '--skills', 'pautas');
   assert.strictEqual(todos.evals.length, todos.contagem.casos_pedidos);
   assert.ok(todos.evals.length > 2);
+
+  // O workflow sem caso tocado para no preparar; o seco também, e a chave do cache usa a data e o modelo da rodada.
+  const vazio = await workflow({});
+  assert.deepStrictEqual(vazio.agentes, ['preparar']);
+  assert.deepStrictEqual(vazio.saida.casos, []);
+  const seco = await workflow({ seco: true, todos: true, skills: ['pautas'], hoje: '2026-01-01' });
+  assert.deepStrictEqual(seco.agentes, ['preparar']);
+  assert.deepStrictEqual(seco.saida.contagem, todos.contagem);
+  const chaves = (p) => p.evals.map((e) => e.chave);
+  assert.deepStrictEqual(chaves(seco.plano), chaves(plano('--seco', '--todos', '--skills', 'pautas', '--hoje', '2026-01-01', '--modelo', 'sonnet')));
+  assert.notDeepStrictEqual(chaves(seco.plano), chaves(todos));
 
   // Prompt de um caso mudado: só ele, com o baseline para rodar.
   mudarCaso(2, 'prompt', 'pedido novo');
@@ -91,4 +121,4 @@ try {
   console.log('plano.test.js: ok');
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });
-}
+} })().catch((e) => { console.error(e); process.exit(1); });
